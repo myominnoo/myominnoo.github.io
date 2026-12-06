@@ -96,3 +96,39 @@ a { color: inherit; }
   white-space: nowrap;
   border: 0;
 }
+
+/* Print: dark text on white. No header, footer, or toggle. Show link addresses. */
+@media print {
+  :root,
+  :root[data-theme='dark'] {
+    color-scheme: light;
+    --bg: #ffffff;
+    --bg-raised: #ffffff;
+    --bg-sunken: #f2f2f2;
+    --ink: #000000;
+    --ink-strong: #000000;
+    --muted: #333333;
+    --faint: #555555;
+    --line: #bbbbbb;
+    --line-strong: #777777;
+    --accent-ink: #000000;
+  }
+  html, body { background: #ffffff; }
+  .site-header,
+  .site-footer { display: none !important; }
+  body .page { border: 0 !important; min-height: 0 !important; max-width: none !important; }
+  .grid,
+  .doors { background: transparent !important; gap: 0 !important; border-top: 0 !important; }
+  .cell,
+  .door { border-bottom: 1px solid var(--line); }
+  main a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: #333333;
+    overflow-wrap: anywhere;
+  }
+  main a { text-decoration: none; }
+  h1, h2, h3 { break-after: avoid; }
+  li, .cell { break-inside: avoid; }
+}
