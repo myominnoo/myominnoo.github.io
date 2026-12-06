@@ -101,10 +101,12 @@ Result: the site passes all checks.
 - [ ] M8 done: commit and push.
 
 ## M9 Deploy
-Result: the new site is live.
+Result: the new site is live. The `/tokens/` test page stays (the user's choice).
 
-- [ ] S9.1 The user reviews the preview and approves it. Check: approval in chat.
-- [ ] S9.2 The user approves the merge to `main`. Check: approval in chat.
+- [~] S9.0 (doing, waits for approval) Write `specs/deploy.md`. Check: the user approves.
+- [ ] S9.1 Add the deploy workflow `deploy.yml`. Check: it builds and does not run on `redesign`.
+- [ ] S9.2 The user reviews the preview and approves it. Check: approval in chat.
+- [ ] S9.2b The user approves the replacement of `main`. Check: approval in chat, right before the push.
 - [ ] S9.3 Merge to `main`. Set the GitHub Pages source to "GitHub Actions". Check: the live site works.
 - [ ] S9.4 Remove the old `docs/` output only after the user approves. Check: the live site still works.
 - [ ] S9.5 Update `README.md`. Check: it describes the new set-up.
