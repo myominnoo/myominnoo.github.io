@@ -47,8 +47,8 @@ Result: an empty Astro site builds and deploys to a preview.
 ## M3 Home page (first vertical slice)
 Result: the Home page works from data to screen.
 
-- [~] S3.1 (doing, waits for approval) Write `specs/home.md`. Check: the user approves.
-- [ ] S3.2 Add the `profile` data file. Check: it has name, role, and email. Use public information and the CV only.
+- [x] S3.1 Write `specs/home.md`. Check: the user approves.
+- [x] S3.2 Add the `profile` data file. Check: it has name, tagline, and location only. No private data.
 - [ ] S3.3 Build the Home page. Check: it works on phone, tablet, and desktop.
 - [ ] S3.4 Check accessibility for the page. Check: contrast and keyboard use pass.
 - [ ] M3 done: commit and push.
