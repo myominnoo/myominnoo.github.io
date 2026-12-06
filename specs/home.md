@@ -16,6 +16,7 @@ Use the Home text in `specs/content.md` word for word.
 | Heading (H1) | Myo Minn Oo |
 | Lead | I work on how health evidence becomes fair health care. |
 | Intro | The paragraph that starts "I am an epidemiologist and a medical doctor." |
+| Free-time line | "In my free time, I enjoy data science and programming. Lately, I am learning how to work well with AI." It is a second paragraph under the intro. Added on 2026-12-06 at the user's request. |
 | Meta line | Winnipeg, Canada |
 | Door 1 | `01 / Academic`: Research on infection, equity, and how care reaches people. Papers, teaching, and mentoring. |
 | Door 2 | `02 / Work`: Applied research and data work with organizations and communities. How I work, and what I have done. |
@@ -27,7 +28,7 @@ Phone first. Values come from `specs/design-tokens.md`.
 2. **Hero block:**
    - H1: Archivo, 36px on phone and 60px from 768px.
    - Lead: Inter 18px, `--muted`, maximum width 576px. The lead is the first sentence under the H1.
-   - Intro: Inter 16px, `--muted`, maximum width 576px.
+   - Intro and free-time line: Inter 16px, `--muted`, maximum width 576px. 16px between the two paragraphs.
    - Meta line: mono label, `--faint`.
 3. **Doors:** two cards in a grid with a 1px hairline gap. 1 column on phone. 2 columns from 640px.
    - Each card is one link. It holds an index chip, a mono label, a title, and the description.
