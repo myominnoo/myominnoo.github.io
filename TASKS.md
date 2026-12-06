@@ -10,9 +10,9 @@ How to use this file:
 - Write a spec in `specs/` and get approval before you build a page.
 
 ## Handoff note
-Current task: M3 / S3.1 (doing). Waiting for the user to approve `specs/home.md`.
-Last result: `specs/content.md` (approved text for all pages) and `specs/home.md` (draft) are written.
-Blockers: The user must approve the Home page spec. Separate item: the user must approve `.ua/.understandignore` before the repository analysis scan starts. CV: the Academic page needs a public version without address and phone (M4).
+Current task: M4 / S4.1 (not started). Write `specs/academic.md`.
+Last result: M3 done. The Home page works on phone, tablet, and desktop in both themes. Contrast is measured and recorded in `specs/design-tokens.md`. The faint color fails 4.5:1, so it is not used for text.
+Blockers: M4 needs a public CV without address and phone, approved by the user (S4.4). Separate item: the user must approve `.ua/.understandignore` before the repository analysis scan starts.
 
 ---
 
@@ -51,7 +51,7 @@ Result: the Home page works from data to screen.
 - [x] S3.2 Add the `profile` data file. Check: it has name, tagline, and location only. No private data.
 - [x] S3.3 Build the Home page. Check: it works on phone, tablet, and desktop.
 - [x] S3.4 Check accessibility for the page. Check: contrast and keyboard use pass.
-- [ ] M3 done: commit and push.
+- [x] M3 done: commit and push.
 
 ## M4 Academic page
 Result: the Academic page works.
