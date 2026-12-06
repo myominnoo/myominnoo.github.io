@@ -1,6 +1,6 @@
 # Work page spec (M5)
 
-Status: draft. Waiting for user approval (task S5.1).
+Status: approved by the user on 2026-12-06. The user accepted all four answers: the six candidates as a start, the "write to me" link, titles that link to public pages, and a text-only page.
 Text source: `specs/content.md` (Work section). Style source: `specs/design-tokens.md`.
 Path: `/work/`.
 
