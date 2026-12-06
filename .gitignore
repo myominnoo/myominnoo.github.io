@@ -13,3 +13,8 @@
 # macOS
 .DS_Store
 **/.DS_Store
+
+# Build output and tools
+node_modules/
+dist/
+.astro/

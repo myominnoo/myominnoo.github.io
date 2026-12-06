@@ -10,8 +10,8 @@ How to use this file:
 - Write a spec in `specs/` and get approval before you build a page.
 
 ## Handoff note
-Current task: M2 / S2.2 (doing). Start the Astro project.
-Last result: The user approved `specs/setup.md` (Astro, npm, Pagefind, no analytics, downloadable preview until M9).
+Current task: M2 / S2.3 (not started). Write `src/styles/tokens.css` and self-host fonts. Check the font licenses first.
+Last result: S2.2 done. The Astro project builds with `npm run build`. Pagefind indexes the page.
 Blockers: none. Separate item: the user must approve `.ua/.understandignore` before the repository analysis scan starts.
 
 ---
@@ -37,7 +37,7 @@ Result: design tokens from the reference site.
 Result: an empty Astro site builds and deploys to a preview.
 
 - [x] S2.1 Write `specs/setup.md`. Check: the user approves the stack.
-- [ ] S2.2 Start the Astro project. Check: `npm run build` passes.
+- [x] S2.2 Start the Astro project. Check: `npm run build` passes.
 - [ ] S2.3 Write `src/styles/tokens.css` from the approved tokens. Check: a test page uses the tokens.
 - [ ] S2.4 Add the shared layout: header, navigation, footer. Check: it shows on every page.
 - [ ] S2.5 Add light and dark themes. Check: both themes show correctly.
