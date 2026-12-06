@@ -10,7 +10,7 @@ How to use this file:
 - Write a spec in `specs/` and get approval before you build a page.
 
 ## Handoff note
-Current task: M8. S8.1, S8.2, S8.4 done. S8.3: the user tests Safari, Firefox, and a phone. Open finding: the old CV `00-superseded/assets/docs/cv_full.pdf` has a phone-like number and a street-like address. A copy is also live on `main` under `docs/`. The user decides the fix.
+Current task: M8. S8.1, S8.2, S8.4 done. S8.3: the user tests Safari, Firefox, and a phone. The user approved removal of the old CV (`cv_full.pdf`, two copies) from `redesign`. It is still live on `main` under `docs/`. The user also asked to remove it, the removed report link, and an old author address from git history. Open: scope of the history rewrite.
 Last result: `specs/work.md` is written (draft). It proposes six public candidate examples.
 Blockers: none for M5. The public CV file is still to come (drop it at `public/cv/myominnoo-cv.pdf`). Separate item: the user must approve `.ua/.understandignore` before the repository analysis scan starts.
 
