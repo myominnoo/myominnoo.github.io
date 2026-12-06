@@ -10,9 +10,9 @@ How to use this file:
 - Write a spec in `specs/` and get approval before you build a page.
 
 ## Handoff note
-Current task: M1 / S1.3 (not started). Record the mobile layout.
-Last result: S1.2 done. Spacing, grid, navigation bar, buttons, cards, and hover effects are in `specs/design-tokens.md`.
-Blockers: none. Separate item: the user must approve `.ua/.understandignore` before the repository analysis scan starts.
+Current task: M2 / S2.1 (not started). Write `specs/setup.md`.
+Last result: M1 done. All design tokens, layout, and phone and tablet values are in `specs/design-tokens.md`.
+Blockers: The user must approve the stack (Astro) in S2.1. Separate item: the user must approve `.ua/.understandignore` before the repository analysis scan starts.
 
 ---
 
@@ -30,8 +30,8 @@ Result: design tokens from the reference site.
 
 - [x] S1.1 Open https://getartcraft.com/apps. Record colors and fonts in `specs/design-tokens.md`. Check: the user approves.
 - [x] S1.2 Record spacing, grid, cards, navigation bar, and hover effects in the same file. Check: each item has a value.
-- [ ] S1.3 Record the mobile layout in the same file. Check: it has values for phone and tablet.
-- [ ] M1 done: commit and push.
+- [x] S1.3 Record the mobile layout in the same file. Check: it has values for phone and tablet.
+- [x] M1 done: commit and push.
 
 ## M2 Project set-up
 Result: an empty Astro site builds and deploys to a preview.

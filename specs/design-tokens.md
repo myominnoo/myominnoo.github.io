@@ -1,6 +1,6 @@
 # Design tokens
 
-Status: draft. Colors and fonts are approved (S1.1). Layout parts are new (S1.2) and wait for approval.
+Status: draft. Colors and fonts are approved (S1.1). Layout and phone parts (S1.2, S1.3) wait for approval.
 Source: https://getartcraft.com/apps. Read on 2026-12-06 from the page's computed styles.
 Use the style only. Do not copy text, images, logos, or brand names.
 Do not copy the per-app accent colors. This website does not need them.
@@ -64,13 +64,13 @@ All four fonts are open-source. Check each license before you self-host (task S2
 |---|---|---|---|---|---|
 | H1 and H2 (hero) | Archivo | 60px | 620 | 61.2px (1.02) | -0.035em (-2.1px) |
 | Body | Inter | 16px | 400 | 24px | normal |
-| Label, nav link | Geist Mono | 11px | 500 | 16.5px | not measured |
+| Label, nav link | Geist Mono | 11px | 500 | 16.5px | 0.15em (1.65px), uppercase |
 | Lead paragraph | Inter | 18px | 400 | relaxed | normal |
 
 Notes:
 1. Archivo is a variable font. The hero uses weight 620.
 2. Labels and navigation use small mono text in the muted color. The active link uses `--ink`.
-3. Not measured yet: letter spacing of labels, and the type scale for phones. Task S1.3 covers phones.
+3. Phone sizes are in the section "Phone and tablet layout".
 
 ## Spacing
 Measured spacing values on the page (px): 4, 6, 8, 12, 16, 20, 24, 32, 40, 48, 80.
@@ -157,10 +157,35 @@ The site uses utility classes. These are the effects found in the styles.
 5. Hover effects apply only when the device supports hover. The site also reads `prefers-reduced-motion` and `prefers-color-scheme`.
 6. A marquee animation and a spin animation exist. This website does not need them.
 
-## Not yet measured (task S1.3)
-1. Layout and type sizes on phone and tablet.
-2. The footer.
-3. Focus styles for keyboard use.
+## Phone and tablet layout
+Measured at 375px (phone) and 768px (tablet). Desktop values are in the sections above.
+
+| Item | Phone (under 640px) | Tablet (768px) | Desktop (1024px and more) |
+|---|---|---|---|
+| H1 and H2 size | 36px | 60px | 60px |
+| H1 line height and tracking | 36.7px, -1.26px | 61.2px, -2.1px | 61.2px, -2.1px |
+| Closing heading | 48px | 72px | 72px |
+| Lead paragraph | 18px, line height 29px | not measured | 18px |
+| Block padding, left and right | 24px | 40px | 40px |
+| Block padding, top and bottom | 56px | 80px | 80px |
+| Hero buttons | stacked, full width, 12px gap | in one row | in one row |
+| Card grid | 1 column | 2 columns | 2 columns, then 4 from 1280px |
+| Card image height | 232px | 233px | 318px |
+| Footer grid | not measured | 4 columns, 1px gap | not measured |
+| Navigation bar | logo, theme toggle, menu button | links, theme toggle, action button, menu button | all links shown |
+
+Notes:
+1. The padding steps up at 768px. The type size steps up between 640px and 768px.
+2. The phone navigation bar is 49px high. It shows only three items: logo, theme toggle, and menu button.
+3. At 768px the navigation bar shows some links and the menu button together. The 768px result may have hidden links in the menu.
+4. The card index chip and label stay in the top row at every size.
+5. The page has no horizontal scroll on phone or tablet. Keep this as a rule for the new website.
+6. Tag chips and description text keep the same size on phone.
+
+## Not yet measured
+1. The footer on phone and desktop.
+2. Focus styles for keyboard use. Design these in M2 and check them in S8.1.
+3. Hover effects on the live page, shown one by one.
 
 ## Differences for this website
 1. Remove per-app colors, product screenshots, and download buttons.
@@ -168,6 +193,6 @@ The site uses utility classes. These are the effects found in the styles.
 3. Keep one accent color. The Work part must stay quiet, so use the accent only for links and small marks.
 
 ## Open questions for the user
-1. Do you approve the colors and fonts above?
+1. Do you approve the layout and phone values above?
 2. Do you want the blue accent, or another accent color?
 3. Do you want the mono labels and section markers (for example "01 / ACADEMIC")?
