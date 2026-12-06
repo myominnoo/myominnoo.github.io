@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import portrait from '../assets/portrait.jpg';
 
 // The address is not written in the page as plain text.
 // A small script builds the link in the browser. This reduces spam.
@@ -14,6 +16,7 @@ const host = Buffer.from('gmail.com').toString('base64');
   <p class="label marker">03 / About</p>
 
   <section class="hero">
+    <Image class="portrait" src={portrait} alt="Portrait of Myo Minn Oo" width={400} height={400} loading="eager" />
     <h1>About</h1>
     <p class="lead">
       I trained as a doctor in Myanmar. I saw a weak health system up close, and I wanted to make care better and fairer. As an HIV doctor, I saw many patients leave care. I wanted to know why. That question took me from the clinic to epidemiology.
@@ -91,6 +94,31 @@ const host = Buffer.from('gmail.com').toString('base64');
     border-bottom: 1px solid var(--line);
   }
   .hero { padding: var(--pad-y) var(--pad-x); }
+  .portrait {
+    display: block;
+    width: 160px;
+    height: 160px;
+    margin-bottom: var(--space-5);
+    border: 1px solid var(--line);
+    object-fit: cover;
+  }
+  @media (min-width: 48rem) {
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 200px;
+      column-gap: var(--space-7);
+      align-items: start;
+    }
+    .hero > :not(.portrait) { grid-column: 1; }
+    .portrait {
+      grid-column: 2;
+      grid-row: 1 / span 4;
+      width: 200px;
+      height: 200px;
+      margin: 0;
+    }
+  }
+  @media print { .portrait { display: none; } }
   .lead {
     max-width: var(--measure-lead);
     margin: var(--space-5) 0 0;
