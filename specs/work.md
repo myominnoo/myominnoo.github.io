@@ -117,3 +117,22 @@ Out of scope:
 2. **Closing line.** Do you accept the link "write to me" to the Contact page? The email address will be on that page only.
 3. **Links.** For each approved example, should the title link to a public page (for example, the paper or the package)?
 4. **No images.** Do you accept a text-only page for now?
+
+## Groups and ranking (added 2026-12-06 at the user's request)
+Examples sit in three groups: **Academic research**, **Data products**, **Others**.
+The data file lists examples in rank order. The page keeps that order inside each group. The page does not show the rank.
+Ranking rule, in this order (the user's words: real use by real people, public health benefit, reach and maturity, own interest):
+1. Real use by real people.
+2. Public health benefit.
+3. Reach and maturity.
+4. The user's own interest.
+Each rule breaks ties in the rule before it. I judge each rule from public facts. The user confirms the order.
+The data file has a `group` field for each example.
+
+### New drafts, waiting for approval (not in the data file yet)
+| # | Group | Item | Public source | Draft note |
+|---|---|---|---|---|
+| 7 | Data products | A drug checking service app for a local health organization | A private repository. No link. | No client name. The user did not answer how to name it. Default: no name. |
+| 8 | Data products | mStats, an R package with Stata-style commands | https://myominnoo.github.io/mStats/ | The package says it is a hobby project built with AI. State this. |
+| 9 | Data products | mongoliteExtra, a helper R package for mongolite | https://github.com/myominnoo/mongoliteExtra | The repository is early. It has no documentation yet. |
+| 10 | Others | Pelican Down, a download manager | https://github.com/myominnoo/pelican-down | Not health work. A personal software project. |

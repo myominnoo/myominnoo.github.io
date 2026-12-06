@@ -1,6 +1,8 @@
 ---
-// A list of short examples. Each has a problem, a method, and a result.
+// Examples in groups. Each example has a problem, a method, and a result.
+// The data file lists the examples in rank order. Groups keep that order.
 interface Example {
+  group: string;
   title: string;
   problem: string;
   method: string;
@@ -11,30 +13,39 @@ interface Props {
   examples: Example[];
 }
 const { examples } = Astro.props;
+const groups = [...new Set(examples.map((e) => e.group))].map((name) => ({
+  name,
+  items: examples.filter((e) => e.group === name),
+}));
 ---
-{examples.length > 0 && (
-  <ul>
-    {examples.map((e) => (
-      <li>
-        <h3>{e.url ? <a href={e.url}>{e.title}</a> : e.title}</h3>
-        <dl>
-          <div><dt class="label">Problem</dt><dd>{e.problem}</dd></div>
-          <div><dt class="label">Method</dt><dd>{e.method}</dd></div>
-          <div><dt class="label">Result</dt><dd>{e.result}</dd></div>
-        </dl>
-      </li>
-    ))}
-  </ul>
-)}
+{groups.map((g) => (
+  <div class="group">
+    <h3 class="label">{g.name}</h3>
+    <ul>
+      {g.items.map((e) => (
+        <li>
+          <h4>{e.url ? <a href={e.url}>{e.title}</a> : e.title}</h4>
+          <dl>
+            <div><dt class="label">Problem</dt><dd>{e.problem}</dd></div>
+            <div><dt class="label">Method</dt><dd>{e.method}</dd></div>
+            <div><dt class="label">Result</dt><dd>{e.result}</dd></div>
+          </dl>
+        </li>
+      ))}
+    </ul>
+  </div>
+))}
 
 <style>
+  .group + .group { margin-top: var(--space-7); }
+  .group h3 { margin: 0 0 var(--space-3); }
   ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
   li {
     padding: var(--space-5) 0;
     border-bottom: 1px solid var(--line);
     break-inside: avoid;
   }
-  h3 {
+  h4 {
     margin: 0 0 var(--space-3);
     font-family: var(--font-body);
     font-size: 1rem;

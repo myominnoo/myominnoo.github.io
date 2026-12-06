@@ -1,33 +1,14 @@
 [
   {
-    "title": "A dashboard for a malaria health facility survey",
-    "problem": "A national malaria survey ran in many places at once. The team needed one view of how the field work was going.",
-    "method": "I built a dashboard in R. It shows survey progress on maps and charts, and it updates from the source data with automated steps.",
-    "result": "The team and its partners used one shared view to follow the survey. The dashboard shows progress. It does not measure the survey results.",
-    "url": "https://malcon-pngimr.github.io/malcon-dash/"
+    "group": "Academic research",
+    "title": "A review of HIV risk assessment tools",
+    "problem": "Prevention programs use tools to find who may need HIV prevention. It was not clear how well these tools work for different groups.",
+    "method": "I led a systematic review and meta-analysis of the published studies.",
+    "result": "The review shows where tools have been tested and where they have not. Gaps in the evidence remain for some groups.",
+    "url": "https://doi.org/10.1016/j.eclinm.2025.103487"
   },
   {
-    "title": "An automated data pipeline for lab test results",
-    "problem": "A diagnostic machine wrote its results in files that were hard to combine. Manual cleaning took time and caused errors.",
-    "method": "I built a small web application in R. Lab staff upload the machine files, and the application checks the results and exports a tidy dataset.",
-    "result": "Staff without R skills can prepare the data. Checks find some entry errors, but they do not replace review by the study team.",
-    "url": "https://github.com/myominnoo/xpert_magic"
-  },
-  {
-    "title": "A dashboard to monitor a cohort study",
-    "problem": "A cohort study follows people over time. The team needed to see who stayed in the study and where samples were.",
-    "method": "I built a dashboard in R. It joins the data from each visit and shows follow-up and sample tracking.",
-    "result": "The team can see gaps in follow-up early. The dashboard supports study management. It is not a study result.",
-    "url": "https://github.com/myominnoo/hpvstudy"
-  },
-  {
-    "title": "A dashboard to monitor a clinical trial",
-    "problem": "A trial team needed a fast way to see enrollment, retention, and specimens. Static reports were slow to update.",
-    "method": "I built a dashboard in R in a short time. It reads the study data and shows progress against plan.",
-    "result": "The team can check the state of the trial at any time. The dashboard does not show trial outcomes.",
-    "url": "https://fowkelab.github.io/IIQ2-PHASE2/"
-  },
-  {
+    "group": "Academic research",
     "title": "Child mortality estimates from survey data, and an R package",
     "problem": "Some places lack the surveys that give child mortality figures. We asked if other surveys could give reliable estimates.",
     "method": "I applied indirect estimation methods to serial malaria surveys. I tested the results for consistency and used a bootstrap to show uncertainty.",
@@ -35,10 +16,35 @@
     "url": "https://cran.r-project.org/src/contrib/Archive/u5mr/"
   },
   {
-    "title": "A review of HIV risk assessment tools",
-    "problem": "Prevention programs use tools to find who may need HIV prevention. It was not clear how well these tools work for different groups.",
-    "method": "I led a systematic review and meta-analysis of the published studies.",
-    "result": "The review shows where tools have been tested and where they have not. Gaps in the evidence remain for some groups.",
-    "url": "https://doi.org/10.1016/j.eclinm.2025.103487"
+    "group": "Data products",
+    "title": "A dashboard for a malaria health facility survey",
+    "problem": "A national malaria survey ran in many places at once. The team needed one view of how the field work was going.",
+    "method": "I built a dashboard in R. It shows survey progress on maps and charts, and it updates from the source data with automated steps.",
+    "result": "The team and its partners used one shared view to follow the survey. The dashboard shows progress. It does not measure the survey results.",
+    "url": "https://malcon-pngimr.github.io/malcon-dash/"
+  },
+  {
+    "group": "Data products",
+    "title": "A dashboard to monitor a clinical trial",
+    "problem": "A trial team needed a fast way to see enrollment, retention, and specimens. Static reports were slow to update.",
+    "method": "I built a dashboard in R in a short time. It reads the study data and shows progress against plan.",
+    "result": "The team can check the state of the trial at any time. The dashboard does not show trial outcomes.",
+    "url": "https://fowkelab.github.io/IIQ2-PHASE2/"
+  },
+  {
+    "group": "Data products",
+    "title": "A dashboard to monitor a cohort study",
+    "problem": "A cohort study follows people over time. The team needed to see who stayed in the study and where samples were.",
+    "method": "I built a dashboard in R. It joins the data from each visit and shows follow-up and sample tracking.",
+    "result": "The team can see gaps in follow-up early. The dashboard supports study management. It is not a study result.",
+    "url": "https://github.com/myominnoo/hpvstudy"
+  },
+  {
+    "group": "Data products",
+    "title": "An automated data pipeline for lab test results",
+    "problem": "A diagnostic machine wrote its results in files that were hard to combine. Manual cleaning took time and caused errors.",
+    "method": "I built a small web application in R. Lab staff upload the machine files, and the application checks the results and exports a tidy dataset.",
+    "result": "Staff without R skills can prepare the data. Checks find some entry errors, but they do not replace review by the study team.",
+    "url": "https://github.com/myominnoo/xpert_magic"
   }
 ]
