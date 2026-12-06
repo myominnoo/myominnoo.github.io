@@ -47,7 +47,12 @@ Apply with `:root[data-theme="dark"]`.
 ### Color notes
 1. The palette is neutral. One blue accent is the only color.
 2. Use `--accent` for fills and rules. Do not use it for small text. Use `--accent-ink` for text.
-3. Check all contrast ratios in task S8.1. The light `--accent` on `--bg` is probably below 4.5:1.
+3. Measured in S3.4 (contrast against `--bg`):
+   - Light theme: `--ink` 16.8, `--muted` 5.1, `--accent-ink` 5.7, `--faint` 2.7, `--accent` 3.3.
+   - Dark theme: `--ink` 16.5, `--muted` 6.4, `--accent-ink` 7.9, `--faint` 3.3, `--accent` 5.0.
+4. Do not use `--faint` for text. It fails 4.5:1 in both themes. Use it only for decoration.
+5. Do not use light `--accent` for text. Use `--accent-ink`.
+6. Outline chips use `--line-strong`. In the light theme this is 2.6:1 against `--bg`. The chip text carries the meaning, so this is acceptable. Do not use a chip border as the only sign of a state.
 
 ## Fonts
 | Role | Font | Fallback |
