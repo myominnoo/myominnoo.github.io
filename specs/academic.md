@@ -1,6 +1,6 @@
 # Academic page spec (M4)
 
-Status: draft. Waiting for user approval (task S4.1).
+Status: approved by the user on 2026-12-06, with the answers below.
 Text source: `specs/content.md` (Academic section). Style source: `specs/design-tokens.md`.
 Path: `/academic/`.
 
@@ -20,7 +20,7 @@ Use the Academic text in `specs/content.md` word for word.
 | Publications | A list of papers from the data file. See below. |
 | Teaching and mentoring | One paragraph. |
 | Editing and review | One paragraph. |
-| CV | A link to the public CV. Shown only when the user supplies the file. |
+| CV | A placeholder for now: "The CV will be added soon." The user supplies the file later. |
 
 ## Layout
 Phone first. Values come from `specs/design-tokens.md`.
@@ -58,15 +58,16 @@ The data file holds public information only. It has no author lists and no metri
 1. Two groups: "First-authored" and "Co-authored". Each group is newest first.
 2. Each row has the year (mono label), the title as a link to `https://doi.org/<doi>`, and the journal (`--muted`).
 3. Links open in the same tab. They show the focus ring and an underline on hover.
-4. The page shows no citation counts and no h-index. This follows the voice rules (no numbers).
+4. The page shows no citation counts, no h-index, and no totals. This follows the voice rules (no numbers).
+   The Publications section opens with one line that hints at the range of the work: "Papers and other writing, with links to the sources." 
 5. If a paper has no DOI, the title is plain text.
 
 ## Teaching, review, and CV
 1. Teaching and mentoring and Editing and review are short paragraphs from `specs/content.md`.
 2. The CV link points to a file in `public/`, for example `public/cv/myominnoo-cv.pdf`.
 3. The CV file must have no home address and no phone number. The user supplies and approves it.
-4. If the file does not exist, the CV section is not shown. The build must not fail.
-5. The link text is "Download the CV (PDF)". The link shows the file size.
+4. Until the file exists, the CV section shows the muted text "The CV will be added soon." It has no link. The build must not fail.
+5. When the file exists, the section shows a link with the text "Download the CV (PDF)" and the file size.
 
 ## Print style sheet
 1. Hide the header, footer, theme toggle, and card hover effects when printing.
@@ -113,8 +114,9 @@ Out of scope:
 | S4.4 | CV link | The link opens the CV. The user approves the file. |
 | S4.5 | Print style sheet | Acceptance check 8 |
 
-## Open questions for the user
-1. **Publication source.** May I read your public ORCID record (iD `0000-0003-4089-016X`, which is on your old website) with the ORCID public interface? This sends only the public iD. I would then show you the list to review. If you prefer, you can paste a list instead.
-2. **Grouping.** Do you accept "First-authored" first, then "Co-authored"? The other choice is one list, newest first.
-3. **CV file.** Please give me the path to a public CV without home address and phone. Until then, the CV section stays hidden.
-4. **Numbers.** Do you accept that the page shows no counts (papers, citations)? This keeps the tone calm.
+## Answers from the user (2026-12-06)
+1. **Source:** the user approved reading the public ORCID record (https://orcid.org/0000-0003-4089-016X). The user also gave the Google Scholar profile (https://scholar.google.ca/citations?user=IWzz0rUAAAAJ&hl=en) as a second public source.
+2. **Grouping:** "First-authored" first, then "Co-authored".
+3. **CV file:** the user will provide it later. Use the placeholder text for now.
+4. **Counts:** no counts. Only a hint that the user has published and written. See the opening line of the Publications section.
+5. The user approved the rest of the spec.

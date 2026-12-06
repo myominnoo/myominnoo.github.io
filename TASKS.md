@@ -56,7 +56,7 @@ Result: the Home page works from data to screen.
 ## M4 Academic page
 Result: the Academic page works.
 
-- [~] S4.1 (doing, waits for approval) Write `specs/academic.md`. Check: the user approves.
+- [x] S4.1 Write `specs/academic.md`. Check: the user approves.
 - [ ] S4.2 Add the `publications` data file. Source: public records (ORCID, Google Scholar, DOI) and the CV. Check: each paper has a DOI link.
 - [ ] S4.3 Build the research, publications, and teaching sections. Check: the page reads from the data file.
 - [ ] S4.4 Add the CV download. Check: the link opens the CV. The user approves the file.
