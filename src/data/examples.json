@@ -18,9 +18,9 @@
   {
     "group": "Data products",
     "title": "A drug checking service app for a local health organization",
-    "problem": "A drug checking service kept its records in separate files. Staff needed one secure place to enter and review them.",
+    "problem": "A drug checking service needed one secure place to record and review its work.",
     "method": "I built a web application in R. It has secure sign-in, a database, and forms to add and edit records.",
-    "result": "The service has one shared record system. The app is an early version, and the reports are still in development."
+    "result": "Staff use the app, and its data supports the service's public reports."
   },
   {
     "group": "Data products",
