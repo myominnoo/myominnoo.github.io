@@ -59,7 +59,7 @@ The data file holds public information only. It has no author lists and no metri
 2. Each row has the year (mono label), the title as a link to `https://doi.org/<doi>`, and the journal (`--muted`).
 3. Links open in the same tab. They show the focus ring and an underline on hover.
 4. The page shows no citation counts, no h-index, and no totals. This follows the voice rules (no numbers).
-   The Publications section opens with one line that hints at the range of the work: "Papers and other writing, with links to the sources." 
+   The Publications section opens with one line that hints at the range of the work: "Papers, a book chapter, and other writing, with links to the sources." 
 5. If a paper has no DOI, the title is plain text.
 
 ## Teaching, review, and CV

@@ -43,16 +43,16 @@ Applied research and data work with organizations and communities. How I work, a
 A good health tool does not help if people cannot use it. A test, a treatment, or a prevention method can work well in a trial and still miss the people who need it most. My research asks why this happens, and what would change it.
 
 **Infection and care**
-I study HIV, tuberculosis, and other infections, and the path people take through the health care system. Where do they start? Where do they leave? What helps them stay? Where are the gaps? I have worked on these questions for more than a decade, in Myanmar, Thailand, Kenya, Papua New Guinea, and Canada.
+I study HIV, tuberculosis, and other infections, and the path people take through the health care system. Where do they start? Where do they leave? What helps them stay? Where are the gaps? For more than a decade, I have asked these questions in Myanmar, Thailand, Kenya, Papua New Guinea, and Canada.
 
 **Equity**
-Some groups meet more barriers than others. These equity-deserving groups may include migrants, sex workers, gender-diverse people, men who have sex with men, and Indigenous communities. I try to understand these barriers, and to describe and interpret them objectively, while bringing my own personal and professional experience.
+Some groups meet more barriers than others. These equity-deserving groups include migrants, sex workers, gender-diverse people, men who have sex with men, and Indigenous communities. I try to understand these barriers and to describe them objectively. I also bring my own personal and professional experience to the work.
 
 **Methods**
-I use careful and open methods: cohort studies, reviews that combine many studies, and repeatable analysis in code. I share code and tools when I can, so others can check and reuse the work.
+I use both quantitative and qualitative approaches. I combine epidemiologic methods and advanced statistical modelling with global health and health policy perspectives. I support open research, and I share code and tools when I can, so others can check and reuse the work.
 
 **Publications**
-A list of papers, with links to the journals. (Data file from public sources.)
+Papers, a book chapter, and other writing, with links to the sources. (Data file from public sources.)
 
 **Teaching and mentoring**
 I teach data analysis and research methods, and I mentor early researchers in places where research support is thin. Seeing someone write their first paper is one of the best parts of this work.
