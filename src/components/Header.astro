@@ -1,7 +1,5 @@
 ---
 // Sticky navigation bar. Values come from specs/design-tokens.md.
-import { Image } from 'astro:assets';
-import logo from '../assets/logo/pelican-launcher.png';
 const links = [
   { href: '/academic/', label: 'Academic' },
   { href: '/work/', label: 'Work' },
@@ -13,9 +11,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(href);
 ---
 <header class="site-header">
   <div class="bar">
-    <a class="logo" href="/" aria-label="Myo Minn Oo, home">
-      <Image src={logo} alt="" width={32} height={32} densities={[1, 2, 3]} />
-    </a>
+    <a class="logo" href="/" aria-label="Myo Minn Oo, home">MMO</a>
     <nav id="site-nav" class="links" aria-label="Main">
       {links.map((l) => (
         <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a>
@@ -50,10 +46,14 @@ const isCurrent = (href: string) => path === href || path.startsWith(href);
   .logo {
     display: flex;
     align-items: center;
-    padding: 0 var(--space-4);
+    padding: 0 var(--space-5);
     border-right: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: var(--size-label);
+    font-weight: 700;
+    letter-spacing: var(--tracking-label);
+    text-decoration: none;
   }
-  .logo img { display: block; width: 32px; height: 32px; }
   .links a {
     display: flex;
     align-items: center;
