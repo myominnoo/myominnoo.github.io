@@ -1,6 +1,6 @@
 # Home page spec (M3)
 
-Status: draft. Waiting for user approval (task S3.1).
+Status: approved by the user on 2026-12-06. Open questions answered: no role line, outline chips, show the location line.
 Text source: `specs/content.md`. Style source: `specs/design-tokens.md`.
 
 ## Goal
