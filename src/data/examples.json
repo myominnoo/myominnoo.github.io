@@ -17,6 +17,21 @@
   },
   {
     "group": "Data products",
+    "title": "A drug checking service app for a local health organization",
+    "problem": "A drug checking service kept its records in separate files. Staff needed one secure place to enter and review them.",
+    "method": "I built a web application in R. It has secure sign-in, a database, and forms to add and edit records.",
+    "result": "The service has one shared record system. The app is an early version, and the reports are still in development."
+  },
+  {
+    "group": "Data products",
+    "title": "mStats, Stata-style commands in R",
+    "problem": "Many health researchers know Stata commands. Moving to R can be slow for them.",
+    "method": "I wrote an R package with commands that copy the Stata names, options, and output. I checked results against published reference output.",
+    "result": "The package has a public documentation site and lessons. It is a hobby project that I built with AI. Check its results before you use them for important decisions.",
+    "url": "https://myominnoo.github.io/mStats/"
+  },
+  {
+    "group": "Data products",
     "title": "A dashboard for a malaria health facility survey",
     "problem": "A national malaria survey ran in many places at once. The team needed one view of how the field work was going.",
     "method": "I built a dashboard in R. It shows survey progress on maps and charts, and it updates from the source data with automated steps.",
@@ -46,5 +61,21 @@
     "method": "I built a small web application in R. Lab staff upload the machine files, and the application checks the results and exports a tidy dataset.",
     "result": "Staff without R skills can prepare the data. Checks find some entry errors, but they do not replace review by the study team.",
     "url": "https://github.com/myominnoo/xpert_magic"
+  },
+  {
+    "group": "Data products",
+    "title": "mongoliteExtra, a helper package for mongolite",
+    "problem": "The mongolite package connects R to a database. Some common tasks need many steps.",
+    "method": "I started a small R package that adds helper functions for mongolite.",
+    "result": "The package is at an early stage and has no documentation yet.",
+    "url": "https://github.com/myominnoo/mongoliteExtra"
+  },
+  {
+    "group": "Others",
+    "title": "Pelican Down, a download manager",
+    "problem": "Large downloads fail when a connection drops, and many download tools are slow.",
+    "method": "I wrote a desktop application in Rust. It splits each file into parts, downloads the parts at the same time, and resumes broken downloads.",
+    "result": "The application runs on Windows, macOS, and Linux. It is a personal software project, not health work.",
+    "url": "https://github.com/myominnoo/pelican-down"
   }
 ]

@@ -129,7 +129,8 @@ Ranking rule, in this order (the user's words: real use by real people, public h
 Each rule breaks ties in the rule before it. I judge each rule from public facts. The user confirms the order.
 The data file has a `group` field for each example.
 
-### New drafts, waiting for approval (not in the data file yet)
+### New items (approved by the user on 2026-12-06; now in the data file)
+The user asked that Pelican Down, the drug checking app, and mStats rank first in their groups.
 | # | Group | Item | Public source | Draft note |
 |---|---|---|---|---|
 | 7 | Data products | A drug checking service app for a local health organization | A private repository. No link. | No client name. The user did not answer how to name it. Default: no name. |
