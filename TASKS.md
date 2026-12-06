@@ -10,9 +10,9 @@ How to use this file:
 - Write a spec in `specs/` and get approval before you build a page.
 
 ## Handoff note
-Current task: M1 / S1.1 (not started)
-Last result: M0 done. Old site is in `00-superseded/` on the `redesign` branch.
-Blockers: none. Open decisions are listed in `specs/project.md`.
+Current task: M1 / S1.1 (doing). Waiting for the user to approve `specs/design-tokens.md`.
+Last result: Colors and fonts are written in `specs/design-tokens.md`. Rough notes for S1.2 and S1.3 are in the same file.
+Blockers: The user must approve the tokens. Separate item: the user must approve `.ua/.understandignore` before the repository analysis scan starts. This was in the earlier handoff note.
 
 ---
 
@@ -28,7 +28,7 @@ Result: the old site is archived. The new project has a clean base.
 ## M1 Reference style
 Result: design tokens from the reference site.
 
-- [ ] S1.1 Open https://getartcraft.com/apps. Record colors and fonts in `specs/design-tokens.md`. Check: the user approves.
+- [~] S1.1 (doing, waits for approval) Open https://getartcraft.com/apps. Record colors and fonts in `specs/design-tokens.md`. Check: the user approves.
 - [ ] S1.2 Record spacing, grid, cards, navigation bar, and hover effects in the same file. Check: each item has a value.
 - [ ] S1.3 Record the mobile layout in the same file. Check: it has values for phone and tablet.
 - [ ] M1 done: commit and push.
