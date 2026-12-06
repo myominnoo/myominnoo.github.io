@@ -10,7 +10,7 @@ How to use this file:
 - Write a spec in `specs/` and get approval before you build a page.
 
 ## Handoff note
-Current task: M7 / S7.5. The image `public/og.png` waits for the user's approval. Do not commit it or push M7 before that.
+Current task: M7 done. Next: M8 (checks). Start with Lighthouse and the link check.
 Last result: `specs/work.md` is written (draft). It proposes six public candidate examples.
 Blockers: none for M5. The public CV file is still to come (drop it at `public/cv/myominnoo-cv.pdf`). Separate item: the user must approve `.ua/.understandignore` before the repository analysis scan starts.
 
@@ -88,8 +88,8 @@ Result: search, sitemap, and feed work.
 - [x] S7.2 Add the sitemap. Check: it lists all pages.
 - [x] S7.3 Add page titles and descriptions. Check: each page has both.
 - [x] S7.4 Add Google Analytics and a footer line. The user approved it on 2026-12-06. Check: it loads on public pages only.
-- [ ] S7.5 Make the social preview image. Check: the user approves it.
-- [ ] M7 done: commit and push.
+- [x] S7.5 Make the social preview image. Check: the user approves it.
+- [x] M7 done: commit and push.
 
 ## M8 Check
 Result: the site passes all checks.

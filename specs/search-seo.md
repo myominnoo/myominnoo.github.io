@@ -46,7 +46,7 @@ The user approved Google Analytics on 2026-12-06 and asked to use the measuremen
 
 ## 6. Social preview image (S7.5)
 1. One image, 1200 by 630 pixels, PNG, in `public/`. All pages use it as `og:image` and `twitter:image`. The image has alt text.
-2. Content: the name "Myo Minn Oo", the line "I work on how health evidence becomes fair health care.", and the label "Epidemiology and health equity". The image uses the site's fonts and light colors. It has no photo, no logo, and no other text.
+2. Content: the name "Myo Minn Oo", the line "I work on how health evidence becomes fair health care.", and the label "Epidemiology and health equity". The image uses the site's fonts and light colors. It also has the portrait the user supplied on 2026-12-06. It has no logo and no other text.
 3. I make it from HTML with the site's own fonts, and I render it to PNG with the headless browser. No image generator is needed. I do not copy any outside picture.
 4. The user approves the image before it goes in the commit.
 
