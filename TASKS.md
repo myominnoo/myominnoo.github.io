@@ -10,9 +10,9 @@ How to use this file:
 - Write a spec in `specs/` and get approval before you build a page.
 
 ## Handoff note
-Current task: M4 / S4.4 (not started). Add the CV placeholder section to the Academic page.
-Last result: S4.3 done. The Academic page works with 44 papers from public records. The user approved the list. Four doubtful records stay out until the user confirms them.
-Blockers: The user will give the public CV file later (no address, no phone). Separate item: the user must approve `.ua/.understandignore` before the repository analysis scan starts.
+Current task: M5 / S5.1 (not started). Write `specs/work.md`.
+Last result: M4 done. The Academic page works with 44 papers, a CV placeholder, and print styles. Four doubtful publication records stay out until the user confirms them.
+Blockers: S5.3 needs the user to approve each item from the `jobs` directory before use. The public CV file is still to come (drop it at `public/cv/myominnoo-cv.pdf`). Separate item: the user must approve `.ua/.understandignore` before the repository analysis scan starts.
 
 ---
 
@@ -61,7 +61,7 @@ Result: the Academic page works.
 - [x] S4.3 Build the research, publications, and teaching sections. Check: the page reads from the data file.
 - [x] S4.4 Add the CV download. Check: the link opens the CV. The user approves the file.
 - [x] S4.5 Add the print style sheet. Check: the print preview is clean.
-- [ ] M4 done: commit and push.
+- [x] M4 done: commit and push.
 
 ## M5 Work page
 Result: the Work page works. It is quiet.
