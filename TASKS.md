@@ -10,20 +10,20 @@ How to use this file:
 - Write a spec in `specs/` and get approval before you build a page.
 
 ## Handoff note
-Current task: M0 / S0.1
-Last result: none. No work has started.
-Blockers: the user has not approved the plan.
+Current task: M1 / S1.1 (not started)
+Last result: M0 done. Old site is in `00-superseded/` on the `redesign` branch.
+Blockers: none. Open decisions are listed in `specs/project.md`.
 
 ---
 
 ## M0 Prepare
 Result: the old site is archived. The new project has a clean base.
 
-- [ ] S0.1 Make the `redesign` branch. Check: `git branch` shows it.
-- [ ] S0.2 Add `.local/` and `.DS_Store` to `.gitignore`. Check: `git status` ignores a test file in `.local/`.
-- [ ] S0.3 Use `git mv` to move old files into `00-superseded/`. Keep `.git`, `AGENTS.md`, `CLAUDE.md`, `TASKS.md`, `specs/`, `.gitignore`. Check: root has only these files and `00-superseded/`.
-- [ ] S0.4 Remove `.DS_Store` files from Git tracking. Check: `git ls-files | grep DS_Store` shows nothing.
-- [ ] M0 done: commit and push the `redesign` branch.
+- [x] S0.1 Make the `redesign` branch. Check: `git branch` shows it.
+- [x] S0.2 Add `.local/` and `.DS_Store` to `.gitignore`. Check: `git status` ignores a test file in `.local/`.
+- [x] S0.3 Use `git mv` to move old files into `00-superseded/`. Keep `.git`, `AGENTS.md`, `CLAUDE.md`, `TASKS.md`, `specs/`, `.gitignore`. Check: root has only these files and `00-superseded/`.
+- [x] S0.4 Remove `.DS_Store` files from Git tracking. Check: `git ls-files | grep DS_Store` shows nothing.
+- [x] M0 done: commit and push the `redesign` branch.
 
 ## M1 Reference style
 Result: design tokens from the reference site.
