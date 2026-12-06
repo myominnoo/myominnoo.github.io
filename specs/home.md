@@ -15,9 +15,8 @@ Use the Home text in `specs/content.md` word for word.
 | Section label | `00 / Home` |
 | Heading (H1) | Myo Minn Oo |
 | Lead | I work on how health evidence becomes fair health care. |
-| Intro | The paragraph that starts "I am an epidemiologist and a medical doctor." |
-| Free-time line | "In my free time, I enjoy data science and programming. Lately, I am learning how to work critically with AI." It is a second paragraph under the intro. Added on 2026-12-06 at the user's request. |
-| Meta line | Winnipeg, Canada |
+| Intro | One paragraph: "I am an epidemiologist and a medical doctor. ... Lately, I am learning how to work critically with AI." It includes the free-time sentences. Trimmed on 2026-12-06 to avoid repeating the About page. |
+| Meta line | Winnipeg, MB |
 | Door 1 | `01 / Academic`: Research on infection, equity, and how care reaches people. Papers, teaching, and mentoring. |
 | Door 2 | `02 / Work`: Applied research and data work with organizations and communities. How I work, and what I have done. |
 

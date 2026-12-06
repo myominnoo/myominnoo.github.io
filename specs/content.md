@@ -27,9 +27,7 @@ The user approved these on 2026-12-06 by approving the draft:
 
 I work on how health evidence becomes fair health care.
 
-I am an epidemiologist and a medical doctor. My work looks at who health services reach, who they miss, and what changes that. I do this through research, and through applied work with organizations.
-
-In my free time, I enjoy data science and programming. Lately, I am learning how to work critically with AI.
+I am an epidemiologist and a medical doctor. I do this through research, and through applied work with organizations. In my free time, I enjoy data science and programming. Lately, I am learning how to work critically with AI.
 
 **01 / Academic**
 Research on infection, equity, and how care reaches people. Papers, teaching, and mentoring.
