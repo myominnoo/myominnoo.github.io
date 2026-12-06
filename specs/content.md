@@ -43,10 +43,10 @@ Applied research and data work with organizations and communities. How I work, a
 A good health tool does not help if people cannot use it. A test, a treatment, or a prevention method can work well in a trial and still miss the people who need it most. My research asks why this happens, and what would change it.
 
 **Infection and care**
-I study HIV, tuberculosis, and other infections, and the path people take through care. Where do they start? Where do they leave? What helps them stay? I started with programs in Myanmar and have since worked on questions in Thailand, Kenya, Papua New Guinea, and Canada.
+I study HIV, tuberculosis, and other infections, and the path people take through the health care system. Where do they start? Where do they leave? What helps them stay? Where are the gaps? I have worked on these questions for more than a decade, in Myanmar, Thailand, Kenya, Papua New Guinea, and Canada.
 
 **Equity**
-Some groups meet more barriers than others. They may be migrants, sex workers, men who have sex with men, or Indigenous communities. I try to measure these barriers in a fair way and to describe them without blame.
+Some groups meet more barriers than others. These equity-deserving groups may include migrants, sex workers, gender-diverse people, men who have sex with men, and Indigenous communities. I try to understand these barriers, and to describe and interpret them objectively, while bringing my own personal and professional experience.
 
 **Methods**
 I use careful and open methods: cohort studies, reviews that combine many studies, and repeatable analysis in code. I share code and tools when I can, so others can check and reuse the work.
