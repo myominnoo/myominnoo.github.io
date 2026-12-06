@@ -10,7 +10,7 @@ How to use this file:
 - Write a spec in `specs/` and get approval before you build a page.
 
 ## Handoff note
-Current task: M8. S8.1, S8.2, S8.4 done. S8.3: the user tests Safari, Firefox, and a phone. The user approved removal of the old CV (`cv_full.pdf`, two copies) from `redesign`. It is still live on `main` under `docs/`. The user also asked to remove it, the removed report link, and an old author address from git history. Open: scope of the history rewrite.
+Current task: M8. S8.1, S8.2, S8.4 done. S8.3: the user tests Safari, Firefox, and a phone. On 2026-12-06 the history of `redesign` was rewritten (old CV, a removed report link, and an old author address). `main` is not rewritten and still holds them. At M9, the user approves replacing `main` with the clean branch. A backup bundle of the old history is at `~/myominnoo.github.io-before-rewrite-2026-12-06.bundle`. The user deletes it when satisfied.
 Last result: `specs/work.md` is written (draft). It proposes six public candidate examples.
 Blockers: none for M5. The public CV file is still to come (drop it at `public/cv/myominnoo-cv.pdf`). Separate item: the user must approve `.ua/.understandignore` before the repository analysis scan starts.
 
