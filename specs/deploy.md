@@ -1,6 +1,6 @@
 # Deploy spec (M9)
 
-Status: draft. Waiting for user approval (task S9.0).
+Status: approved by the user on 2026-12-06 with "use defaults". Defaults: redirects for five old addresses (yes), keep `redesign` (yes), force-push to `main` approved in principle (I ask again right before it), I change the Pages source with `gh` at go-live (after a final yes), go live without the CV file. The four publication records must be decided before go-live.
 Goal: the new site goes live at https://myominnoo.github.io/ with no long gap, and the old CV leaves the live site.
 
 ## Decision from the user (2026-12-06)

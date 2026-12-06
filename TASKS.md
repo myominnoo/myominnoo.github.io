@@ -10,7 +10,7 @@ How to use this file:
 - Write a spec in `specs/` and get approval before you build a page.
 
 ## Handoff note
-Current task: M8. S8.1, S8.2, S8.4 done. S8.3: the user tests Safari, Firefox, and a phone. On 2026-12-06 the history of `redesign` was rewritten (old CV, a removed report link, and an old author address). `main` is not rewritten and still holds them. At M9, the user approves replacing `main` with the clean branch. A backup bundle of the old history is at `~/myominnoo.github.io-before-rewrite-2026-12-06.bundle`. The user deletes it when satisfied.
+Current task: M9, before go-live. Done: deploy workflow, redirects for five old addresses, README. Next: the user tests Safari, Firefox, and a phone (S8.3), decides the four doubtful publication records, and approves the preview (S9.2). Then ask for a final yes on: the Pages source change and the force-push of the clean branch to `main` (S9.3). The `/tokens/` page stays. Backup bundle of the old history: `~/myominnoo.github.io-before-rewrite-2026-12-06.bundle`.
 Last result: `specs/work.md` is written (draft). It proposes six public candidate examples.
 Blockers: none for M5. The public CV file is still to come (drop it at `public/cv/myominnoo-cv.pdf`). Separate item: the user must approve `.ua/.understandignore` before the repository analysis scan starts.
 
@@ -103,11 +103,11 @@ Result: the site passes all checks.
 ## M9 Deploy
 Result: the new site is live. The `/tokens/` test page stays (the user's choice).
 
-- [~] S9.0 (doing, waits for approval) Write `specs/deploy.md`. Check: the user approves.
-- [ ] S9.1 Add the deploy workflow `deploy.yml`. Check: it builds and does not run on `redesign`.
+- [x] S9.0 Write `specs/deploy.md`. Check: the user approves.
+- [x] S9.1 Add the deploy workflow `deploy.yml`. Check: it builds and does not run on `redesign`.
 - [ ] S9.2 The user reviews the preview and approves it. Check: approval in chat.
 - [ ] S9.2b The user approves the replacement of `main`. Check: approval in chat, right before the push.
 - [ ] S9.3 Merge to `main`. Set the GitHub Pages source to "GitHub Actions". Check: the live site works.
 - [ ] S9.4 Remove the old `docs/` output only after the user approves. Check: the live site still works.
-- [ ] S9.5 Update `README.md`. Check: it describes the new set-up.
+- [x] S9.5 Update `README.md`. Check: it describes the new set-up.
 - [ ] M9 done: commit and push.

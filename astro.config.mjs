@@ -6,5 +6,12 @@ export default defineConfig({
   site: 'https://myominnoo.github.io',
   output: 'static',
   // The sitemap leaves out the test page and the 404 page.
-  integrations: [sitemap({ filter: (page) => !page.includes('/tokens/') && !page.includes('/404') })],
+  // Old web addresses. Each one becomes a small page that sends the visitor to the new page.
+  // The two old .html files are plain files in public/.
+  redirects: {
+    '/projects': '/work/',
+    '/blog': '/',
+    '/r-shiny': '/work/',
+  },
+  integrations: [sitemap({ filter: (page) => !page.includes('/tokens/') && !page.includes('/404') && !/\/(projects|blog|r-shiny)\/?$/.test(page) })],
 });
