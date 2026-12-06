@@ -10,9 +10,9 @@ How to use this file:
 - Write a spec in `specs/` and get approval before you build a page.
 
 ## Handoff note
-Current task: M3 / S3.1 (not started). Write `specs/home.md`.
-Last result: M2 done. The Build workflow passes on GitHub and uploads the `site` file (about 0.7 MB). The live site is unchanged.
-Blockers: none for S3.1. S3.2 uses the CV that the user names. The CV files are in the confidential `jobs` directory (`cv/`). Never copy them into this repository. Ask for approval of each fact before it goes on the website. Separate item: the user must approve `.ua/.understandignore` before the repository analysis scan starts.
+Current task: M3 / S3.1 (doing). Waiting for the user to approve `specs/home.md`.
+Last result: `specs/content.md` (approved text for all pages) and `specs/home.md` (draft) are written.
+Blockers: The user must approve the Home page spec. Separate item: the user must approve `.ua/.understandignore` before the repository analysis scan starts. CV: the Academic page needs a public version without address and phone (M4).
 
 ---
 
@@ -47,7 +47,7 @@ Result: an empty Astro site builds and deploys to a preview.
 ## M3 Home page (first vertical slice)
 Result: the Home page works from data to screen.
 
-- [ ] S3.1 Write `specs/home.md`. Check: the user approves.
+- [~] S3.1 (doing, waits for approval) Write `specs/home.md`. Check: the user approves.
 - [ ] S3.2 Add the `profile` data file. Check: it has name, role, and email. Use public information and the CV only.
 - [ ] S3.3 Build the Home page. Check: it works on phone, tablet, and desktop.
 - [ ] S3.4 Check accessibility for the page. Check: contrast and keyboard use pass.
