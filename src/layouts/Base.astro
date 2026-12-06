@@ -1,0 +1,46 @@
+---
+import '@fontsource-variable/archivo';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/geist-mono';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  noindex?: boolean;
+}
+const { title, description, noindex = false } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {noindex && <meta name="robots" content="noindex" />}
+  </head>
+  <body>
+    <Header />
+    <div class="page">
+      <main data-pagefind-body>
+        <slot />
+      </main>
+    </div>
+    <Footer />
+  </body>
+</html>
+
+<style is:global>
+  .page {
+    max-width: var(--container);
+    margin: 0 auto;
+    min-height: calc(100vh - 160px);
+    border-left: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+  }
+  main { padding: var(--pad-y) var(--pad-x); }
+</style>

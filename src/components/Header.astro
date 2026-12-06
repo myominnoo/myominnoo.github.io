@@ -1,0 +1,120 @@
+---
+// Sticky navigation bar. Values come from specs/design-tokens.md.
+const links = [
+  { href: '/academic/', label: 'Academic' },
+  { href: '/work/', label: 'Work' },
+  { href: '/about/', label: 'About' },
+  { href: '/contact/', label: 'Contact' },
+];
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path === href || path.startsWith(href);
+---
+<header class="site-header">
+  <div class="bar">
+    <a class="logo" href="/" aria-label="Myo Minn Oo, home">MMO</a>
+    <nav id="site-nav" class="links" aria-label="Main">
+      {links.map((l) => (
+        <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a>
+      ))}
+    </nav>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open main menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+        <path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="1.5" fill="none" />
+      </svg>
+    </button>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg) 95%, transparent);
+    backdrop-filter: blur(8px);
+  }
+  .bar {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    max-width: var(--container);
+    height: calc(var(--nav-height) - 1px);
+    margin: 0 auto;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    padding: 0 var(--space-5);
+    border-right: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: var(--size-label);
+    font-weight: 700;
+    letter-spacing: var(--tracking-label);
+    text-decoration: none;
+  }
+  .links a {
+    display: flex;
+    align-items: center;
+    height: var(--control-height);
+    padding: 0 var(--space-3);
+    font-family: var(--font-mono);
+    font-size: var(--size-label);
+    font-weight: 500;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--muted);
+    transition: color var(--fast);
+  }
+  .links a:hover,
+  .links a[aria-current='page'] { color: var(--ink); }
+  .menu {
+    width: var(--control-height);
+    border: 0;
+    border-left: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  /* Phone: links sit in a panel under the bar. */
+  @media (max-width: 47.99rem) {
+    .links {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+    }
+    .links.open { display: flex; }
+    .links a { padding: 0 var(--pad-x); border-top: 1px solid var(--line); }
+  }
+
+  /* Tablet and larger: links show in the bar. */
+  @media (min-width: 48rem) {
+    .links { display: flex; margin-left: auto; }
+    .menu { display: none; }
+  }
+</style>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.site-header .menu');
+  const nav = document.getElementById('site-nav');
+  button?.addEventListener('click', () => {
+    const open = nav?.classList.toggle('open') ?? false;
+    button.setAttribute('aria-expanded', String(open));
+    button.setAttribute('aria-label', open ? 'Close main menu' : 'Open main menu');
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && nav?.classList.contains('open')) {
+      nav.classList.remove('open');
+      button?.setAttribute('aria-expanded', 'false');
+      button?.focus();
+    }
+  });
+</script>

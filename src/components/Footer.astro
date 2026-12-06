@@ -1,0 +1,29 @@
+---
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="inner">
+    <p class="label">&copy; {year} Myo Minn Oo</p>
+    <nav aria-label="Footer">
+      <a class="label" href="/academic/">Academic</a>
+      <a class="label" href="/work/">Work</a>
+      <a class="label" href="/contact/">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .site-footer { border-top: 1px solid var(--line); }
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-5);
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-5) var(--pad-x);
+  }
+  p { margin: 0; }
+  nav { display: flex; gap: var(--space-5); }
+  a { text-decoration: none; transition: color var(--fast); }
+  a:hover { color: var(--ink); }
+</style>

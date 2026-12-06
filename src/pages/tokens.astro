@@ -1,33 +1,11 @@
 ---
-// Temporary page. It shows the design tokens. Remove it in M3 or M8.
-import '@fontsource-variable/archivo';
-import '@fontsource-variable/inter';
-import '@fontsource-variable/geist-mono';
-import '../styles/tokens.css';
-import '../styles/base.css';
+// Temporary page. It shows the design tokens. Remove it before M9.
+import Base from '../layouts/Base.astro';
 
 const colors = ['bg', 'bg-raised', 'bg-sunken', 'ink', 'muted', 'faint', 'line', 'line-strong', 'accent', 'accent-ink', 'invert-bg', 'danger'];
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
-    <title>Design tokens</title>
-    <style>
-      main { max-width: var(--container); margin: 0 auto; padding: var(--pad-y) var(--pad-x); }
-      section { margin-top: var(--space-7); }
-      .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-      .swatch { background: var(--bg); padding: var(--space-3); }
-      .chip { height: 48px; border: 1px solid var(--line); margin-bottom: var(--space-2); }
-      .row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
-      .lead { max-width: var(--measure-lead); font-size: var(--size-lead); line-height: 1.6; color: var(--muted); }
-      button.toggle { font: inherit; cursor: pointer; }
-    </style>
-  </head>
-  <body>
-    <main>
+<Base title="Design tokens" noindex>
+
       <p class="label">00 / Design tokens</p>
       <h1>Tokens test page.</h1>
       <p class="lead">Colors, fonts, buttons, and tags from <code>specs/design-tokens.md</code>.</p>
@@ -58,12 +36,22 @@ const colors = ['bg', 'bg-raised', 'bg-sunken', 'ink', 'muted', 'faint', 'line',
           <span class="tag">Another tag</span>
         </div>
       </section>
-    </main>
-    <script is:inline>
+    
+</Base>
+
+<style>
+      section { margin-top: var(--space-7); }
+      .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+      .swatch { background: var(--bg); padding: var(--space-3); }
+      .chip { height: 48px; border: 1px solid var(--line); margin-bottom: var(--space-2); }
+      .row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+      .lead { max-width: var(--measure-lead); font-size: var(--size-lead); line-height: 1.6; color: var(--muted); }
+      button.toggle { font: inherit; cursor: pointer; }
+    </style>
+
+<script is:inline>
       document.getElementById('toggle').addEventListener('click', () => {
         const r = document.documentElement;
         r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark';
       });
     </script>
-  </body>
-</html>
