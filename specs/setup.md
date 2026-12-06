@@ -1,6 +1,6 @@
 # Set-up spec (M2)
 
-Status: draft. Waiting for user approval (task S2.1).
+Status: approved by the user on 2026-12-06.
 Last update: 2026-12-06
 
 ## Goal
