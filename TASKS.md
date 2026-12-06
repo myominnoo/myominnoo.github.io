@@ -10,9 +10,9 @@ How to use this file:
 - Write a spec in `specs/` and get approval before you build a page.
 
 ## Handoff note
-Current task: M4 / S4.1 (doing). Waiting for the user to approve `specs/academic.md`.
-Last result: `specs/academic.md` is written (draft).
-Blockers: The user must approve the spec and answer four questions in it: publication source (ORCID public record), grouping, CV file path, and no counts. Separate item: the user must approve `.ua/.understandignore` before the repository analysis scan starts.
+Current task: M4 / S4.4 (not started). Add the CV placeholder section to the Academic page.
+Last result: S4.3 done. The Academic page works with 44 papers from public records. The user approved the list. Four doubtful records stay out until the user confirms them.
+Blockers: The user will give the public CV file later (no address, no phone). Separate item: the user must approve `.ua/.understandignore` before the repository analysis scan starts.
 
 ---
 
@@ -58,7 +58,7 @@ Result: the Academic page works.
 
 - [x] S4.1 Write `specs/academic.md`. Check: the user approves.
 - [x] S4.2 Add the `publications` data file. Source: public records (ORCID, Google Scholar, DOI) and the CV. Check: each paper has a DOI link.
-- [ ] S4.3 Build the research, publications, and teaching sections. Check: the page reads from the data file.
+- [x] S4.3 Build the research, publications, and teaching sections. Check: the page reads from the data file.
 - [ ] S4.4 Add the CV download. Check: the link opens the CV. The user approves the file.
 - [ ] S4.5 Add the print style sheet. Check: the print preview is clean.
 - [ ] M4 done: commit and push.

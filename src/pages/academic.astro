@@ -1,0 +1,112 @@
+---
+import Base from '../layouts/Base.astro';
+import ThemeCell from '../components/ThemeCell.astro';
+import PublicationList from '../components/PublicationList.astro';
+import publications from '../data/publications.json';
+
+const first = publications.filter((p) => p.firstAuthor);
+const co = publications.filter((p) => !p.firstAuthor);
+---
+<Base
+  title="Research | Myo Minn Oo"
+  description="Research on infection, equity, and how care reaches people. Papers, teaching, and review work."
+  bare
+>
+  <p class="label marker">01 / Academic</p>
+
+  <section class="hero">
+    <h1>Research</h1>
+    <p class="lead">
+      A good health tool does not help if people cannot use it. A test, a treatment, or a prevention method can work well in a trial and still miss the people who need it most. My research asks why this happens, and what would change it.
+    </p>
+  </section>
+
+  <section class="themes" aria-labelledby="themes-heading">
+    <h2 id="themes-heading" class="sr-only">Research themes</h2>
+    <div class="grid">
+      <ThemeCell index="01" title="Infection and care">
+        I study HIV, tuberculosis, and other infections, and the path people take through care. Where do they start? Where do they leave? What helps them stay? I started with programs in Myanmar and have since worked on questions in Thailand, Kenya, Papua New Guinea, and Canada.
+      </ThemeCell>
+      <ThemeCell index="02" title="Equity">
+        Some groups meet more barriers than others. They may be migrants, sex workers, men who have sex with men, or Indigenous communities. I try to measure these barriers in a fair way and to describe them without blame.
+      </ThemeCell>
+      <ThemeCell index="03" title="Methods">
+        I use careful and open methods: cohort studies, reviews that combine many studies, and repeatable analysis in code. I share code and tools when I can, so others can check and reuse the work.
+      </ThemeCell>
+    </div>
+  </section>
+
+  <section class="detail" id="publications">
+    <h2>Publications</h2>
+    <div class="content">
+      <p class="intro">Papers and other writing, with links to the sources.</p>
+      <PublicationList heading="First-authored" papers={first} />
+      <PublicationList heading="Co-authored" papers={co} />
+    </div>
+  </section>
+
+  <section class="detail" id="teaching">
+    <h2>Teaching and mentoring</h2>
+    <div class="content">
+      <p>
+        I teach data analysis and research methods, and I mentor early researchers in places where research support is thin. Seeing someone write their first paper is one of the best parts of this work.
+      </p>
+    </div>
+  </section>
+
+  <section class="detail" id="review">
+    <h2>Editing and review</h2>
+    <div class="content">
+      <p>
+        I review papers for journals and serve as an editor. Good review makes work better, and it is a duty to the field.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .marker {
+    margin: 0;
+    padding: var(--space-3) var(--pad-x);
+    border-bottom: 1px solid var(--line);
+  }
+  .hero { padding: var(--pad-y) var(--pad-x); }
+  .lead {
+    max-width: var(--measure-lead);
+    margin: var(--space-5) 0 0;
+    font-size: var(--size-lead);
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1px;
+    border-top: 1px solid var(--line);
+    background: var(--line);
+  }
+  @media (min-width: 48rem) {
+    .grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .detail {
+    padding: var(--pad-y) var(--pad-x);
+    border-top: 1px solid var(--line);
+    scroll-margin-top: var(--nav-height);
+  }
+  .detail h2 {
+    margin: 0 0 var(--space-5);
+    font-size: var(--size-title);
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+  .content p { margin: 0; max-width: var(--measure-lead); color: var(--muted); line-height: 1.6; }
+  .content .intro { margin-bottom: var(--space-6); }
+  @media (min-width: 48rem) {
+    .detail {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: var(--space-6);
+    }
+    .detail h2 { margin: 0; }
+  }
+</style>
