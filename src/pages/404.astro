@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found | Myo Minn Oo" description="This page does not exist." noindex>
+  <h1>This page does not exist.</h1>
+  <p class="back"><a href="/">Go to the Home page</a></p>
+</Base>
+
+<style>
+  h1 { margin: 0; }
+  .back { margin: var(--space-5) 0 0; }
+  a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 3px;
+  }
+  a:hover { color: var(--accent-ink); text-decoration-color: currentColor; }
+</style>

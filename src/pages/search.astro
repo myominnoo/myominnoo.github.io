@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base
+  title="Search | Myo Minn Oo"
+  description="Search this website."
+  hideFromSearch
+  analytics={false}
+>
+  <p class="label marker">Search</p>
+  <section class="hero">
+    <h1>Search</h1>
+    <div id="search" class="search"></div>
+    <noscript><p class="nojs">Search needs JavaScript.</p></noscript>
+  </section>
+</Base>
+
+<link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+<script is:inline src="/pagefind/pagefind-ui.js"></script>
+<script is:inline>
+  window.addEventListener('DOMContentLoaded', function () {
+    if (window.PagefindUI) {
+      new PagefindUI({
+        element: '#search',
+        showImages: false,
+        resetStyles: false,
+        showSubResults: false,
+        translations: { placeholder: 'Search this site' },
+      });
+    }
+  });
+</script>
+
+<style is:global>
+  .marker {
+    margin: 0;
+    padding: var(--space-3) var(--pad-x);
+    border-bottom: 1px solid var(--line);
+  }
+  .search {
+    margin-top: var(--space-5);
+    max-width: 40rem;
+    --pagefind-ui-scale: 1;
+    --pagefind-ui-primary: var(--accent-ink);
+    --pagefind-ui-text: var(--ink);
+    --pagefind-ui-background: var(--bg);
+    --pagefind-ui-border: var(--line-strong);
+    --pagefind-ui-tag: var(--bg-raised);
+    --pagefind-ui-border-width: 1px;
+    --pagefind-ui-border-radius: 0px;
+    --pagefind-ui-font: var(--font-body);
+  }
+  .search .pagefind-ui__result-link,
+  .search .pagefind-ui__result-title { color: var(--ink); }
+  .search .pagefind-ui__result-excerpt,
+  .search .pagefind-ui__message { color: var(--muted); }
+  .nojs { color: var(--muted); }
+</style>

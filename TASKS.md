@@ -10,7 +10,7 @@ How to use this file:
 - Write a spec in `specs/` and get approval before you build a page.
 
 ## Handoff note
-Current task: M7 / S7.0 (doing). Waiting for the user to approve `specs/search-seo.md` and answer four questions in it.
+Current task: M7 / S7.5. The image `public/og.png` waits for the user's approval. Do not commit it or push M7 before that.
 Last result: `specs/work.md` is written (draft). It proposes six public candidate examples.
 Blockers: none for M5. The public CV file is still to come (drop it at `public/cv/myominnoo-cv.pdf`). Separate item: the user must approve `.ua/.understandignore` before the repository analysis scan starts.
 
@@ -83,11 +83,11 @@ Result: both pages work.
 ## M7 Search and feeds
 Result: search, sitemap, and feed work.
 
-- [~] S7.0 (doing, waits for approval) Write `specs/search-seo.md`. Check: the user approves.
-- [ ] S7.1 Add Pagefind. Check: a search for a known word finds the right page.
-- [ ] S7.2 Add the sitemap. Check: it lists all pages.
-- [ ] S7.3 Add page titles and descriptions. Check: each page has both.
-- [ ] S7.4 Add Google Analytics and a footer line. The user approved it on 2026-12-06. Check: it loads on public pages only.
+- [x] S7.0 Write `specs/search-seo.md`. Check: the user approves.
+- [x] S7.1 Add Pagefind. Check: a search for a known word finds the right page.
+- [x] S7.2 Add the sitemap. Check: it lists all pages.
+- [x] S7.3 Add page titles and descriptions. Check: each page has both.
+- [x] S7.4 Add Google Analytics and a footer line. The user approved it on 2026-12-06. Check: it loads on public pages only.
 - [ ] S7.5 Make the social preview image. Check: the user approves it.
 - [ ] M7 done: commit and push.
 

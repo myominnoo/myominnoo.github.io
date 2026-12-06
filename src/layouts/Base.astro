@@ -12,8 +12,18 @@ interface Props {
   description?: string;
   noindex?: boolean;
   bare?: boolean;
+  // Leave this page out of the Pagefind index.
+  hideFromSearch?: boolean;
+  // Load analytics on this page. Default: only on indexed public pages.
+  analytics?: boolean;
 }
-const { title, description, noindex = false, bare = false } = Astro.props;
+const { title, description, noindex = false, bare = false, hideFromSearch = false, analytics } = Astro.props;
+const indexed = !noindex && !hideFromSearch;
+const useAnalytics = (analytics ?? !noindex) && import.meta.env.PROD;
+// The measurement ID is public. It came from the old website.
+const GA_ID = 'G-LW606KXSWS';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const image = new URL('/og.png', Astro.site);
 ---
 <!doctype html>
 <html lang="en">
@@ -36,11 +46,27 @@ const { title, description, noindex = false, bare = false } = Astro.props;
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
     {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Myo Minn Oo" />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:alt" content="Myo Minn Oo. I work on how health evidence becomes fair health care." />
+    <meta name="twitter:card" content="summary_large_image" />
+    {useAnalytics && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>}
+    {useAnalytics && <script is:inline define:vars={{ GA_ID }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', GA_ID);
+    </script>}
   </head>
   <body>
     <Header />
     <div class="page">
-      <main data-pagefind-body class:list={{ bare }}>
+      <main data-pagefind-body={indexed ? '' : undefined} class:list={{ bare }}>
         <slot />
       </main>
     </div>
