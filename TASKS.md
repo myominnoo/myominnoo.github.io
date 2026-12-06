@@ -10,7 +10,7 @@ How to use this file:
 - Write a spec in `specs/` and get approval before you build a page.
 
 ## Handoff note
-Current task: M7 done. Next: M8 (checks). Start with Lighthouse and the link check.
+Current task: M8. S8.1, S8.2, S8.4 done. S8.3: the user tests Safari, Firefox, and a phone. Open finding: the old CV `00-superseded/assets/docs/cv_full.pdf` has a phone-like number and a street-like address. A copy is also live on `main` under `docs/`. The user decides the fix.
 Last result: `specs/work.md` is written (draft). It proposes six public candidate examples.
 Blockers: none for M5. The public CV file is still to come (drop it at `public/cv/myominnoo-cv.pdf`). Separate item: the user must approve `.ua/.understandignore` before the repository analysis scan starts.
 
@@ -94,10 +94,10 @@ Result: search, sitemap, and feed work.
 ## M8 Check
 Result: the site passes all checks.
 
-- [ ] S8.1 Run Lighthouse. Check: scores are 90 or higher.
-- [ ] S8.2 Run a link check. Check: no broken links.
-- [ ] S8.3 Test in Chrome, Safari, Firefox, and on a real phone. Check: no layout errors.
-- [ ] S8.4 Scan the repository and its history for sensitive information. Check: none found.
+- [x] S8.1 Run Lighthouse. Check: scores are 90 or higher.
+- [x] S8.2 Run a link check. Check: no broken links.
+- [~] S8.3 (Chrome done; the user tests Safari, Firefox, and a phone) Test in Chrome, Safari, Firefox, and on a real phone. Check: no layout errors.
+- [x] S8.4 Scan the repository and its history for sensitive information. Check: none found.
 - [ ] M8 done: commit and push.
 
 ## M9 Deploy
