@@ -1,0 +1,87 @@
+/* Design tokens. Source: specs/design-tokens.md */
+
+:root {
+  color-scheme: light;
+
+  /* Colors */
+  --bg: #f2f1ee;
+  --bg-raised: #faf9f7;
+  --bg-sunken: #e9e8e4;
+  --ink: #101014;
+  --ink-strong: #000000;
+  --muted: #1010149e;
+  --faint: #1010146b;
+  --line: #10101429;
+  --line-strong: #10101466;
+  --accent: #2d81ff;
+  --accent-ink: #1659c4;
+  --invert-bg: #101014;
+  --invert-fg: #f2f1ee;
+  --danger: #b3261e;
+
+  /* Fonts */
+  --font-display: 'Archivo Variable', system-ui, sans-serif;
+  --font-body: 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Type */
+  --weight-display: 620;
+  --tracking-display: -0.035em;
+  --tracking-label: 0.15em;
+  --size-h1: 2.25rem;       /* 36px on phone */
+  --size-h2-close: 3rem;    /* 48px on phone */
+  --size-title: 1.875rem;   /* 30px */
+  --size-lead: 1.125rem;    /* 18px */
+  --size-body: 1rem;        /* 16px */
+  --size-label: 0.6875rem;  /* 11px */
+  --size-tag: 0.625rem;     /* 10px */
+
+  /* Spacing (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 5rem;
+
+  /* Layout */
+  --container: 1280px;
+  --measure-hero: 768px;
+  --measure-lead: 576px;
+  --nav-height: 49px;
+  --control-height: 48px;
+  --pad-x: 1.5rem;          /* 24px on phone */
+  --pad-y: 3.5rem;          /* 56px on phone */
+
+  /* Motion */
+  --fast: 0.12s linear;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #121316;
+  --bg-raised: #101014;
+  --bg-sunken: #060607;
+  --ink: #f2f1ee;
+  --ink-strong: #ffffff;
+  --muted: #f2f1ee99;
+  --faint: #f2f1ee61;
+  --line: #f2f1ee26;
+  --line-strong: #f2f1ee66;
+  --accent-ink: #74aaff;
+  --invert-bg: #ffffff;
+  --invert-fg: #0b0b0c;
+  --danger: #ff6259;
+}
+
+/* Tablet and larger: 768px */
+@media (min-width: 48rem) {
+  :root {
+    --size-h1: 3.75rem;       /* 60px */
+    --size-h2-close: 4.5rem;  /* 72px */
+    --pad-x: 2.5rem;          /* 40px */
+    --pad-y: 5rem;            /* 80px */
+  }
+}
