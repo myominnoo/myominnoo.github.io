@@ -10,9 +10,9 @@ How to use this file:
 - Write a spec in `specs/` and get approval before you build a page.
 
 ## Handoff note
-Current task: M2 / S2.6 (not started). Add the GitHub Actions workflow that builds the site and uploads it as a downloadable artifact. Do not deploy.
-Last result: S2.5 done. The theme follows the system setting at first. The toggle saves the choice. The header shows it on all sizes.
-Blockers: none. Separate item: the user must approve `.ua/.understandignore` before the repository analysis scan starts.
+Current task: M3 / S3.1 (not started). Write `specs/home.md`.
+Last result: M2 done. The Build workflow passes on GitHub and uploads the `site` file (about 0.7 MB). The live site is unchanged.
+Blockers: S3.2 needs the user's CV path. Separate item: the user must approve `.ua/.understandignore` before the repository analysis scan starts.
 
 ---
 
@@ -41,8 +41,8 @@ Result: an empty Astro site builds and deploys to a preview.
 - [x] S2.3 Write `src/styles/tokens.css` from the approved tokens. Check: a test page uses the tokens.
 - [x] S2.4 Add the shared layout: header, navigation, footer. Check: it shows on every page.
 - [x] S2.5 Add light and dark themes. Check: both themes show correctly.
-- [ ] S2.6 Add the GitHub Actions workflow for build and preview. Check: the workflow passes.
-- [ ] M2 done: commit and push.
+- [x] S2.6 Add the GitHub Actions workflow for build and preview. Check: the workflow passes.
+- [x] M2 done: commit and push.
 
 ## M3 Home page (first vertical slice)
 Result: the Home page works from data to screen.
