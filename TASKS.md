@@ -10,9 +10,9 @@ How to use this file:
 - Write a spec in `specs/` and get approval before you build a page.
 
 ## Handoff note
-Current task: M5 / S5.1 (doing). Waiting for the user to approve `specs/work.md`.
+Current task: M5 / S5.3 (doing). `src/data/examples.json` holds six drafts. Waiting for the user to approve or remove each draft.
 Last result: `specs/work.md` is written (draft). It proposes six public candidate examples.
-Blockers: The user must approve the spec and answer four questions in it. S5.3 needs approval of each example. The public CV file is still to come (drop it at `public/cv/myominnoo-cv.pdf`). Separate item: the user must approve `.ua/.understandignore` before the repository analysis scan starts.
+Blockers: S5.3 needs approval of each example. The public CV file is still to come (drop it at `public/cv/myominnoo-cv.pdf`). Separate item: the user must approve `.ua/.understandignore` before the repository analysis scan starts.
 
 ---
 
