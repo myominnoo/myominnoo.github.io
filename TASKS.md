@@ -1,0 +1,109 @@
+# TASKS.md
+
+Read `AGENTS.md` first. Then read `specs/project.md`.
+
+How to use this file:
+- Status values: `todo`, `doing`, `done`, `blocked`.
+- Do one small task at a time. Change its status when you start and when you finish.
+- Commit after each small task (S). Commit and push after each major task (M).
+- A task is done only when its check passes.
+- Write a spec in `specs/` and get approval before you build a page.
+
+## Handoff note
+Current task: M0 / S0.1
+Last result: none. No work has started.
+Blockers: the user has not approved the plan.
+
+---
+
+## M0 Prepare
+Result: the old site is archived. The new project has a clean base.
+
+- [ ] S0.1 Make the `redesign` branch. Check: `git branch` shows it.
+- [ ] S0.2 Add `.local/` and `.DS_Store` to `.gitignore`. Check: `git status` ignores a test file in `.local/`.
+- [ ] S0.3 Use `git mv` to move old files into `00-superseded/`. Keep `.git`, `AGENTS.md`, `CLAUDE.md`, `TASKS.md`, `specs/`, `.gitignore`. Check: root has only these files and `00-superseded/`.
+- [ ] S0.4 Remove `.DS_Store` files from Git tracking. Check: `git ls-files | grep DS_Store` shows nothing.
+- [ ] M0 done: commit and push the `redesign` branch.
+
+## M1 Reference style
+Result: design tokens from the reference site.
+
+- [ ] S1.1 Open https://getartcraft.com/apps. Record colors and fonts in `specs/design-tokens.md`. Check: the user approves.
+- [ ] S1.2 Record spacing, grid, cards, navigation bar, and hover effects in the same file. Check: each item has a value.
+- [ ] S1.3 Record the mobile layout in the same file. Check: it has values for phone and tablet.
+- [ ] M1 done: commit and push.
+
+## M2 Project set-up
+Result: an empty Astro site builds and deploys to a preview.
+
+- [ ] S2.1 Write `specs/setup.md`. Check: the user approves the stack.
+- [ ] S2.2 Start the Astro project. Check: `npm run build` passes.
+- [ ] S2.3 Write `src/styles/tokens.css` from the approved tokens. Check: a test page uses the tokens.
+- [ ] S2.4 Add the shared layout: header, navigation, footer. Check: it shows on every page.
+- [ ] S2.5 Add light and dark themes. Check: both themes show correctly.
+- [ ] S2.6 Add the GitHub Actions workflow for build and preview. Check: the workflow passes.
+- [ ] M2 done: commit and push.
+
+## M3 Home page (first vertical slice)
+Result: the Home page works from data to screen.
+
+- [ ] S3.1 Write `specs/home.md`. Check: the user approves.
+- [ ] S3.2 Add the `profile` data file. Check: it has name, role, and email. Use public information and the CV only.
+- [ ] S3.3 Build the Home page. Check: it works on phone, tablet, and desktop.
+- [ ] S3.4 Check accessibility for the page. Check: contrast and keyboard use pass.
+- [ ] M3 done: commit and push.
+
+## M4 Academic page
+Result: the Academic page works.
+
+- [ ] S4.1 Write `specs/academic.md`. Check: the user approves.
+- [ ] S4.2 Add the `publications` data file. Source: public records (ORCID, Google Scholar, DOI) and the CV. Check: each paper has a DOI link.
+- [ ] S4.3 Build the research, publications, and teaching sections. Check: the page reads from the data file.
+- [ ] S4.4 Add the CV download. Check: the link opens the CV. The user approves the file.
+- [ ] S4.5 Add the print style sheet. Check: the print preview is clean.
+- [ ] M4 done: commit and push.
+
+## M5 Work page
+Result: the Work page works. It is quiet.
+
+- [ ] S5.1 Write `specs/work.md`. Check: the user approves.
+- [ ] S5.2 Add the `projects` data file from public information and the CV. Check: each project has problem, method, and result.
+- [ ] S5.3 Ask the user to approve each item from the `jobs` directory before use. Check: the user approves each item in chat. Record only approved items.
+- [ ] S5.4 Build the Work page. Check: no buttons, no pop-ups, no prices, no testimonials.
+- [ ] M5 done: commit and push.
+
+## M6 About and Contact pages
+Result: both pages work.
+
+- [ ] S6.1 Write `specs/about-contact.md`. Check: the user approves.
+- [ ] S6.2 Build the About page. Source: public information and the CV. Check: the user approves the text.
+- [ ] S6.3 Build the Contact page with one email link. Check: the link works.
+- [ ] M6 done: commit and push.
+
+## M7 Search and feeds
+Result: search, sitemap, and feed work.
+
+- [ ] S7.1 Add Pagefind. Check: a search for a known word finds the right page.
+- [ ] S7.2 Add the sitemap. Check: it lists all pages.
+- [ ] S7.3 Add page titles and descriptions. Check: each page has both.
+- [ ] S7.4 Add analytics, only if the user approves. Check: no cookie banner is needed.
+- [ ] M7 done: commit and push.
+
+## M8 Check
+Result: the site passes all checks.
+
+- [ ] S8.1 Run Lighthouse. Check: scores are 90 or higher.
+- [ ] S8.2 Run a link check. Check: no broken links.
+- [ ] S8.3 Test in Chrome, Safari, Firefox, and on a real phone. Check: no layout errors.
+- [ ] S8.4 Scan the repository and its history for sensitive information. Check: none found.
+- [ ] M8 done: commit and push.
+
+## M9 Deploy
+Result: the new site is live.
+
+- [ ] S9.1 The user reviews the preview and approves it. Check: approval in chat.
+- [ ] S9.2 The user approves the merge to `main`. Check: approval in chat.
+- [ ] S9.3 Merge to `main`. Set the GitHub Pages source to "GitHub Actions". Check: the live site works.
+- [ ] S9.4 Remove the old `docs/` output only after the user approves. Check: the live site still works.
+- [ ] S9.5 Update `README.md`. Check: it describes the new set-up.
+- [ ] M9 done: commit and push.
