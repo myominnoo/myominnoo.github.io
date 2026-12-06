@@ -1,0 +1,65 @@
+---
+// One link card on the Home page. Style values: specs/design-tokens.md.
+interface Props {
+  index: string;
+  title: string;
+  description: string;
+  href: string;
+}
+const { index, title, description, href } = Astro.props;
+---
+<a class="door" href={href}>
+  <span class="chip">{index}</span>
+  <span class="title">{title}</span>
+  <span class="text">{description} <span class="arrow" aria-hidden="true">→</span></span>
+</a>
+
+<style>
+  .door {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--pad-y) var(--pad-x);
+    background: var(--bg);
+    color: inherit;
+    text-decoration: none;
+    transition: background-color var(--fast);
+  }
+  .chip {
+    align-self: flex-start;
+    padding: 4px 8px;
+    border: 1px solid var(--line-strong);
+    font-family: var(--font-mono);
+    font-size: var(--size-label);
+    font-weight: 500;
+    letter-spacing: var(--tracking-label);
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .title {
+    font-family: var(--font-display);
+    font-size: var(--size-title);
+    font-weight: var(--weight-display);
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    color: var(--ink-strong);
+    transition: color var(--fast);
+  }
+  .text {
+    max-width: 30rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .arrow {
+    display: inline-block;
+    transition: transform var(--fast);
+  }
+  @media (hover: hover) {
+    .door:hover { background: var(--bg-raised); }
+    .door:hover .title { color: var(--accent-ink); }
+    .door:hover .arrow { transform: translateX(4px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .door:hover .arrow { transform: none; }
+  }
+</style>

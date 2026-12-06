@@ -1,8 +1,73 @@
 ---
-// Temporary page. M3 replaces it with the real Home page.
 import Base from '../layouts/Base.astro';
+import DoorCard from '../components/DoorCard.astro';
+import profile from '../data/profile.json';
 ---
-<Base title="Myo Minn Oo">
-  <h1>Myo Minn Oo</h1>
-  <p>This website is under construction.</p>
+<Base
+  title="Myo Minn Oo | Epidemiology and health equity"
+  description="Epidemiologist and medical doctor. Research and applied work on infection, equity, and how care reaches people."
+  bare
+>
+  <p class="label marker">00 / Home</p>
+
+  <section class="hero">
+    <h1>{profile.name}</h1>
+    <p class="lead">{profile.tagline}</p>
+    <p class="intro">
+      I am an epidemiologist and a medical doctor. My work looks at who health services reach, who they miss, and what changes that. I do this through research, and through applied work with organizations.
+    </p>
+    <p class="label meta">{profile.location}</p>
+  </section>
+
+  <section class="doors" aria-label="Sections">
+    <DoorCard
+      index="01"
+      title="Academic"
+      description="Research on infection, equity, and how care reaches people. Papers, teaching, and mentoring."
+      href="/academic/"
+    />
+    <DoorCard
+      index="02"
+      title="Work"
+      description="Applied research and data work with organizations and communities. How I work, and what I have done."
+      href="/work/"
+    />
+  </section>
 </Base>
+
+<style>
+  .marker {
+    margin: 0;
+    padding: var(--space-3) var(--pad-x);
+    border-bottom: 1px solid var(--line);
+  }
+  .hero {
+    padding: var(--pad-y) var(--pad-x);
+  }
+  .lead {
+    max-width: var(--measure-lead);
+    margin: var(--space-5) 0 0;
+    font-size: var(--size-lead);
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .intro {
+    max-width: var(--measure-lead);
+    margin: var(--space-4) 0 0;
+    color: var(--muted);
+  }
+  .meta {
+    margin: var(--space-5) 0 0;
+    color: var(--faint);
+  }
+  .doors {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1px;
+    border-top: 1px solid var(--line);
+    background: var(--line);
+  }
+  @media (min-width: 40rem) {
+    .doors { grid-template-columns: 1fr 1fr; }
+  }
+</style>
