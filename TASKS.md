@@ -10,9 +10,9 @@ How to use this file:
 - Write a spec in `specs/` and get approval before you build a page.
 
 ## Handoff note
-Current task: M5 / S5.3 (doing). `src/data/examples.json` holds six drafts. Waiting for the user to approve or remove each draft.
+Current task: M5 / S5.4 (doing). The user approved all six examples on 2026-12-06. Build the Work page.
 Last result: `specs/work.md` is written (draft). It proposes six public candidate examples.
-Blockers: S5.3 needs approval of each example. The public CV file is still to come (drop it at `public/cv/myominnoo-cv.pdf`). Separate item: the user must approve `.ua/.understandignore` before the repository analysis scan starts.
+Blockers: none for M5. The public CV file is still to come (drop it at `public/cv/myominnoo-cv.pdf`). Separate item: the user must approve `.ua/.understandignore` before the repository analysis scan starts.
 
 ---
 
@@ -68,7 +68,7 @@ Result: the Work page works. It is quiet.
 
 - [x] S5.1 Write `specs/work.md`. Check: the user approves.
 - [x] S5.2 Add the `projects` data file from public information and the CV. Check: each project has problem, method, and result.
-- [ ] S5.3 Ask the user to approve each item from the `jobs` directory before use. Check: the user approves each item in chat. Record only approved items.
+- [x] S5.3 Ask the user to approve each item from the `jobs` directory before use. Check: the user approves each item in chat. Record only approved items.
 - [ ] S5.4 Build the Work page. Check: no buttons, no pop-ups, no prices, no testimonials.
 - [ ] M5 done: commit and push.
 
