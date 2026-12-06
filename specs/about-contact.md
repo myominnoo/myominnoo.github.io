@@ -108,3 +108,4 @@ Out of scope:
 2. **Address:** the user gave no email address. The user wrote "no address, just Winnipeg, MB". The Contact page shows the location "Winnipeg, MB". The way to write is open. I ask the user in chat.
 3. **Labels:** `03 / About` and `04 / Contact` are accepted.
 4. **Background text:** accepted as written. No institution names.
+5. **Email (later answer, 2026-12-06):** the user gave the address in chat. The page builds the link with a script. The address is not in the page text. The location line is "Winnipeg, MB". The address is in the page source, in encoded form, and it is public by the user's choice.

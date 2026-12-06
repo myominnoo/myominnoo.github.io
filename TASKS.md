@@ -10,7 +10,7 @@ How to use this file:
 - Write a spec in `specs/` and get approval before you build a page.
 
 ## Handoff note
-Current task: M6 / S6.3 (Contact page). The user gave no email. The Contact page shows only Winnipeg, MB. Ask the user how visitors write to them.
+Current task: M6 done. Next: M7 (search, sitemap, titles, descriptions). Start with the search spec. The user must approve it.
 Last result: `specs/work.md` is written (draft). It proposes six public candidate examples.
 Blockers: none for M5. The public CV file is still to come (drop it at `public/cv/myominnoo-cv.pdf`). Separate item: the user must approve `.ua/.understandignore` before the repository analysis scan starts.
 
@@ -77,8 +77,8 @@ Result: both pages work.
 
 - [x] S6.1 Write `specs/about-contact.md`. Check: the user approves.
 - [x] S6.2 Build the About page. Source: public information and the CV. Check: the user approves the text.
-- [ ] S6.3 Build the Contact page with one email link. Check: the link works.
-- [ ] M6 done: commit and push.
+- [x] S6.3 Build the Contact page with one email link. Check: the link works.
+- [x] M6 done: commit and push.
 
 ## M7 Search and feeds
 Result: search, sitemap, and feed work.
