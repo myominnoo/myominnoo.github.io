@@ -10,7 +10,7 @@ How to use this file:
 - Write a spec in `specs/` and get approval before you build a page.
 
 ## Handoff note
-Current task: M6 done. Next: M7 (search, sitemap, titles, descriptions). Start with the search spec. The user must approve it.
+Current task: M7 / S7.0 (doing). Waiting for the user to approve `specs/search-seo.md` and answer four questions in it.
 Last result: `specs/work.md` is written (draft). It proposes six public candidate examples.
 Blockers: none for M5. The public CV file is still to come (drop it at `public/cv/myominnoo-cv.pdf`). Separate item: the user must approve `.ua/.understandignore` before the repository analysis scan starts.
 
@@ -83,6 +83,7 @@ Result: both pages work.
 ## M7 Search and feeds
 Result: search, sitemap, and feed work.
 
+- [~] S7.0 (doing, waits for approval) Write `specs/search-seo.md`. Check: the user approves.
 - [ ] S7.1 Add Pagefind. Check: a search for a known word finds the right page.
 - [ ] S7.2 Add the sitemap. Check: it lists all pages.
 - [ ] S7.3 Add page titles and descriptions. Check: each page has both.
