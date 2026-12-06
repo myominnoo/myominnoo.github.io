@@ -12,7 +12,7 @@ How to use this file:
 ## Handoff note
 Current task: M3 / S3.1 (not started). Write `specs/home.md`.
 Last result: M2 done. The Build workflow passes on GitHub and uploads the `site` file (about 0.7 MB). The live site is unchanged.
-Blockers: S3.2 needs the user's CV path. Separate item: the user must approve `.ua/.understandignore` before the repository analysis scan starts.
+Blockers: none for S3.1. S3.2 uses the CV that the user names. The CV files are in the confidential `jobs` directory (`cv/`). Never copy them into this repository. Ask for approval of each fact before it goes on the website. Separate item: the user must approve `.ua/.understandignore` before the repository analysis scan starts.
 
 ---
 
