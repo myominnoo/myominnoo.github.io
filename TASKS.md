@@ -10,9 +10,9 @@ How to use this file:
 - Write a spec in `specs/` and get approval before you build a page.
 
 ## Handoff note
-Current task: M5 / S5.1 (not started). Write `specs/work.md`.
-Last result: M4 done. The Academic page works with 44 papers, a CV placeholder, and print styles. Four doubtful publication records stay out until the user confirms them.
-Blockers: S5.3 needs the user to approve each item from the `jobs` directory before use. The public CV file is still to come (drop it at `public/cv/myominnoo-cv.pdf`). Separate item: the user must approve `.ua/.understandignore` before the repository analysis scan starts.
+Current task: M5 / S5.1 (doing). Waiting for the user to approve `specs/work.md`.
+Last result: `specs/work.md` is written (draft). It proposes six public candidate examples.
+Blockers: The user must approve the spec and answer four questions in it. S5.3 needs approval of each example. The public CV file is still to come (drop it at `public/cv/myominnoo-cv.pdf`). Separate item: the user must approve `.ua/.understandignore` before the repository analysis scan starts.
 
 ---
 
@@ -66,7 +66,7 @@ Result: the Academic page works.
 ## M5 Work page
 Result: the Work page works. It is quiet.
 
-- [ ] S5.1 Write `specs/work.md`. Check: the user approves.
+- [~] S5.1 (doing, waits for approval) Write `specs/work.md`. Check: the user approves.
 - [ ] S5.2 Add the `projects` data file from public information and the CV. Check: each project has problem, method, and result.
 - [ ] S5.3 Ask the user to approve each item from the `jobs` directory before use. Check: the user approves each item in chat. Record only approved items.
 - [ ] S5.4 Build the Work page. Check: no buttons, no pop-ups, no prices, no testimonials.
