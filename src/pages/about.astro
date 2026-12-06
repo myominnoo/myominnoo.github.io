@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base
+  title="About | Myo Minn Oo"
+  description="Epidemiologist and medical doctor. How I came to this work, and what I believe."
+  bare
+>
+  <p class="label marker">03 / About</p>
+
+  <section class="hero">
+    <h1>About</h1>
+    <p class="lead">
+      I trained as a doctor in Myanmar. I saw that many patients arrived late, or never arrived at all. That question stayed with me, and it led me from the clinic to epidemiology.
+    </p>
+    <p class="story">
+      I worked on HIV and tuberculosis programs, then studied for a PhD on migrants and tuberculosis at the border between Thailand and Myanmar. After that I worked on research in Kenya, in Papua New Guinea, and in Canada. The settings changed. The question stayed the same: how does a good idea reach the person who needs it?
+    </p>
+    <p class="story">
+      I now live in Winnipeg. I lead research with Indigenous-led partners and I continue academic work in HIV and infection. I also write code and build tools, because clear data makes clear decisions easier.
+    </p>
+  </section>
+
+  <section class="detail" id="believe">
+    <h2>What I believe</h2>
+    <div class="content">
+      <ul class="plain">
+        <li>Data belongs to the people it describes.</li>
+        <li>A fair result needs a fair method.</li>
+        <li>Good work should be easy to check.</li>
+        <li>Teams grow when knowledge is shared.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="detail" id="background">
+    <h2>Background</h2>
+    <div class="content">
+      <p>
+        Medicine and PhD, in Myanmar and Thailand. Postdoctoral work in Canada. I speak Burmese, Lisu, and English, and some other languages.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .marker {
+    margin: 0;
+    padding: var(--space-3) var(--pad-x);
+    border-bottom: 1px solid var(--line);
+  }
+  .hero { padding: var(--pad-y) var(--pad-x); }
+  .lead {
+    max-width: var(--measure-lead);
+    margin: var(--space-5) 0 0;
+    font-size: var(--size-lead);
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .story {
+    max-width: var(--measure-lead);
+    margin: var(--space-4) 0 0;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .detail {
+    padding: var(--pad-y) var(--pad-x);
+    border-top: 1px solid var(--line);
+    scroll-margin-top: var(--nav-height);
+  }
+  .detail h2 {
+    margin: 0 0 var(--space-5);
+    font-size: var(--size-title);
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+  .content p { margin: 0; max-width: var(--measure-lead); color: var(--muted); line-height: 1.6; }
+  .plain { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .plain li {
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  @media (min-width: 48rem) {
+    .detail {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: var(--space-6);
+    }
+    .detail h2 { margin: 0; }
+  }
+</style>

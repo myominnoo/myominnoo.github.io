@@ -1,6 +1,6 @@
 # About and Contact pages spec (M6)
 
-Status: draft. Waiting for user approval (task S6.1).
+Status: approved by the user on 2026-12-06, with the answers at the end of this file. One point stays open: the way to write on the Contact page.
 Text source: `specs/content.md` (About and Contact sections). Style source: `specs/design-tokens.md`.
 Paths: `/about/` and `/contact/`.
 
@@ -102,3 +102,9 @@ Out of scope:
 2. **Which address.** Which email address goes on the page? Give it in chat. I do not take it from the repository or the jobs directory.
 3. **Numbering.** Do you accept the labels `03 / About` and `04 / Contact`? The header order is Academic, Work, About, Contact.
 4. **Background paragraph.** The approved text says "Medicine and PhD, in Myanmar and Thailand." Do you accept it as it stands, with no institution names?
+
+## Answers from the user (2026-12-06)
+1. **Email protection:** reduce spam. Do not put a plain address in the HTML.
+2. **Address:** the user gave no email address. The user wrote "no address, just Winnipeg, MB". The Contact page shows the location "Winnipeg, MB". The way to write is open. I ask the user in chat.
+3. **Labels:** `03 / About` and `04 / Contact` are accepted.
+4. **Background text:** accepted as written. No institution names.
