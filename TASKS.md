@@ -10,9 +10,9 @@ How to use this file:
 - Write a spec in `specs/` and get approval before you build a page.
 
 ## Handoff note
-Current task: M2 / S2.1 (not started). Write `specs/setup.md`.
-Last result: M1 done. All design tokens, layout, and phone and tablet values are in `specs/design-tokens.md`.
-Blockers: The user must approve the stack (Astro) in S2.1. Separate item: the user must approve `.ua/.understandignore` before the repository analysis scan starts.
+Current task: M2 / S2.1 (doing). Waiting for the user to approve `specs/setup.md`.
+Last result: `specs/setup.md` is written. It proposes Astro, npm, and Pagefind.
+Blockers: The user must approve the set-up spec. Separate item: the user must approve `.ua/.understandignore` before the repository analysis scan starts.
 
 ---
 
@@ -36,7 +36,7 @@ Result: design tokens from the reference site.
 ## M2 Project set-up
 Result: an empty Astro site builds and deploys to a preview.
 
-- [ ] S2.1 Write `specs/setup.md`. Check: the user approves the stack.
+- [~] S2.1 (doing, waits for approval) Write `specs/setup.md`. Check: the user approves the stack.
 - [ ] S2.2 Start the Astro project. Check: `npm run build` passes.
 - [ ] S2.3 Write `src/styles/tokens.css` from the approved tokens. Check: a test page uses the tokens.
 - [ ] S2.4 Add the shared layout: header, navigation, footer. Check: it shows on every page.
