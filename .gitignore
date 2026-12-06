@@ -6,3 +6,10 @@
 /.quarto/
 /_site/
 **/*.quarto_ipynb
+
+# Local and sensitive notes
+.local/
+
+# macOS
+.DS_Store
+**/.DS_Store
