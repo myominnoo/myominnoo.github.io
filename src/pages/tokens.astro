@@ -9,7 +9,6 @@ const colors = ['bg', 'bg-raised', 'bg-sunken', 'ink', 'muted', 'faint', 'line',
       <p class="label">00 / Design tokens</p>
       <h1>Tokens test page.</h1>
       <p class="lead">Colors, fonts, buttons, and tags from <code>specs/design-tokens.md</code>.</p>
-      <p><button class="button toggle" id="toggle" type="button">Switch theme</button></p>
 
       <section>
         <p class="label">Colors</p>
@@ -46,12 +45,5 @@ const colors = ['bg', 'bg-raised', 'bg-sunken', 'ink', 'muted', 'faint', 'line',
       .chip { height: 48px; border: 1px solid var(--line); margin-bottom: var(--space-2); }
       .row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
       .lead { max-width: var(--measure-lead); font-size: var(--size-lead); line-height: 1.6; color: var(--muted); }
-      button.toggle { font: inherit; cursor: pointer; }
     </style>
 
-<script is:inline>
-      document.getElementById('toggle').addEventListener('click', () => {
-        const r = document.documentElement;
-        r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark';
-      });
-    </script>

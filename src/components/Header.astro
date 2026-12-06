@@ -1,4 +1,5 @@
 ---
+import ThemeToggle from './ThemeToggle.astro';
 // Sticky navigation bar. Values come from specs/design-tokens.md.
 const links = [
   { href: '/academic/', label: 'Academic' },
@@ -17,6 +18,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(href);
         <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a>
       ))}
     </nav>
+    <ThemeToggle />
     <button class="menu" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open main menu">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
         <path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="1.5" fill="none" />
@@ -81,6 +83,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(href);
 
   /* Phone: links sit in a panel under the bar. */
   @media (max-width: 47.99rem) {
+    .bar :global(.theme-toggle) { margin-left: auto; }
     .links {
       display: none;
       position: absolute;
