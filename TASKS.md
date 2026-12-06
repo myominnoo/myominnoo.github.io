@@ -67,7 +67,7 @@ Result: the Academic page works.
 Result: the Work page works. It is quiet.
 
 - [x] S5.1 Write `specs/work.md`. Check: the user approves.
-- [ ] S5.2 Add the `projects` data file from public information and the CV. Check: each project has problem, method, and result.
+- [x] S5.2 Add the `projects` data file from public information and the CV. Check: each project has problem, method, and result.
 - [ ] S5.3 Ask the user to approve each item from the `jobs` directory before use. Check: the user approves each item in chat. Record only approved items.
 - [ ] S5.4 Build the Work page. Check: no buttons, no pop-ups, no prices, no testimonials.
 - [ ] M5 done: commit and push.
