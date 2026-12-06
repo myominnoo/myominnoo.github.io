@@ -20,7 +20,11 @@
     "title": "A drug checking service app for a local health organization",
     "problem": "A drug checking service needed one secure place to record and review its work.",
     "method": "I built a web application in R. It has secure sign-in, a database, and forms to add and edit records.",
-    "result": "Staff use the app, and its data supports the service's public reports."
+    "result": "Staff use the app, and its data supports the service's public reports.",
+    "resultLink": {
+      "text": "public reports",
+      "url": "https://example.invalid/removed"
+    }
   },
   {
     "group": "Data products",

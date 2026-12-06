@@ -8,6 +8,14 @@ interface Example {
   method: string;
   result: string;
   url?: string;
+  resultLink?: { text: string; url: string };
+}
+// Split a result so that one phrase can be a link.
+function parts(e: Example) {
+  const l = e.resultLink;
+  const i = l ? e.result.indexOf(l.text) : -1;
+  if (!l || i < 0) return null;
+  return { before: e.result.slice(0, i), after: e.result.slice(i + l.text.length), link: l };
 }
 interface Props {
   examples: Example[];
@@ -28,7 +36,7 @@ const groups = [...new Set(examples.map((e) => e.group))].map((name) => ({
           <dl>
             <div><dt class="label">Problem</dt><dd>{e.problem}</dd></div>
             <div><dt class="label">Method</dt><dd>{e.method}</dd></div>
-            <div><dt class="label">Result</dt><dd>{e.result}</dd></div>
+            <div><dt class="label">Result</dt><dd>{parts(e) ? (<>{parts(e).before}<a href={parts(e).link.url}>{parts(e).link.text}</a>{parts(e).after}</>) : e.result}</dd></div>
           </dl>
         </li>
       ))}
