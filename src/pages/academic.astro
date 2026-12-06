@@ -3,6 +3,12 @@ import Base from '../layouts/Base.astro';
 import ThemeCell from '../components/ThemeCell.astro';
 import PublicationList from '../components/PublicationList.astro';
 import publications from '../data/publications.json';
+import { existsSync, statSync } from 'node:fs';
+
+// The public CV. The user adds this file later. Until then, the page shows a placeholder.
+const cvPath = 'public/cv/myominnoo-cv.pdf';
+const hasCv = existsSync(cvPath);
+const cvSize = hasCv ? `${Math.max(1, Math.round(statSync(cvPath).size / 1024))} KB` : '';
 
 const first = publications.filter((p) => p.firstAuthor);
 const co = publications.filter((p) => !p.firstAuthor);
@@ -62,6 +68,20 @@ const co = publications.filter((p) => !p.firstAuthor);
       </p>
     </div>
   </section>
+
+  <section class="detail" id="cv">
+    <h2>CV</h2>
+    <div class="content">
+      {hasCv ? (
+        <p>
+          <a class="cv-link" href="/cv/myominnoo-cv.pdf">Download the CV (PDF)</a>
+          <span class="size"> {cvSize}</span>
+        </p>
+      ) : (
+        <p>The CV will be added soon.</p>
+      )}
+    </div>
+  </section>
 </Base>
 
 <style>
@@ -101,6 +121,15 @@ const co = publications.filter((p) => !p.firstAuthor);
   }
   .content p { margin: 0; max-width: var(--measure-lead); color: var(--muted); line-height: 1.6; }
   .content .intro { margin-bottom: var(--space-6); }
+  .cv-link {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 3px;
+    transition: color var(--fast), text-decoration-color var(--fast);
+  }
+  .cv-link:hover { color: var(--accent-ink); text-decoration-color: currentColor; }
+  .size { font-family: var(--font-mono); font-size: var(--size-label); letter-spacing: var(--tracking-label); }
   @media (min-width: 48rem) {
     .detail {
       display: grid;

@@ -59,7 +59,7 @@ Result: the Academic page works.
 - [x] S4.1 Write `specs/academic.md`. Check: the user approves.
 - [x] S4.2 Add the `publications` data file. Source: public records (ORCID, Google Scholar, DOI) and the CV. Check: each paper has a DOI link.
 - [x] S4.3 Build the research, publications, and teaching sections. Check: the page reads from the data file.
-- [ ] S4.4 Add the CV download. Check: the link opens the CV. The user approves the file.
+- [x] S4.4 Add the CV download. Check: the link opens the CV. The user approves the file.
 - [ ] S4.5 Add the print style sheet. Check: the print preview is clean.
 - [ ] M4 done: commit and push.
 
