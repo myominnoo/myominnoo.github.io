@@ -11,7 +11,7 @@ How to use this file:
 
 ## Handoff note
 Current task: M2 / S2.5 (not started). Add light and dark themes with a toggle.
-Last result: S2.4 done. `Base.astro`, `Header.astro`, and `Footer.astro` work on desktop and phone. The header links point to pages that M4 to M6 will build.
+Last result: S2.4 done. `Base.astro`, `Header.astro`, and `Footer.astro` work on desktop and phone. The header links point to pages that M4 to M6 will build. The header logo is now the Pelican Launcher icon.
 Blockers: none. Separate item: the user must approve `.ua/.understandignore` before the repository analysis scan starts.
 
 ---
