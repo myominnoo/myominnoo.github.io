@@ -1,9 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
+
+// The address is not written in the page as plain text.
+// A small script builds the link in the browser. This reduces spam.
+const user = Buffer.from('dr.myominnoo').toString('base64');
+const host = Buffer.from('gmail.com').toString('base64');
 ---
 <Base
   title="About | Myo Minn Oo"
-  description="Epidemiologist and medical doctor. How I came to this work, and what I believe."
+  description="Epidemiologist and medical doctor. How I came to this work, what I believe, and how to write to me."
   bare
 >
   <p class="label marker">03 / About</p>
@@ -41,9 +46,45 @@ import Base from '../layouts/Base.astro';
       </p>
     </div>
   </section>
+
+  <section class="detail" id="contact">
+    <h2>Contact</h2>
+    <div class="content">
+      <p>For research, review, or collaboration, write to me.</p>
+      <p class="mail-line">
+        <a class="mail" id="mail" href="/about/" data-u={user} data-h={host} hidden></a>
+        <noscript>The email address needs JavaScript to show.</noscript>
+      </p>
+      <p class="place label">Winnipeg, MB</p>
+    </div>
+  </section>
 </Base>
 
+<script>
+  const a = document.getElementById('mail') as HTMLAnchorElement | null;
+  if (a) {
+    const addr = atob(a.dataset.u ?? '') + '@' + atob(a.dataset.h ?? '');
+    a.href = 'mailto:' + addr;
+    a.textContent = addr;
+    a.hidden = false;
+  }
+</script>
+
 <style>
+  .mail-line { margin-top: var(--space-4); }
+  .mail {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+    transition: color var(--fast), text-decoration-color var(--fast);
+  }
+  .mail:hover { color: var(--accent-ink); text-decoration-color: currentColor; }
+  .content .place { margin-top: var(--space-3); }
   .marker {
     margin: 0;
     padding: var(--space-3) var(--pad-x);

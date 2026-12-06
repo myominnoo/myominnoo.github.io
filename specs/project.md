@@ -34,8 +34,7 @@ Make a new resume website for Myo Minn Oo.
 | Home | `/` | Name, one plain sentence, two equal links: Academic and Work |
 | Academic | `/academic` | Research focus, publications, grants, teaching, talks, CV download |
 | Work | `/work` | Problems solved, selected projects, methods and tools, contact line |
-| About | `/about` | Short biography |
-| Contact | `/contact` | One email link |
+| About | `/about` | Short biography, and a Contact section with one email link |
 
 ## Data files
 Keep all facts in data files (YAML or JSON). Pages read from them.

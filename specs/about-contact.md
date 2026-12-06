@@ -109,3 +109,4 @@ Out of scope:
 3. **Labels:** `03 / About` and `04 / Contact` are accepted.
 4. **Background text:** accepted as written. No institution names.
 5. **Email (later answer, 2026-12-06):** the user gave the address in chat. The page builds the link with a script. The address is not in the page text. The location line is "Winnipeg, MB". The address is in the page source, in encoded form, and it is public by the user's choice.
+6. **Change (2026-12-06):** the user moved Contact into the About page. There is no `/contact/` page. The About page has a "Contact" section (`/about/#contact`) after "Background". The header has no Contact link. The footer and the Work page link to `/about/#contact`. The label `04 / Contact` is not used. Read the Contact page parts of this spec as parts of that section.

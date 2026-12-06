@@ -106,7 +106,7 @@ I now live in Winnipeg. I lead research with Indigenous-led partners and continu
 **Background**
 Medicine and PhD, in Myanmar and Thailand. Postdoctoral work in Canada. I speak Burmese, Lisu, and English, and some other languages.
 
-## Contact
+## Contact (a section of the About page)
 **Contact**
 
 For research, review, or collaboration, write to me.
