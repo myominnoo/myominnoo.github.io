@@ -87,7 +87,8 @@ Result: search, sitemap, and feed work.
 - [ ] S7.1 Add Pagefind. Check: a search for a known word finds the right page.
 - [ ] S7.2 Add the sitemap. Check: it lists all pages.
 - [ ] S7.3 Add page titles and descriptions. Check: each page has both.
-- [ ] S7.4 Add analytics, only if the user approves. Check: no cookie banner is needed.
+- [ ] S7.4 Add Google Analytics and a footer line. The user approved it on 2026-12-06. Check: it loads on public pages only.
+- [ ] S7.5 Make the social preview image. Check: the user approves it.
 - [ ] M7 done: commit and push.
 
 ## M8 Check
