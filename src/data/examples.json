@@ -20,19 +20,7 @@
     "title": "A drug checking service app for a local health organization",
     "problem": "A drug checking service needed one secure place to record and review its work.",
     "method": "I built a web application in R. It has secure sign-in, a database, and forms to add and edit records.",
-    "result": "Staff use the app, and its data supports the service's public reports.",
-    "resultLink": {
-      "text": "public reports",
-      "url": "https://example.invalid/removed"
-    }
-  },
-  {
-    "group": "Data products",
-    "title": "mStats, Stata-style commands in R",
-    "problem": "Many health researchers know Stata commands. Moving to R can be slow for them.",
-    "method": "I wrote an R package with commands that copy the Stata names, options, and output. I checked results against published reference output.",
-    "result": "The package has a public documentation site and lessons. It is a hobby project that I built with AI. Check its results before you use them for important decisions.",
-    "url": "https://myominnoo.github.io/mStats/"
+    "result": "Staff use the app, and its data supports the service's public reports."
   },
   {
     "group": "Data products",
@@ -73,6 +61,14 @@
     "method": "I started a small R package that adds helper functions for mongolite.",
     "result": "The package is at an early stage and has no documentation yet.",
     "url": "https://github.com/myominnoo/mongoliteExtra"
+  },
+  {
+    "group": "Others",
+    "title": "mStats, Stata-style commands in R",
+    "problem": "Many health researchers know Stata commands. Moving to R can be slow for them.",
+    "method": "I wrote an R package with commands that copy the Stata names, options, and output. I checked results against published reference output.",
+    "result": "The package has a public documentation site and lessons. It is a hobby project that I built with AI. Check its results before you use them for important decisions.",
+    "url": "https://myominnoo.github.io/mStats/"
   },
   {
     "group": "Others",
