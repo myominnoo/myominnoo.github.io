@@ -107,10 +107,11 @@ const host = Buffer.from('gmail.com').toString('base64');
       column-gap: var(--space-7);
       align-items: start;
     }
-    .hero > :not(.portrait) { grid-column: 1; }
+    .hero > :not(.portrait):not(:global(.bar)) { grid-column: 1; }
+    .hero > :global(.bar) { grid-row: 1; margin-bottom: var(--pad-y); }
     .portrait {
       grid-column: 2;
-      grid-row: 1 / span 4;
+      grid-row: 2 / span 4;
       width: 200px;
       height: 200px;
       margin: 0;
