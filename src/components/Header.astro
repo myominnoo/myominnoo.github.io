@@ -2,20 +2,20 @@
 import ThemeToggle from './ThemeToggle.astro';
 // Sticky navigation bar. Values come from specs/design-tokens.md.
 const links = [
-  { href: '/academic/', label: 'Academic' },
-  { href: '/work/', label: 'Work' },
-  { href: '/about/', label: 'About' },
+  { href: '/#academic', label: 'Academic', section: 'academic' },
+  { href: '/#work', label: 'Work', section: 'work' },
+  { href: '/#about', label: 'About', section: 'about' },
   { href: '/search/', label: 'Search' },
 ];
 const path = Astro.url.pathname;
-const isCurrent = (href: string) => path === href || path.startsWith(href);
+const isCurrent = (href: string) => !href.includes('#') && (path === href || path.startsWith(href));
 ---
 <header class="site-header">
   <div class="bar">
     <a class="logo" href="/" aria-label="Myo Minn Oo, home">MMO</a>
     <nav id="site-nav" class="links" aria-label="Main">
       {links.map((l) => (
-        <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a>
+        <a href={l.href} data-section={l.section} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a>
       ))}
     </nav>
     <ThemeToggle />
@@ -71,7 +71,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(href);
     transition: color var(--fast);
   }
   .links a:hover,
-  .links a[aria-current='page'] { color: var(--ink); }
+  .links a[aria-current] { color: var(--ink); }
   .menu {
     width: var(--control-height);
     border: 0;
@@ -106,6 +106,34 @@ const isCurrent = (href: string) => path === href || path.startsWith(href);
 </style>
 
 <script>
+  // On the Home page, mark the link of the section on screen as current.
+  const sectionLinks = [...document.querySelectorAll<HTMLAnchorElement>('#site-nav a[data-section]')];
+  const targets = sectionLinks
+    .map((a) => ({ a, el: document.getElementById(a.dataset.section ?? '') }))
+    .filter((t): t is { a: HTMLAnchorElement; el: HTMLElement } => t.el !== null);
+  if (targets.length) {
+    let ticking = false;
+    const mark = () => {
+      ticking = false;
+      const line = window.scrollY + window.innerHeight / 2;
+      let on = -1;
+      targets.forEach((t, i) => {
+        if (t.el.getBoundingClientRect().top + window.scrollY <= line) on = i;
+      });
+      targets.forEach((t, i) => {
+        if (i === on) t.a.setAttribute('aria-current', 'location');
+        else t.a.removeAttribute('aria-current');
+      });
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(mark);
+      }
+    }, { passive: true });
+    mark();
+  }
+
   const button = document.querySelector<HTMLButtonElement>('.site-header .menu');
   const nav = document.getElementById('site-nav');
   button?.addEventListener('click', () => {

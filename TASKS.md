@@ -125,15 +125,15 @@ Result: a two-mode ruler with section names, and a Home page with all three sect
 ## M10c Docked names and one page
 Result: names that dock and move with the scroll, and a one-page site. Spec: `specs/hud.md` (M10c and One page sections).
 
-- [~] S10.10b Spec approval. Check: the user approves the one-page change and the removal of the three pages.
+- [x] S10.10b Spec approval. Check: the user approves the one-page change and the removal of the three pages.
 - [ ] S10.11 Letters and the three docked states.
 - [ ] S10.12 Scroll-linked change with stagger.
 - [ ] S10.13 Hover blends from the dock to the map.
 - [ ] S10.14 Run all checks (names).
-- [ ] S10.15 Header and footer links to the sections.
-- [ ] S10.16 Remove the three pages; add redirects.
-- [ ] S10.17 Index Home in full; head and sitemap.
-- [ ] S10.18 Update docs and run all checks.
+- [x] S10.15 Header and footer links to the sections.
+- [x] S10.16 Remove the three pages; add redirects.
+- [x] S10.17 Index Home in full; head and sitemap.
+- [x] S10.18 Update docs and run all checks.
 - [ ] M10c done: commit and push.
 
 ## M9 Deploy

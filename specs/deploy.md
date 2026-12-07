@@ -52,11 +52,11 @@ Write a new `README.md`: what the site is, how to build it (`npm run build`), th
 2. For a full rollback: restore the old history from the backup bundle, set the Pages source back to "branch `main`, `/docs`". This brings back the old CV, so I advise against it unless the new site is badly broken.
 
 ## Checks after go-live
-1. `https://myominnoo.github.io/` shows the new Home page. Academic, Work, About, and Search work.
+1. `https://myominnoo.github.io/` shows the new Home page with the Academic, Work, and About sections. The header buttons jump to them. Search works.
 2. A wrong address shows the new 404 page.
 3. `/sitemap-index.xml` and `/robots.txt` load. `/og.png` loads.
 4. The old CV address `/assets/docs/cv_full.pdf` returns 404.
-5. The Google Analytics tag is on Home, Academic, Work, and About, and not on `/search/`, `/tokens/`, or the 404 page.
+5. The Google Analytics tag is on Home, and not on `/search/`, `/tokens/`, or the 404 page.
 6. A search for "tuberculosis" finds Academic.
 7. The page source has no plain email address, no phone number, and no street address.
 8. The deploy workflow shows a green run.

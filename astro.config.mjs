@@ -9,9 +9,12 @@ export default defineConfig({
   // Old web addresses. Each one becomes a small page that sends the visitor to the new page.
   // The two old .html files are plain files in public/.
   redirects: {
-    '/projects': '/work/',
+    '/academic': '/#academic',
+    '/work': '/#work',
+    '/about': '/#about',
+    '/projects': '/#work',
     '/blog': '/',
-    '/r-shiny': '/work/',
+    '/r-shiny': '/#work',
   },
-  integrations: [sitemap({ filter: (page) => !page.includes('/tokens/') && !page.includes('/404') && !/\/(projects|blog|r-shiny)\/?$/.test(page) })],
+  integrations: [sitemap({ filter: (page) => !page.includes('/tokens/') && !page.includes('/404') && !/\/(academic|work|about|projects|blog|r-shiny)\/?$/.test(page) })],
 });

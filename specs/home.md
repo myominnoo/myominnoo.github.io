@@ -90,3 +90,6 @@ Out of scope:
 1. Do you want a role line under the name, such as "Epidemiologist and medical doctor"? The approved text has none. I recommend none.
 2. Do you accept outline index chips instead of the blue fill?
 3. Do you accept the meta line "Winnipeg, Canada" under the intro?
+
+## One page (2026-12-06)
+Home now holds the Academic, Work, and About sections. The pages `/academic/`, `/work/`, and `/about/` are removed. Their old addresses redirect to `/#academic`, `/#work`, and `/#about`. The door cards are gone. See `specs/hud.md`, section "One page".
