@@ -19,7 +19,7 @@ The user asked for both features on 2026-12-06 and chose to build them before go
 8. Fallbacks: a solid background when `backdrop-filter` is not supported or when `prefers-reduced-transparency` is set. The bar does not print.
 
 ## Part B. Percent ruler
-1. A fixed strip on the right edge, 60px wide, shown from 1280px wide. It is not shown below 1280px, so it never covers text. It is not shown on touch screens.
+1. A fixed strip on the right edge, 60px wide, shown from 1024px wide. It is not shown below 1280px, so it never covers text. It is not shown on touch screens.
 2. Glass background with a blur and a fade toward the left.
 3. 101 ticks, one for each 1% of the page height. The ticks scroll with the page. A number shows every 5%.
 4. A box marks the visible part of the page. It has a percent readout.

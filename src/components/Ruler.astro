@@ -7,7 +7,8 @@ const marks = Array.from({ length: 101 }, (_, i) => i);
   <div class="glass"></div>
   <div class="track">
     {marks.map((i) => (
-      <span class:list={['tick', { five: i % 5 === 0, ten: i % 10 === 0 }]} style={`top:${i}%`}>
+      <span class:list={['tick', { five: i % 5 === 0, ten: i % 10 === 0 }]} style={`top:${i}%;--i:${i}`}>
+        <i></i>
         {i % 5 === 0 && <b>{String(i).padStart(3, '0')}</b>}
       </span>
     ))}
@@ -31,7 +32,7 @@ const marks = Array.from({ length: 101 }, (_, i) => i);
     font-size: 9px;
     letter-spacing: 0.08em;
   }
-  @media (min-width: 80rem) and (hover: hover) {
+  @media (min-width: 64rem) and (hover: hover) {
     .ruler { display: block; }
   }
   @media print {
@@ -60,13 +61,30 @@ const marks = Array.from({ length: 101 }, (_, i) => i);
   .tick {
     position: absolute;
     right: 0;
+    width: 60px;
+    height: 1px;
+  }
+  .tick i {
+    position: absolute;
+    right: 0;
+    top: 0;
     width: 7px;
     height: 1px;
     background: var(--ink);
     opacity: 0.55;
+    transform-origin: right center;
+    transition: transform 140ms ease-out;
+    animation: grow 600ms ease-out both;
+    animation-delay: calc(var(--i) * 8ms);
   }
-  .tick.five { width: 14px; opacity: 0.8; }
-  .tick.ten { width: 20px; opacity: 0.9; }
+  .tick.five i { width: 14px; opacity: 0.8; }
+  .tick.ten i { width: 20px; opacity: 0.9; }
+  @keyframes grow {
+    from { transform: scaleX(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tick i { animation: none; transition: none; }
+  }
   .tick b {
     position: absolute;
     right: 24px;
@@ -101,6 +119,9 @@ const marks = Array.from({ length: 101 }, (_, i) => i);
     const track = ruler.querySelector<HTMLElement>('.track')!;
     const here = ruler.querySelector<HTMLElement>('.here')!;
     const hover = ruler.querySelector<HTMLElement>('.hover')!;
+    const ticks = [...ruler.querySelectorAll<HTMLElement>('.tick')];
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let pointerY = -1000;
     const fmt = (p: number) => String(Math.round(Math.min(100, Math.max(0, p)))).padStart(3, '0');
     let docH = 1;
     let queued = false;
@@ -111,6 +132,17 @@ const marks = Array.from({ length: 101 }, (_, i) => i);
       track.style.height = docH + 'px';
       track.style.transform = `translate3d(0, ${-window.scrollY}px, 0)`;
       here.style.top = vh / 2 + 'px';
+      if (!calm) {
+        // Ticks near the middle line or the pointer grow, like a ruler under a lens.
+        ticks.forEach((t, i) => {
+          const y = (i / 100) * docH - window.scrollY;
+          if (y < -200 || y > vh + 200) return;
+          const near = Math.max(1 - Math.abs(y - vh / 2) / 140, 0);
+          const point = Math.max(1 - Math.abs(y - pointerY) / 90, 0);
+          const grow = Math.max(near * 0.8, point * 1.4);
+          (t.firstElementChild as HTMLElement).style.transform = grow > 0.01 ? `scaleX(${(1 + grow).toFixed(2)})` : '';
+        });
+      }
       here.querySelector('b')!.textContent = fmt(((window.scrollY + vh / 2) / docH) * 100);
     };
     const queue = () => {
@@ -131,7 +163,13 @@ const marks = Array.from({ length: 101 }, (_, i) => i);
 
     ruler.addEventListener('pointermove', (e) => {
       hover.style.top = e.clientY + 'px';
+      pointerY = e.clientY;
+      queue();
       hover.querySelector('b')!.textContent = fmt(((window.scrollY + e.clientY) / docH) * 100);
+    });
+    ruler.addEventListener('pointerleave', () => {
+      pointerY = -1000;
+      queue();
     });
     ruler.addEventListener('click', (e) => {
       const target = window.scrollY + e.clientY - window.innerHeight / 2;
