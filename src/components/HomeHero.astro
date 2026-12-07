@@ -2,7 +2,10 @@
 // The top of the Home page: who I am, and what I can do. Text on the left, portrait on the right.
 import { Image } from 'astro:assets';
 import portrait from '../assets/portrait.webp';
+import portraitDark from '../assets/portrait-dark.webp';
 import profile from '../data/profile.json';
+import { existsSync } from 'node:fs';
+const hasCv = existsSync('public/cv/myominnoo-cv.pdf');
 ---
 <section class="hero">
   <div class="text">
@@ -16,12 +19,11 @@ import profile from '../data/profile.json';
       <div><dt class="label"><a href="/work/data-and-tools/">Data</a></dt><dd>Analysis, reports, and dashboards that others can repeat.</dd></div>
       <div><dt class="label"><a href="/work/partnership-and-capacity/">Partnership</a></dt><dd>Work under community direction. Leave teams stronger.</dd></div>
     </dl>
-    <p class="facts label">
-      <span>MBBS, PhD</span><span>Burmese, Lisu, English</span><span>{profile.location}</span>
-    </p>
+    {hasCv && <p class="cv label"><a href="/cv/myominnoo-cv.pdf">CV (PDF)</a></p>}
   </div>
   <figure class="photo">
-    <Image src={portrait} alt="Portrait of Myo Minn Oo" width={480} height={600} loading="eager" />
+    <Image class="light" src={portrait} alt="Portrait of Myo Minn Oo" width={480} height={600} loading="eager" />
+    <Image class="dark" src={portraitDark} alt="" aria-hidden="true" width={480} height={600} loading="eager" />
     <figcaption class="label">{profile.location}</figcaption>
   </figure>
 </section>
@@ -70,12 +72,9 @@ import profile from '../data/profile.json';
   .can dt a { color: var(--ink); text-decoration: none; transition: color var(--fast); }
   .can dt a:hover { color: var(--accent-ink); }
   .can dd { margin: 0; color: var(--muted); line-height: 1.5; }
-  .facts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2) var(--space-5);
-    margin: var(--space-5) 0 0;
-  }
+  .cv { margin: var(--space-5) 0 0; }
+  .cv a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; transition: color var(--fast), text-decoration-color var(--fast); }
+  .cv a:hover { color: var(--accent-ink); text-decoration-color: currentColor; }
   .photo { position: relative; margin: 0; max-width: 22rem; }
   @media (min-width: 64rem) { .photo { justify-self: end; width: 100%; } }
   .photo :global(img) {
@@ -87,6 +86,10 @@ import profile from '../data/profile.json';
     object-position: center top;
     border: 1px solid var(--line);
   }
+  /* The dark theme uses a photo with a night background. */
+  .photo :global(img.dark) { display: none; }
+  :global(:root[data-theme='dark']) .photo :global(img.light) { display: none; }
+  :global(:root[data-theme='dark']) .photo :global(img.dark) { display: block; }
   .photo figcaption {
     position: absolute;
     left: 0;

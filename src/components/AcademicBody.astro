@@ -3,15 +3,10 @@
 import SectionBar from './SectionBar.astro';
 import CardGrid from './CardGrid.astro';
 import KeyPapers from './KeyPapers.astro';
-import { existsSync, statSync } from 'node:fs';
 
-// The public CV. The user adds this file later. Until then, the page shows a placeholder.
-const cvPath = 'public/cv/myominnoo-cv.pdf';
-const hasCv = existsSync(cvPath);
-const cvSize = hasCv ? `${Math.max(1, Math.round(statSync(cvPath).size / 1024))} KB` : '';
 ---
 <section class="hero" data-ruler="Academic" id="academic">
-  <SectionBar label="01 / Academic" note="1 of 6" />
+  <SectionBar label="01 / Academic" note="1 of 4" />
   <h2>Research</h2>
   <p class="lead">
     A good health tool does not help if people cannot use it. A test, a treatment, or a prevention method can work well in a trial and still miss the people who need it most. My research asks why this happens, and what would change it.
@@ -21,7 +16,7 @@ const cvSize = hasCv ? `${Math.max(1, Math.round(statSync(cvPath).size / 1024))}
 <CardGrid section="academic" />
 
 <section class="detail" id="papers" data-ruler="Key papers">
-  <SectionBar label="01 / Academic / Key papers" note="2 of 6" />
+  <SectionBar label="01 / Academic / Key papers" note="2 of 4" />
   <h2>Key papers</h2>
   <div class="content">
     <p class="intro">Six papers with a short summary of each.</p>
@@ -31,51 +26,60 @@ const cvSize = hasCv ? `${Math.max(1, Math.round(statSync(cvPath).size / 1024))}
 </section>
 
 <section class="detail" id="teaching" data-ruler="Teaching">
-  <SectionBar label="01 / Academic / Teaching" note="3 of 6" />
-  <h2>Teaching and mentoring</h2>
+  <SectionBar label="01 / Academic / Teaching, review and funding" note="3 of 4" />
+  <h2>Teaching, review and funding</h2>
   <div class="content">
+    <div class="group">
+      <h3 class="label">Teaching and mentoring</h3>
     <p>I teach data analysis and research methods, and I mentor early researchers in places where research support is thin. Seeing someone write their first paper is one of the best parts of this work.</p>
     <ul class="plain">
       <li>R workshops in Nairobi (2022) and in Myanmar (2019).</li>
       <li>I mentored 20+ participants in operational research courses.</li>
       <li>Tutorials in R, Git, and statistics, in English and Burmese.</li>
     </ul>
-  </div>
-</section>
-
-<section class="detail" id="funding" data-ruler="Funding">
-  <SectionBar label="01 / Academic / Funding and awards" note="4 of 6" />
-  <h2>Funding and awards</h2>
-  <div class="content">
+    </div>
+    <div class="group" id="review">
+      <h3 class="label">Editing and review</h3>
+    <p>I serve as an Academic Editor at <a href="https://journals.plos.org/plosone/">PLOS One</a>, and I have written 50+ peer reviews for journals. Good review makes work better, and it is a duty to the field.</p>
+    </div>
+    <div class="group" id="funding">
+      <h3 class="label">Funding and awards</h3>
     <ul class="plain">
-      <li>Co-Investigator on a CIHR operating grant on HPV clearance in women (2023–2026).</li>
-      <li>A research grant from the Health System Research Institute, Thailand, and a Fogarty International Center subgrant (2019–2021), with support from my supervisors.</li>
-      <li>First place, best oral presentation, Postgraduate Forum on Health Systems and Policy (2019).</li>
-      <li>Full doctoral scholarship (2018–2021).</li>
+      <li>Co-Investigator, 2023–2026. <a href="https://cihr-irsc.gc.ca">Canadian Institutes of Health Research</a>, STBBI Operating Grant. Tissue correlates of HPV clearance in women: implications for therapeutic HPV vaccines. PI: Lyle McKinnon. CAD $450,000.</li>
+      <li>Grant holder, with support from supervisors, 2019–2021. <a href="https://www.hsri.or.th">Health System Research Institute</a>, Thailand (62-082). Health insurance, legal status and health outcomes of Myanmar migrants in Thailand. USD $20,000.</li>
+      <li>Subgrant holder, with support from supervisors, 2019–2021. Fogarty International Center, NIH (D43TW009522). Operational fieldwork in the Thailand–Myanmar border area. USD $4,000.</li>
+      <li>Best Oral Presentation, first place, 13th Postgraduate Forum on Health Systems and Policy, Yogyakarta, 2019 (USD $150).</li>
+      <li>Full three-year doctoral scholarship, Thailand Education Hub for ASEAN Countries, 2018–2021.</li>
     </ul>
+    </div>
   </div>
 </section>
 
-<section class="detail" id="review" data-ruler="Review">
-  <SectionBar label="01 / Academic / Editing and review" note="5 of 6" />
-  <h2>Editing and review</h2>
+<section class="detail" id="presentations" data-ruler="Presentations">
+  <SectionBar label="01 / Academic / Presentations and training" note="4 of 4" />
+  <h2>Presentations and training</h2>
   <div class="content">
-    <p>I serve as an Academic Editor at PLOS One, and I have written 50+ peer reviews for journals. Good review makes work better, and it is a duty to the field.</p>
-  </div>
-</section>
-
-<section class="detail" id="cv" data-ruler="CV">
-  <SectionBar label="01 / Academic / CV" note="6 of 6" />
-  <h2>CV</h2>
-  <div class="content">
-    {hasCv ? (
-      <p>
-        <a class="cv-link" href="/cv/myominnoo-cv.pdf">Download the CV (PDF)</a>
-        <span class="size"> {cvSize}</span>
-      </p>
-    ) : (
-      <p>The CV will be added soon.</p>
-    )}
+    <div class="group">
+      <h3 class="label">Presentations</h3>
+    <ul class="plain">
+      <li>Oral. Single-cell transcriptomics delineate divergent localizations of tissue-resident memory T cells across the human cervical mucosa. Canadian Association for HIV Research Conference, April 2023.</li>
+      <li>Oral. HPV epidemiology and preliminary findings from the SWOP HPV Study; vaccine-preventable anal HPV infections among gay, bisexual and other men who have sex with men in Nairobi. STD/HIV/SRH Collaborative Research Group Annual Review Meeting, Kenya, January 2023.</li>
+      <li>Oral. Health insurance and out-of-pocket expenditure from symptoms to tuberculosis diagnosis among Myanmar migrants. 14th Postgraduate Forum on Health Systems and Policy, virtual, December 2020.</li>
+      <li>Poster. Coverage of health insurance schemes among Myanmar migrants with tuberculosis: an interim analysis. 51st Union World Conference on Lung Health, virtual, October 2020.</li>
+      <li>Oral. Cross-border tuberculosis referral system: a case study from Thailand. US CDC Migration Summit, Singapore, November 2019.</li>
+      <li>Poster. Tuberculosis literacy and completion of household contact investigations. 7th International Health Literacy Conference, Vietnam, November 2019.</li>
+      <li>Oral. Unsuccessful treatment outcomes after oral direct-acting antivirals in chronic hepatitis C. 13th Postgraduate Forum on Health Systems and Policy, Indonesia, July 2019.</li>
+    </ul>
+    </div>
+    <div class="group" id="training">
+      <h3 class="label">Training and certificates</h3>
+    <ul class="plain">
+      <li>Research ethics and equity: TCPS 2: CORE 2022 (2024); Responsible Conduct of Research, CITI (2024); CIHR Institute of Gender and Health sex and gender modules; The Path: Your Journey through Indigenous Canada (2026).</li>
+      <li>Methods and data: Analysis of Biosignal Data, AI4PH (2025); Fundamentals of Causal Inference with R, CANSSI Prairies (2023); Epidemiology in Public Health Practice specialization, Johns Hopkins University (2020); Implementation Research on Infectious Diseases of Poverty, WHO TDR (2018); SORT-IT South Asian Operational Research Course, The Union (2015).</li>
+      <li>Leadership and teaching: Strategic Planning and Innovation, and Performance-Oriented Project Management, The Union (2016); Universal Design for Learning and Mental Health in the Classroom, University of Manitoba (2022); An Introduction to Peer Review, Web of Science Academy (2021).</li>
+    </ul>
+    <p class="more">Languages: Burmese and Lisu (native); English (C2); Chinese and Thai (A2); French, Tok Pisin and Swahili (A1).</p>
+    </div>
   </div>
 </section>
 
@@ -103,6 +107,10 @@ const cvSize = hasCv ? `${Math.max(1, Math.round(statSync(cvPath).size / 1024))}
   .content .intro { margin-bottom: var(--space-6); }
   .content .plain { margin: var(--space-5) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
   .content .plain li { padding: var(--space-4) 0; border-bottom: 1px solid var(--line); color: var(--muted); line-height: 1.6; }
+  .content .group + .group { margin-top: var(--space-7); }
+  .content h3 { margin: 0 0 var(--space-3); }
+  .content .plain a, .content p a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; transition: color var(--fast), text-decoration-color var(--fast); }
+  .content .plain a:hover, .content p a:hover { color: var(--accent-ink); text-decoration-color: currentColor; }
   .more { margin-top: var(--space-5) !important; }
   .more a, .cv-link {
     color: var(--ink);
@@ -112,7 +120,6 @@ const cvSize = hasCv ? `${Math.max(1, Math.round(statSync(cvPath).size / 1024))}
     transition: color var(--fast), text-decoration-color var(--fast);
   }
   .more a:hover, .cv-link:hover { color: var(--accent-ink); text-decoration-color: currentColor; }
-  .size { font-family: var(--font-mono); font-size: var(--size-label); letter-spacing: var(--tracking-label); }
   @media (min-width: 48rem) {
     .detail { display: grid; grid-template-columns: 1fr 2fr; gap: var(--space-6); }
     .detail h2 { margin: 0; }

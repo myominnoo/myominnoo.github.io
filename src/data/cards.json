@@ -143,15 +143,7 @@
         ]
       }
     ],
-    "examples": [
-      {
-        "group": "Example",
-        "title": "A federal budget alternative for First Nations in Manitoba",
-        "problem": "Nations in Manitoba needed a costed alternative to the federal budget, with evidence they could use in talks with governments.",
-        "method": "I led most sections and the production of the whole 2026–27 report. The work uses micro-costing and fiscal analysis, under community direction.",
-        "result": "The report is public. Nations use these analyses in discussions with governments."
-      }
-    ],
+    "examples": [],
     "papers": []
   },
   {
@@ -174,6 +166,26 @@
         "paragraphs": [
           "I work in R and Stata, with working knowledge of SQL. I use Git for version control and keep the steps of an analysis in code."
         ]
+      },
+      {
+        "title": "Software",
+        "paragraphs": [
+          "R and Stata; Python, SQL, MongoDB, Java, JavaScript, Bash, HTML and CSS. Shiny (golem, rhino), Flexdashboard, Quarto and R Markdown; Git, CI/CD, AWS, Auth0; ggplot2, ArcGIS and QGIS."
+        ]
+      },
+      {
+        "title": "Methods",
+        "paragraphs": [
+          "Cohort, cross-sectional, survey and quality improvement design; systematic review and meta-analysis; longitudinal analysis (GEE, mixed models); causal inference; latent class analysis; egocentric network analysis; child mortality estimation; dimensionality reduction."
+        ]
+      },
+      {
+        "title": "Data products",
+        "list": [
+          "R packages: [mStats](https://github.com/myominnoo/mStats) (data management and epidemiologic analysis), [u5mr](https://github.com/myominnoo/u5mr) (indirect under-five mortality estimation), [shinyAuthX](https://github.com/myominnoo/shinyAuthX) (authentication for Shiny applications).",
+          "Applications: SCDCS database application, Personal Budget Manager, COVID-19 Antibody Trajectory App, XpertMagic (GeneXpert HPV and CT/NG data tidying).",
+          "Dashboards: Papua New Guinea health facility survey dashboard and malaria unit website; HPV study dashboard (2022–23); IIQ-2 study dashboard (2023–24)."
+        ]
       }
     ],
     "examples": "all",
@@ -187,8 +199,8 @@
     "category": "Communities and teams",
     "teaser": "Work under community direction, and leave teams stronger than I found them.",
     "tags": [
-      "Indigenous-led",
-      "OCAP®",
+      "Equity-focused",
+      "Community-led",
       "Mentoring"
     ],
     "lead": "I work with communities and Indigenous-led organizations, where data should serve the people it describes. They should direct how it is used. I try to leave teams stronger than I found them.",

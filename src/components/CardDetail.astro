@@ -17,6 +17,7 @@ const hasPapers = card.papers.length > 0;
 const parts = 1 + card.blocks.length + (hasExamples ? 1 : 0) + (hasPapers ? 1 : 0) + 1;
 let n = 0;
 const next = () => `${++n} of ${parts}`;
+import { linkify } from '../lib/linkify';
 ---
 <section class="hero" data-ruler={card.title} id="top">
   <SectionBar label={`${sectionNo} / ${sectionName} / ${card.title}`} note={next()} />
@@ -30,8 +31,8 @@ const next = () => `${++n} of ${parts}`;
     <SectionBar label={`${sectionNo} / ${sectionName} / ${card.title} / ${b.title}`} note={next()} />
     <h2>{b.title}</h2>
     <div class="content">
-      {b.paragraphs && b.paragraphs.map((t) => <p>{t}</p>)}
-      {b.list && <ul class="plain">{b.list.map((t) => <li>{t}</li>)}</ul>}
+      {b.paragraphs && b.paragraphs.map((t) => <p set:html={linkify(t)} />)}
+      {b.list && <ul class="plain">{b.list.map((t) => <li set:html={linkify(t)} />)}</ul>}
     </div>
   </section>
 ))}
@@ -102,14 +103,14 @@ const next = () => `${++n} of ${parts}`;
     color: var(--muted);
     line-height: 1.6;
   }
-  .plain a, .more a {
+  .plain :global(a), .more a {
     color: var(--ink);
     text-decoration: underline;
     text-decoration-color: var(--line-strong);
     text-underline-offset: 3px;
     transition: color var(--fast), text-decoration-color var(--fast);
   }
-  .plain a:hover, .more a:hover { color: var(--accent-ink); text-decoration-color: currentColor; }
+  .plain :global(a:hover), .more a:hover { color: var(--accent-ink); text-decoration-color: currentColor; }
   .more { margin-top: var(--space-5) !important; }
   @media (min-width: 48rem) {
     .detail {

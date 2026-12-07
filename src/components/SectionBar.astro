@@ -28,12 +28,16 @@ const { label, note } = Astro.props;
     backdrop-filter: blur(12px);
     grid-column: 1 / -1;
   }
+  /* The section name uses the primary color. The page count stays quiet. */
+  .bar > span:first-child { color: var(--accent-ink); }
   .note { display: none; }
   @media (min-width: 40rem) {
     .note { display: inline; }
   }
   @media (min-width: 48rem) {
     .bar { margin-bottom: 0; }
+    /* In a section that is not a grid, keep the same gap under the bar as the grid sections have. */
+    :global(section.hero > .bar + *) { margin-top: var(--space-6); }
   }
   @media (prefers-reduced-transparency: reduce) {
     .bar { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }

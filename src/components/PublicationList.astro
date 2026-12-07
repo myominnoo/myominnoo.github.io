@@ -11,18 +11,31 @@ interface Props {
   papers: Paper[];
 }
 const { heading, papers } = Astro.props;
+// Rows that follow each other with the same year share one year label.
+const groups: { year: number; items: Paper[] }[] = [];
+for (const p of papers) {
+  const last = groups[groups.length - 1];
+  if (last && last.year === p.year) last.items.push(p);
+  else groups.push({ year: p.year, items: [p] });
+}
 ---
 {papers.length > 0 && (
   <div class="group">
     <h3 class="label">{heading}</h3>
     <ul>
-      {papers.map((p) => (
-        <li>
-          <span class="year label">{p.year}</span>
-          <span class="body">
-            {p.doi ? <a href={`https://doi.org/${p.doi}`}>{p.title}</a> : <span class="plain">{p.title}</span>}
-            {p.journal && <span class="journal">{p.journal}</span>}
-          </span>
+      {groups.map((g) => (
+        <li class="yg">
+          <span class="year label yr">{g.year}</span>
+          <ul class="rows">
+            {g.items.map((p) => (
+              <li>
+                <span class="body">
+                  {p.doi ? <a href={`https://doi.org/${p.doi}`}>{p.title}</a> : <span class="plain">{p.title}</span>}
+                  {p.journal && <span class="journal">{p.journal}</span>}
+                </span>
+              </li>
+            ))}
+          </ul>
         </li>
       ))}
     </ul>
@@ -33,7 +46,7 @@ const { heading, papers } = Astro.props;
   .group + .group { margin-top: var(--space-7); }
   h3 { margin: 0 0 var(--space-3); }
   ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-  li {
+  .yg {
     display: grid;
     grid-template-columns: 3.5rem 1fr;
     gap: var(--space-3);
@@ -41,6 +54,7 @@ const { heading, papers } = Astro.props;
     border-bottom: 1px solid var(--line);
     break-inside: avoid;
   }
+  .rows { border-top: 0; display: flex; flex-direction: column; gap: var(--space-4); }
   .year { padding-top: 3px; }
   .body { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
   a {

@@ -4,8 +4,9 @@ import SectionBar from '../components/SectionBar.astro';
 import PublicationList from '../components/PublicationList.astro';
 import publications from '../data/publications.json';
 
-const first = publications.filter((p) => p.firstAuthor);
-const co = publications.filter((p) => !p.firstAuthor);
+const first = publications.filter((p) => p.firstAuthor && p.kind !== 'chapter');
+const chapters = publications.filter((p) => p.kind === 'chapter');
+const co = publications.filter((p) => !p.firstAuthor && p.kind !== 'chapter');
 ---
 <Base
   title="Publications | Myo Minn Oo"
@@ -16,13 +17,13 @@ const co = publications.filter((p) => !p.firstAuthor);
     <SectionBar label="01 / Academic / Publications" note="1 of 3" />
     <p class="label back"><a href="/#papers">← Academic</a></p>
     <h1>Publications</h1>
-    <p class="lead">More than 40 peer-reviewed papers, with links to the sources. First-authored papers come first. For six papers with a short summary, see the <a href="/#papers">key papers</a>.</p>
+    <p class="lead">40+ peer-reviewed papers, with links to the sources. First-authored papers come first. For six papers with a short summary, see the <a href="/#papers">key papers</a>.</p>
   </section>
 
   <section class="detail" id="first" data-ruler="First-authored">
     <SectionBar label="01 / Academic / Publications / First-authored" note="2 of 3" />
     <h2>First-authored</h2>
-    <div class="content"><PublicationList heading={`${first.length} papers`} papers={first} /></div>
+    <div class="content"><PublicationList heading={`${first.length} papers`} papers={first} /><PublicationList heading="Book chapter" papers={chapters} /></div>
   </section>
 
   <section class="detail" id="co" data-ruler="Co-authored">

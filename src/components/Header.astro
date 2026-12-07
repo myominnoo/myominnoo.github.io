@@ -12,7 +12,7 @@ const isCurrent = (href: string) => !href.includes('#') && (path === href || pat
 ---
 <header class="site-header">
   <div class="bar">
-    <a class="logo" href="/" aria-label="Myo Minn Oo, home">MMO</a>
+    <a class="logo" href="/" aria-label="Myo Minn Oo, MBBS, PhD, home"><span class="short" aria-hidden="true">MMO</span><span class="full" aria-hidden="true">Myo Minn Oo, MBBS, PhD</span></a>
     <nav id="site-nav" class="links" aria-label="Main">
       {links.map((l) => (
         <a href={l.href} data-section={l.section} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a>
@@ -55,6 +55,21 @@ const isCurrent = (href: string) => !href.includes('#') && (path === href || pat
     font-weight: 700;
     letter-spacing: var(--tracking-label);
     text-decoration: none;
+  }
+  .logo .full {
+    display: inline-block;
+    max-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    opacity: 0;
+    transition: max-width 0.35s ease, opacity 0.25s ease;
+  }
+  .logo .short { transition: max-width 0.35s ease, opacity 0.25s ease; display: inline-block; max-width: 4rem; overflow: hidden; }
+  /* At the top of the page, and while scrolling up, the name opens to the full form. */
+  .site-header[data-expanded] .logo .full { max-width: 20rem; opacity: 1; }
+  .site-header[data-expanded] .logo .short { max-width: 0; opacity: 0; }
+  @media (prefers-reduced-motion: reduce) {
+    .logo .full, .logo .short { transition: none; }
   }
   .links a {
     display: flex;
@@ -132,6 +147,20 @@ const isCurrent = (href: string) => !href.includes('#') && (path === href || pat
       }
     }, { passive: true });
     mark();
+  }
+
+  // The brand shows MMO. At the top of the page and while scrolling up, it shows the full name.
+  const header = document.querySelector<HTMLElement>('.site-header');
+  if (header) {
+    let lastY = window.scrollY;
+    const brand = () => {
+      const y = window.scrollY;
+      if (y <= 8 || y < lastY - 2) header.setAttribute('data-expanded', '');
+      else if (y > lastY + 2) header.removeAttribute('data-expanded');
+      lastY = y;
+    };
+    window.addEventListener('scroll', brand, { passive: true });
+    brand();
   }
 
   const button = document.querySelector<HTMLButtonElement>('.site-header .menu');

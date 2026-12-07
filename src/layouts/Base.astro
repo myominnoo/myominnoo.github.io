@@ -25,6 +25,7 @@ const useAnalytics = (analytics ?? !noindex) && import.meta.env.PROD;
 const GA_ID = 'G-LW606KXSWS';
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const image = new URL('/og.png', Astro.site);
+import Motion from '../components/Motion.astro';
 ---
 <!doctype html>
 <html lang="en">
@@ -73,6 +74,7 @@ const image = new URL('/og.png', Astro.site);
     </div>
     <Footer />
     {indexed && <Ruler />}
+    {indexed && <Motion />}
   </body>
 </html>
 

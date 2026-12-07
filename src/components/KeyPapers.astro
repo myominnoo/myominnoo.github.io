@@ -12,7 +12,7 @@ const list = keypapers
 <ul>
   {list.map((k) => (
     <li>
-      <span class="year label">{k.paper!.year}</span>
+      <span class="year label yr">{k.paper!.year}</span>
       <span class="body">
         <a href={`https://doi.org/${k.doi}`}>{k.paper!.title}</a>
         <span class="journal">{k.paper!.journal} · <span class="role">{k.role}</span></span>

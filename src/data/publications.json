@@ -72,9 +72,10 @@
   {
     "title": "The need for a paradigm shift to ensure adequate skilled human resources for effective public health practice",
     "journal": "Principles and Application of Evidence-Based Public Health Practice (Academic Press)",
-    "year": 2023,
+    "year": 2024,
     "doi": "10.1016/b978-0-323-95356-6.00010-0",
-    "firstAuthor": true
+    "firstAuthor": true,
+    "kind": "chapter"
   },
   {
     "title": "Treatment success among Myanmar migrants with TB in Thailand",
@@ -305,6 +306,13 @@
     "journal": "Public Health Action",
     "year": 2016,
     "doi": "10.5588/pha.16.0009",
+    "firstAuthor": false
+  },
+  {
+    "title": "Risk behaviours and associated factors among medical students and community youths in Myanmar",
+    "journal": "Nagoya Journal of Medical Science",
+    "year": 2010,
+    "doi": "",
     "firstAuthor": false
   }
 ]

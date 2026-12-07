@@ -128,3 +128,26 @@ The user asked to drop the separate Academic, Work, and About pages. The header 
 | S10.16 | Remove the three pages; add the redirects | Items 1, 4, 5 |
 | S10.17 | Index Home in full; update the head and the sitemap | Items 6, 7, 8 |
 | S10.18 | Update the docs and run all checks | Items 10, 11 |
+
+## Motion: reveal on load and on scroll (added 2026-12-06, approved by the user)
+The reference site starts each block hidden (opacity 0, 28px down, 8px blur). The block settles when it enters the view. The reference also uses Lenis for smooth scrolling. The user approved both.
+1. **Reveal.** Marked blocks start at opacity 0, 28px down, and 8px blur. They settle in 700 ms with the easing `cubic-bezier(0.2, 0.9, 0.2, 1)`.
+2. **What is marked.** The hero text lines and the portrait. The heading and the content blocks of each section. The cards. The section bars, the header, the ruler, and the footer are not marked.
+3. **Trigger.** One `IntersectionObserver`. A block reveals once, when 12% of it is on screen. Blocks that enter in the same moment come in order, 70 ms apart (at most 6 steps).
+4. **Jumps.** A block that is already above the view shows at once, without motion. A jump link such as `/#work` never lands on blank space.
+5. **Safe fallbacks.** Nothing hides when the user asks for reduced motion. The script sets the hidden state itself, so nothing hides if the script fails. Print shows everything. Search and the ruler are not changed.
+6. **Smooth scrolling.** The package `lenis` (loaded from npm and bundled by the build). It is off when the user asks for reduced motion. It handles anchor links. The ruler drag and the header current state keep working.
+7. Checks: reduced motion shows all at once; a jump link shows the section; the ruler drag works; the header current state follows the scroll; print shows all; Lighthouse 90 or more; layout shift is 0.
+
+| Task | Result | Check |
+|---|---|---|
+| S10.19 | Reveal on load and on scroll | Items 1 to 5 |
+| S10.20 | Smooth scrolling with Lenis | Item 6 |
+| S10.21 | Run all checks | Item 7 |
+
+## Motion: year rail (added 2026-12-06, approved by the user: option A, all lists)
+1. **Where.** Key papers, the two lists on the Publications page, and the Path list in Principles. Each year label has the class `yr`.
+2. **Pin.** From 40rem, a year label sticks at the left of its row, under the section bar. The next year pushes it out. On the Publications page, papers in a row that share a year share one label.
+3. **Roll.** The year keeps its normal label style (mono, 11px, uppercase). Each digit spins through a full turn, one after the other (70 ms apart), then stops on its value. Each turn takes 0.9 s, with the easing of the ruler. This happens once, when the label is 60% on screen. A year above the view shows its final digits at once.
+4. **Safe fallbacks.** Reduced motion keeps plain year text. Without the script, the year is plain text. The label keeps an `aria-label` with the year, and the digits are hidden from screen readers. Print shows plain years.
+5. **Revert.** The switch is the attribute `data-year-motion` on `<html>`. To remove the feature: delete the two blocks marked YEAR MOTION in `src/components/Motion.astro`, and the class `yr` from `KeyPapers.astro`, `PublicationList.astro`, and `PrinciplesBody.astro`. The grouping of years in `PublicationList.astro` can stay.

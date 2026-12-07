@@ -144,3 +144,8 @@ Under the columns: the copyright line and the analytics line, as now. Phone: one
 3. The path timeline in Principles: include it (my recommendation) or skip it?
 4. The old intro line about free time and AI: keep it in Principles, or cut it?
 5. Header button: `Principles` in place of `About`. Do you accept this name?
+
+## Page flow (added 2026-12-06, approved by the user)
+1. The CV link is in the hero, in Contact, and in the footer. The separate CV bar is removed.
+2. Academic has 4 bars: Academic, Key papers, Teaching and review and funding, Presentations and training.
+3. Work has 2 bars: Work (with the three cards) and Work experience. Work experience lists the roles with years, the organization, and the place. It has no bullet lines.

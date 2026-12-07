@@ -4,7 +4,7 @@ import SectionBar from './SectionBar.astro';
 import CardGrid from './CardGrid.astro';
 ---
 <section class="hero" data-ruler="Work" id="work">
-  <SectionBar label="02 / Work" />
+  <SectionBar label="02 / Work" note="1 of 2" />
   <h2>Work</h2>
   <p class="lead">
     Many organizations hold more data than they can use. Numbers sit in files, reports are late, and decisions rest on guesses. I help turn data into evidence that people can trust and act on. I work best with teams who know their own field and want a steady partner for the research part.
@@ -12,6 +12,25 @@ import CardGrid from './CardGrid.astro';
 </section>
 
 <CardGrid section="work" />
+
+<section class="detail" id="experience" data-ruler="Experience">
+  <SectionBar label="02 / Work / Experience" note="2 of 2" />
+  <h2>Work experience</h2>
+  <div class="content">
+    <ul class="plain path">
+      <li><span class="label yr">2025–now</span> <span class="role"><strong>Director of Research</strong>, <a href="https://waapihk.com">Waapihk Research</a>, Winnipeg.</span></li>
+      <li><span class="label yr">2026–now</span> <span class="role"><strong>Founder</strong>, <a href="https://vird.ca">VIRD</a> (founded 2026, not yet formally registered), Winnipeg.</span></li>
+      <li><span class="label yr">2024–2025</span> <span class="role"><strong>Senior Research Associate</strong>, <a href="https://unityhealth.to">Unity Health Toronto</a>, St. Michael’s Hospital.</span></li>
+      <li><span class="label yr">2023–2024</span> <span class="role"><strong>Epidemiologist</strong>, <a href="https://waapihk.com">Waapihk Research</a>, Winnipeg.</span></li>
+      <li><span class="label yr">2022–2023</span> <span class="role"><strong>Postdoctoral Fellow</strong>, <a href="https://umanitoba.ca">University of Manitoba</a>, Winnipeg.</span></li>
+      <li><span class="label yr">2021–2022</span> <span class="role"><strong>Senior Research Fellow, and Postdoctoral Scientific Collaborator</strong>, <a href="https://www.pngimr.org.pg">Papua New Guinea Institute of Medical Research</a>, and <a href="https://www.swisstph.ch">Swiss Tropical and Public Health Institute</a>.</span></li>
+      <li><span class="label yr">2018–2021</span> <span class="role"><strong>Doctoral Researcher</strong>, <a href="https://www.psu.ac.th">Prince of Songkla University</a>, Thailand.</span></li>
+      <li><span class="label yr">2016–2018</span> <span class="role"><strong>Research Fellow and Technical Aide</strong>, <a href="https://theunion.org">The Union</a>, South-East Asia Office, Mandalay.</span></li>
+      <li><span class="label yr">2014–2016</span> <span class="role"><strong>Monitoring and Evaluation Officer and Manager</strong>, <a href="https://theunion.org">The Union</a>, Mandalay.</span></li>
+      <li><span class="label yr">2014–2015</span> <span class="role"><strong>HIV Medical Officer</strong>, <a href="https://theunion.org">The Union</a>, Mandalay.</span></li>
+    </ul>
+  </div>
+</section>
 
 <style>
   .hero { padding: var(--pad-y) var(--pad-x); }
@@ -21,5 +40,17 @@ import CardGrid from './CardGrid.astro';
     font-size: var(--size-lead);
     line-height: 1.6;
     color: var(--muted);
+  }
+  .detail { padding: var(--pad-y) var(--pad-x); border-top: 1px solid var(--line); scroll-margin-top: var(--nav-height); }
+  .detail h2 { margin: 0 0 var(--space-5); font-size: var(--size-title); line-height: 1.2; letter-spacing: -0.03em; }
+  .plain { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .plain li { padding: var(--space-4) 0; border-bottom: 1px solid var(--line); color: var(--muted); line-height: 1.6; }
+  .plain a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; transition: color var(--fast), text-decoration-color var(--fast); }
+  .plain a:hover { color: var(--accent-ink); text-decoration-color: currentColor; }
+  .plain strong { color: var(--ink); font-weight: 600; }
+  .plain .label { margin-right: var(--space-3); }
+  @media (min-width: 48rem) {
+    .detail { display: grid; grid-template-columns: 1fr 2fr; gap: var(--space-6); }
+    .detail h2 { margin: 0; }
   }
 </style>
