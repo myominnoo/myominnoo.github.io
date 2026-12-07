@@ -10,7 +10,7 @@ How to use this file:
 - Write a spec in `specs/` and get approval before you build a page.
 
 ## Handoff note
-Current task: M10 (glass bars and ruler, before go-live): `specs/hud.md` is a draft; wait for the user's approval, then build S10.1 to S10.4. Then M9, before go-live. Done: deploy workflow, redirects for five old addresses, README. Next: the user tests Safari, Firefox, and a phone (S8.3), (the four doubtful publication records are removed; the user confirmed on 2026-12-06 that they are not theirs), and approves the preview (S9.2). Then ask for a final yes on: the Pages source change and the force-push of the clean branch to `main` (S9.3). The `/tokens/` page stays. Backup bundle of the old history: `~/myominnoo.github.io-before-rewrite-2026-12-06.bundle`.
+Current task: M10 is done (glass bars and ruler; spec `specs/hud.md`). Next: M9, before go-live. The user checks the bars and ruler in the preview. Done: deploy workflow, redirects for five old addresses, README. Next: the user tests Safari, Firefox, and a phone (S8.3), (the four doubtful publication records are removed; the user confirmed on 2026-12-06 that they are not theirs), and approves the preview (S9.2). Then ask for a final yes on: the Pages source change and the force-push of the clean branch to `main` (S9.3). The `/tokens/` page stays. Backup bundle of the old history: `~/myominnoo.github.io-before-rewrite-2026-12-06.bundle`.
 Last result: `specs/work.md` is written (draft). It proposes six public candidate examples.
 Blockers: none for M5. The public CV file is still to come (drop it at `public/cv/myominnoo-cv.pdf`). Separate item: the user must approve `.ua/.understandignore` before the repository analysis scan starts.
 
@@ -107,8 +107,8 @@ Result: sticky glass bars and a percent ruler, before go-live. Spec: `specs/hud.
 - [x] S10.1 Glass bars on Academic, Work, About.
 - [x] S10.2 Ruler with ticks, view box, readout.
 - [x] S10.3 Hover line and click to jump.
-- [ ] S10.4 Run all checks.
-- [ ] M10 done: commit and push.
+- [x] S10.4 Run all checks.
+- [x] M10 done: commit and push.
 
 ## M9 Deploy
 Result: the new site is live. The `/tokens/` test page stays (the user's choice).

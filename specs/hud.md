@@ -1,6 +1,6 @@
 # HUD spec: glass section bars and page ruler (M10)
 
-Status: draft. Waiting for the user's approval.
+Status: approved by the user on 2026-12-06 (all defaults). Built in M10.
 Style source: the reference page https://getartcraft.com/apps. Copy style only. Do not copy its text, images, logos, or brand names.
 The user asked for both features on 2026-12-06 and chose to build them before go-live.
 
