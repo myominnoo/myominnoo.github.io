@@ -18,7 +18,7 @@ Make a new resume website for Myo Minn Oo.
 - Stack: Astro, with Pagefind for search on the site.
 - Section names: "Academic" and "Work".
 - Analytics: Plausible, or none.
-- Archive folder: `00-superseded`.
+- Archive folder: `00-superseded` (deleted on 2026-12-06; the old files are in the Git history and in the backup bundle).
 - Host: GitHub Pages, deployed with GitHub Actions.
 - Domain: `myominnoo.github.io`.
 

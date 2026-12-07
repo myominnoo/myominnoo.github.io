@@ -27,7 +27,6 @@ Live address: https://myominnoo.github.io/
 | `public/` | Files that go to the site as they are: icons, `robots.txt`, the social image, redirect files, and the CV at `files/myominnoo-cv.pdf`. |
 | `specs/` | The approved specs for each part of the site. |
 | `docs/` | `design-system.md`: how to match this style in another repository. |
-| `00-superseded/` | The old website (Quarto and R). It is an archive. Do not change it. |
 
 ## Work flow
 - `AGENTS.md` has the rules for people and AI helpers. `TASKS.md` has the task list and the handoff note.

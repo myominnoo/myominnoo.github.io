@@ -42,7 +42,7 @@ This rule applies to all text you write for this repository:
 
 ## Project rules
 1. Do not use R, Quarto, or renv to build the website.
-2. Do not move or change files in the `00-superseded` folder. Copy assets from it only when the user asks.
+2. The old website (folder `00-superseded`) was deleted on 2026-12-06 at the user's request. Its files are in the Git history before that commit, and in the backup bundle `~/myominnoo.github.io-before-rewrite-2026-12-06.bundle`. Copy assets from there only when the user asks.
 3. Do not use old website content unless the user asks.
 4. Do not delete any file without approval.
 
