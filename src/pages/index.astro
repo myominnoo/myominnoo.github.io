@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import DoorCard from '../components/DoorCard.astro';
+import AcademicBody from '../components/AcademicBody.astro';
+import WorkBody from '../components/WorkBody.astro';
+import AboutBody from '../components/AboutBody.astro';
 import profile from '../data/profile.json';
 ---
 <Base
@@ -19,20 +21,11 @@ import profile from '../data/profile.json';
     <p class="label meta">{profile.location}</p>
   </section>
 
-  <section class="doors" aria-label="Sections">
-    <DoorCard
-      index="01"
-      title="Academic"
-      description="Research on infection, equity, and how care reaches people. Papers, teaching, and mentoring."
-      href="/academic/"
-    />
-    <DoorCard
-      index="02"
-      title="Work"
-      description="Applied research and data work with organizations and communities. How I work, and what I have done."
-      href="/work/"
-    />
-  </section>
+  <div data-pagefind-ignore>
+    <AcademicBody home />
+    <WorkBody home />
+    <AboutBody home />
+  </div>
 </Base>
 
 <style>
@@ -58,15 +51,5 @@ import profile from '../data/profile.json';
   }
   .meta {
     margin: var(--space-5) 0 0;
-  }
-  .doors {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1px;
-    border-top: 1px solid var(--line);
-    background: var(--line);
-  }
-  @media (min-width: 40rem) {
-    .doors { grid-template-columns: 1fr 1fr; }
   }
 </style>
