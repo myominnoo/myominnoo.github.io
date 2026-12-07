@@ -1,0 +1,69 @@
+---
+// The Principles section of the Home page: how I work, what I believe, and the path.
+import SectionBar from './SectionBar.astro';
+---
+<section class="detail" id="principles" data-ruler="Principles">
+  <SectionBar label="03 / Principles" />
+  <h2>Principles</h2>
+  <div class="content">
+    <p class="lead">In my free time, I enjoy data science and programming. Lately, I am learning how to work critically with AI.</p>
+    <div class="group">
+      <h3 class="label">How I work</h3>
+      <ul class="plain">
+        <li>I listen before I propose.</li>
+        <li>I explain the method in plain words.</li>
+        <li>I share data and code with the people who own them.</li>
+        <li>I say clearly what the evidence can and cannot show.</li>
+      </ul>
+    </div>
+    <div class="group">
+      <h3 class="label">What I believe</h3>
+      <ul class="plain">
+        <li>Data belongs to the people it describes.</li>
+        <li>A fair result needs a fair method.</li>
+        <li>Good work should be easy to check.</li>
+        <li>Teams grow when knowledge is shared.</li>
+      </ul>
+    </div>
+    <div class="group">
+      <h3 class="label">Path</h3>
+      <ul class="plain path">
+        <li><span class="label">2014–2018</span> HIV clinic, then program data, then operational research in Myanmar.</li>
+        <li><span class="label">2018–2021</span> PhD on tuberculosis care for migrants on the Thailand–Myanmar border.</li>
+        <li><span class="label">2021–2023</span> Malaria surveys in Papua New Guinea. HPV and HIV research in Kenya and Canada.</li>
+        <li><span class="label">2024–2025</span> HIV prevention research in a hospital in Canada.</li>
+        <li><span class="label">2025–now</span> Research direction with Indigenous-led organizations.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .detail {
+    padding: var(--pad-y) var(--pad-x);
+    border-top: 1px solid var(--line);
+    scroll-margin-top: var(--nav-height);
+  }
+  .detail h2 {
+    margin: 0 0 var(--space-5);
+    font-size: var(--size-title);
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+  .lead { margin: 0 0 var(--space-6); max-width: var(--measure-lead); color: var(--muted); line-height: 1.6; }
+  .group + .group { margin-top: var(--space-7); }
+  h3 { margin: 0 0 var(--space-3); }
+  .plain { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .plain li {
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .path li { display: grid; grid-template-columns: 6rem 1fr; gap: var(--space-3); }
+  .path .label { padding-top: 3px; }
+  @media (min-width: 48rem) {
+    .detail { display: grid; grid-template-columns: 1fr 2fr; gap: var(--space-6); }
+    .detail h2 { margin: 0; }
+  }
+</style>

@@ -1,0 +1,49 @@
+---
+// Key papers with a short summary. Data: keypapers.json and publications.json.
+import keypapers from '../data/keypapers.json';
+import publications from '../data/publications.json';
+interface Props { dois?: string[]; }
+const { dois } = Astro.props;
+const list = keypapers
+  .filter((k) => !dois || dois.includes(k.doi))
+  .map((k) => ({ ...k, paper: publications.find((p) => p.doi === k.doi) }))
+  .filter((k) => k.paper);
+---
+<ul>
+  {list.map((k) => (
+    <li>
+      <span class="year label">{k.paper!.year}</span>
+      <span class="body">
+        <a href={`https://doi.org/${k.doi}`}>{k.paper!.title}</a>
+        <span class="journal">{k.paper!.journal} · <span class="role">{k.role}</span></span>
+        <span class="sum">{k.summary}</span>
+      </span>
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  li {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr;
+    gap: var(--space-3);
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--line);
+    break-inside: avoid;
+  }
+  .year { padding-top: 3px; }
+  .body { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+  a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+    transition: color var(--fast), text-decoration-color var(--fast);
+  }
+  a:hover { color: var(--accent-ink); text-decoration-color: currentColor; }
+  .journal { color: var(--muted); font-size: 0.9375rem; }
+  .role { font-family: var(--font-mono); font-size: var(--size-label); letter-spacing: var(--tracking-label); text-transform: uppercase; }
+  .sum { color: var(--muted); line-height: 1.6; max-width: var(--measure-lead); }
+</style>

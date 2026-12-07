@@ -1,0 +1,95 @@
+---
+// The Contact section of the Home page.
+import SectionBar from './SectionBar.astro';
+
+// The address is not written in the page as plain text.
+// A small script builds the link in the browser. This reduces spam.
+const user = Buffer.from('dr.myominnoo').toString('base64');
+const host = Buffer.from('gmail.com').toString('base64');
+---
+<section class="detail" id="contact" data-ruler="Contact">
+  <SectionBar label="04 / Contact" />
+  <h2>Contact</h2>
+  <div class="content">
+    <p>For research, review, or collaboration, write to me.</p>
+    <p class="label guide-title">For a quick reply</p>
+    <ol class="plain guide">
+      <li><span class="label">Subject</span> [Collaboration], [Review], or [Data work], then a short title.</li>
+      <li><span class="label">Line 1</span> Who you are.</li>
+      <li><span class="label">Line 2</span> The idea or the project.</li>
+      <li><span class="label">Line 3</span> What you need, and by when.</li>
+    </ol>
+    <p class="mail-line">
+      <a class="mail" id="mail" href="/#contact" data-u={user} data-h={host} hidden></a>
+      <noscript>The email address needs JavaScript to show.</noscript>
+    </p>
+    <p class="note">The link starts an email with the subject and the three lines.</p>
+    <p class="place label">Winnipeg, MB</p>
+    <p class="profiles label">
+      <a href="https://orcid.org/0000-0003-4089-016X">ORCID</a>
+      <a href="https://scholar.google.ca/citations?user=IWzz0rUAAAAJ">Google Scholar</a>
+      <a href="https://github.com/myominnoo">GitHub</a>
+    </p>
+  </div>
+</section>
+
+<script>
+  const a = document.getElementById('mail') as HTMLAnchorElement | null;
+  if (a) {
+    const addr = atob(a.dataset.u ?? '') + '@' + atob(a.dataset.h ?? '');
+    const subject = '[Collaboration] ';
+    const body = 'Who I am:\n\nThe idea or the project:\n\nWhat I need, and by when:\n';
+    a.href = 'mailto:' + addr + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    a.textContent = addr;
+    a.hidden = false;
+  }
+</script>
+
+<style>
+  .detail {
+    padding: var(--pad-y) var(--pad-x);
+    border-top: 1px solid var(--line);
+    scroll-margin-top: var(--nav-height);
+  }
+  .detail h2 {
+    margin: 0 0 var(--space-5);
+    font-size: var(--size-title);
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+  .content p { margin: 0; max-width: var(--measure-lead); color: var(--muted); line-height: 1.6; }
+  .guide-title { margin-top: var(--space-6) !important; margin-bottom: var(--space-3) !important; }
+  .plain { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); max-width: var(--measure-lead); }
+  .plain li {
+    display: grid;
+    grid-template-columns: 5rem 1fr;
+    gap: var(--space-3);
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .plain .label { padding-top: 3px; }
+  .mail-line { margin-top: var(--space-5) !important; }
+  .mail {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+    transition: color var(--fast), text-decoration-color var(--fast);
+  }
+  .mail:hover { color: var(--accent-ink); text-decoration-color: currentColor; }
+  .note { font-size: 0.9375rem; }
+  .place { margin-top: var(--space-3) !important; }
+  .profiles { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin-top: var(--space-4) !important; }
+  .profiles a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; transition: color var(--fast); }
+  .profiles a:hover { color: var(--accent-ink); }
+  @media (min-width: 48rem) {
+    .detail { display: grid; grid-template-columns: 1fr 2fr; gap: var(--space-6); }
+    .detail h2 { margin: 0; }
+  }
+</style>

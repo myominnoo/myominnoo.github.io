@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionBar from '../components/SectionBar.astro';
+import PublicationList from '../components/PublicationList.astro';
+import publications from '../data/publications.json';
+
+const first = publications.filter((p) => p.firstAuthor);
+const co = publications.filter((p) => !p.firstAuthor);
+---
+<Base
+  title="Publications | Myo Minn Oo"
+  description="Peer-reviewed papers and other writing by Myo Minn Oo, with links to the sources."
+  bare
+>
+  <section class="hero" data-ruler="Publications">
+    <SectionBar label="01 / Academic / Publications" note="1 of 3" />
+    <p class="label back"><a href="/#papers">← Academic</a></p>
+    <h1>Publications</h1>
+    <p class="lead">More than 40 peer-reviewed papers, with links to the sources. First-authored papers come first. For six papers with a short summary, see the <a href="/#papers">key papers</a>.</p>
+  </section>
+
+  <section class="detail" id="first" data-ruler="First-authored">
+    <SectionBar label="01 / Academic / Publications / First-authored" note="2 of 3" />
+    <h2>First-authored</h2>
+    <div class="content"><PublicationList heading={`${first.length} papers`} papers={first} /></div>
+  </section>
+
+  <section class="detail" id="co" data-ruler="Co-authored">
+    <SectionBar label="01 / Academic / Publications / Co-authored" note="3 of 3" />
+    <h2>Co-authored</h2>
+    <div class="content"><PublicationList heading={`${co.length} papers`} papers={co} /></div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding: var(--pad-y) var(--pad-x); }
+  .back { margin: 0 0 var(--space-5); }
+  .back a { color: var(--muted); text-decoration: none; transition: color var(--fast); }
+  .back a:hover { color: var(--accent-ink); }
+  .lead {
+    max-width: var(--measure-lead);
+    margin: var(--space-5) 0 0;
+    font-size: var(--size-lead);
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .lead a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+  .detail {
+    padding: var(--pad-y) var(--pad-x);
+    border-top: 1px solid var(--line);
+  }
+  .detail h2 {
+    margin: 0 0 var(--space-5);
+    font-size: var(--size-title);
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+  @media (min-width: 48rem) {
+    .detail { display: grid; grid-template-columns: 1fr 2fr; gap: var(--space-6); }
+    .detail h2 { margin: 0; }
+  }
+</style>

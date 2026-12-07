@@ -1,6 +1,6 @@
 # Home pitch and card pages spec (M11)
 
-Status: draft. Waiting for the user's approval.
+Status: approved by the user on 2026-12-06, with all recommendations. Built in M11.
 The user approved the plan and all recommendations on 2026-12-06: pages (not dialogs) for cards; the draft pitch; the About section removed; four Work examples; six key papers; build before go-live.
 Style source: the reference page https://getartcraft.com/apps. Copy style only. Do not copy its text, images, logos, or brand names.
 Text rules: ASD-STE100. Use only the wording in the user's register of confirmed facts. Name no employer, client, funder amount, or private detail unless the user approves that item.

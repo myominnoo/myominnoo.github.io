@@ -1,0 +1,122 @@
+---
+// The page of one card. Used by /academic/<slug>/ and /work/<slug>/.
+import SectionBar from './SectionBar.astro';
+import ExampleList from './ExampleList.astro';
+import KeyPapers from './KeyPapers.astro';
+import cards from '../data/cards.json';
+import allExamples from '../data/examples.json';
+
+interface Props { card: (typeof cards)[number]; }
+const { card } = Astro.props;
+const sectionName = card.section === 'academic' ? 'Academic' : 'Work';
+const sectionNo = card.section === 'academic' ? '01' : '02';
+const others = cards.filter((c) => c.section === card.section && c.slug !== card.slug);
+const examples = card.examples === 'all' ? allExamples : card.examples;
+const hasExamples = Array.isArray(examples) && examples.length > 0;
+const hasPapers = card.papers.length > 0;
+const parts = 1 + card.blocks.length + (hasExamples ? 1 : 0) + (hasPapers ? 1 : 0) + 1;
+let n = 0;
+const next = () => `${++n} of ${parts}`;
+---
+<section class="hero" data-ruler={card.title} id="top">
+  <SectionBar label={`${sectionNo} / ${sectionName} / ${card.title}`} note={next()} />
+  <p class="label back"><a href={`/#${card.section}`}>← {sectionName}</a></p>
+  <h1>{card.title}</h1>
+  <p class="lead">{card.lead}</p>
+</section>
+
+{card.blocks.map((b, i) => (
+  <section class="detail" id={`b${i + 1}`} data-ruler={b.title.length > 14 ? b.title.split(' ').slice(0, 2).join(' ') : b.title}>
+    <SectionBar label={`${sectionNo} / ${sectionName} / ${card.title} / ${b.title}`} note={next()} />
+    <h2>{b.title}</h2>
+    <div class="content">
+      {b.paragraphs && b.paragraphs.map((t) => <p>{t}</p>)}
+      {b.list && <ul class="plain">{b.list.map((t) => <li>{t}</li>)}</ul>}
+    </div>
+  </section>
+))}
+
+{hasExamples && (
+  <section class="detail" id="examples" data-ruler="Examples">
+    <SectionBar label={`${sectionNo} / ${sectionName} / ${card.title} / Examples`} note={next()} />
+    <h2>{Array.isArray(examples) && examples.length === 1 ? 'Example' : 'Examples'}</h2>
+    <div class="content">
+      <p class="intro">Each example has three lines: the problem, the method, and the result.</p>
+      <ExampleList examples={examples as any} showGroups={card.examples === 'all'} />
+    </div>
+  </section>
+)}
+
+{hasPapers && (
+  <section class="detail" id="papers" data-ruler="Papers">
+    <SectionBar label={`${sectionNo} / ${sectionName} / ${card.title} / Papers`} note={next()} />
+    <h2>Key papers</h2>
+    <div class="content">
+      <KeyPapers dois={card.papers} />
+      <p class="more"><a href="/publications/">All publications</a></p>
+    </div>
+  </section>
+)}
+
+<section class="detail" id="more" data-ruler="More">
+  <SectionBar label={`${sectionNo} / ${sectionName} / More`} note={next()} />
+  <h2>More in {sectionName}</h2>
+  <div class="content">
+    <ul class="plain links">
+      {others.map((c) => (
+        <li><a href={`/${c.section}/${c.slug}/`}><span class="label">{c.index}</span> {c.title}</a></li>
+      ))}
+      <li><a href={`/#${card.section}`}>Back to {sectionName} on the Home page</a></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .hero { padding: var(--pad-y) var(--pad-x); }
+  .back { margin: 0 0 var(--space-5); }
+  .back a { color: var(--muted); text-decoration: none; transition: color var(--fast); }
+  .back a:hover { color: var(--accent-ink); }
+  .lead {
+    max-width: var(--measure-lead);
+    margin: var(--space-5) 0 0;
+    font-size: var(--size-lead);
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .detail {
+    padding: var(--pad-y) var(--pad-x);
+    border-top: 1px solid var(--line);
+  }
+  .detail h2 {
+    margin: 0 0 var(--space-5);
+    font-size: var(--size-title);
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+  .content p { margin: 0; max-width: var(--measure-lead); color: var(--muted); line-height: 1.6; }
+  .content .intro { margin-bottom: var(--space-6); }
+  .plain { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .plain li {
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .plain a, .more a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 3px;
+    transition: color var(--fast), text-decoration-color var(--fast);
+  }
+  .plain a:hover, .more a:hover { color: var(--accent-ink); text-decoration-color: currentColor; }
+  .more { margin-top: var(--space-5) !important; }
+  @media (min-width: 48rem) {
+    .detail {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: var(--space-6);
+    }
+    .detail h2 { margin: 0; }
+  }
+</style>

@@ -11,8 +11,10 @@ interface Example {
 }
 interface Props {
   examples: Example[];
+  showGroups?: boolean;
 }
-const { examples } = Astro.props;
+const { examples, showGroups = true } = Astro.props;
+const Heading = showGroups ? 'h4' : 'h3';
 const groups = [...new Set(examples.map((e) => e.group))].map((name) => ({
   name,
   items: examples.filter((e) => e.group === name),
@@ -20,11 +22,11 @@ const groups = [...new Set(examples.map((e) => e.group))].map((name) => ({
 ---
 {groups.map((g) => (
   <div class="group">
-    <h3 class="label">{g.name}</h3>
+    {showGroups && <h3 class="label">{g.name}</h3>}
     <ul>
       {g.items.map((e) => (
         <li>
-          <h4>{e.url ? <a href={e.url}>{e.title}</a> : e.title}</h4>
+          <Heading class="ex">{e.url ? <a href={e.url}>{e.title}</a> : e.title}</Heading>
           <dl>
             <div><dt class="label">Problem</dt><dd>{e.problem}</dd></div>
             <div><dt class="label">Method</dt><dd>{e.method}</dd></div>
@@ -45,7 +47,7 @@ const groups = [...new Set(examples.map((e) => e.group))].map((name) => ({
     border-bottom: 1px solid var(--line);
     break-inside: avoid;
   }
-  h4 {
+  .ex {
     margin: 0 0 var(--space-3);
     font-family: var(--font-body);
     font-size: 1rem;

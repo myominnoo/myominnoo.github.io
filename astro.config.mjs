@@ -11,7 +11,7 @@ export default defineConfig({
   redirects: {
     '/academic': '/#academic',
     '/work': '/#work',
-    '/about': '/#about',
+    '/about': '/#principles',
     '/projects': '/#work',
     '/blog': '/',
     '/r-shiny': '/#work',

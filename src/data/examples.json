@@ -25,9 +25,9 @@
   {
     "group": "Data products",
     "title": "A dashboard for a malaria health facility survey",
-    "problem": "A national malaria survey ran in many places at once. The team needed one view of how the field work was going.",
-    "method": "I built a dashboard in R. It shows survey progress on maps and charts, and it updates from the source data with automated steps.",
-    "result": "The team and its partners used one shared view to follow the survey. The dashboard shows progress. It does not measure the survey results.",
+    "problem": "A national malaria survey ran in 22 provinces at once. The team needed one view of how the field work was going.",
+    "method": "I directed the fieldwork to completion, with nine investigators in three teams. I built a dashboard in R. It shows survey progress on maps and charts, and it updates from the source data with automated steps.",
+    "result": "The team and its partners used one shared view to follow the survey. The dashboard shows progress. It does not measure the survey results. I contributed to the final report.",
     "url": "https://malcon-pngimr.github.io/malcon-dash/"
   },
   {

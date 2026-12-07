@@ -1,0 +1,25 @@
+---
+// Cards of one section in a hairline grid.
+import Card from './Card.astro';
+import cards from '../data/cards.json';
+interface Props { section: 'academic' | 'work'; }
+const { section } = Astro.props;
+const list = cards.filter((c) => c.section === section);
+---
+<div class="grid">
+  {list.map((c) => (
+    <Card href={`/${c.section}/${c.slug}/`} index={c.index} title={c.title} category={c.category} teaser={c.teaser} tags={c.tags} />
+  ))}
+</div>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1px;
+    border-top: 1px solid var(--line);
+    background: var(--line);
+  }
+  @media (min-width: 40rem) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 64rem) { .grid { grid-template-columns: repeat(3, 1fr); } }
+</style>

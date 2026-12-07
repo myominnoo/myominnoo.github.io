@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import CardDetail from '../../components/CardDetail.astro';
+import cards from '../../data/cards.json';
+
+export function getStaticPaths() {
+  return cards.filter((c) => c.section === 'academic').map((card) => ({ params: { slug: card.slug }, props: { card } }));
+}
+const { card } = Astro.props;
+const label = 'academic' === 'academic' ? 'Academic' : 'Work';
+---
+<Base title={`${card.title} | ${label} | Myo Minn Oo`} description={card.teaser} bare>
+  <CardDetail card={card} />
+</Base>

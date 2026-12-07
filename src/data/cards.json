@@ -1,0 +1,223 @@
+[
+  {
+    "section": "academic",
+    "slug": "infection-and-care",
+    "index": "01",
+    "title": "Infection and care",
+    "category": "HIV and tuberculosis",
+    "teaser": "The path people take through care. Where they start, where they leave, and what helps them stay.",
+    "tags": [
+      "HIV",
+      "Tuberculosis",
+      "Care retention"
+    ],
+    "lead": "I study HIV, tuberculosis, and other infections, and the path people take through the health care system. Where do they start? Where do they leave? What helps them stay? Where are the gaps?",
+    "blocks": [
+      {
+        "title": "Where the question began",
+        "paragraphs": [
+          "In a clinic, I saw many people with HIV leave care before the program expected. I wanted to know why. That question took me from clinical care to epidemiology."
+        ]
+      },
+      {
+        "title": "Where the work has gone",
+        "list": [
+          "HIV and tuberculosis programs in Myanmar, with a focus on people who leave care.",
+          "Tuberculosis care for migrants on the Thailand–Myanmar border. This was my PhD.",
+          "HPV and HIV research with sex workers and men who have sex with men in Kenya.",
+          "HIV prevention research in Canada: tools that find who may need prevention, and how clinics offer new treatment."
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "group": "Example",
+        "title": "HPV in women and men at high risk of HIV, in Nairobi",
+        "problem": "A large study in Nairobi follows female sex workers and men who have sex with men, with and without HIV, for one year. Its main question is how HPV clears.",
+        "method": "I led the epidemiology part of the study design. I built a dashboard to follow enrolment and questionnaire completeness. I ran the six-month interim analysis.",
+        "result": "About 1,000 people were screened and 608 enrolled at the time of my last presentation. I presented the interim analysis in Nairobi in January 2023. It is not the final result of the study."
+      }
+    ],
+    "papers": [
+      "10.1016/j.eclinm.2025.103487",
+      "10.3138/jammi-2025-0017",
+      "10.5588/ijtld.21.0532"
+    ]
+  },
+  {
+    "section": "academic",
+    "slug": "equity",
+    "index": "02",
+    "title": "Equity",
+    "category": "Equity-deserving groups",
+    "teaser": "Who meets more barriers, and how to describe those barriers fairly.",
+    "tags": [
+      "Migrants",
+      "Sex workers",
+      "Indigenous partners"
+    ],
+    "lead": "Some groups meet more barriers than others. These equity-deserving groups include migrants, sex workers, gender-diverse people, men who have sex with men, and Indigenous communities. I try to understand these barriers and to describe them objectively. I also bring my own personal and professional experience to the work.",
+    "blocks": [
+      {
+        "title": "What I look at",
+        "list": [
+          "Health insurance and legal status, and what they change for people who seek care.",
+          "Stigma and social support during treatment.",
+          "Quality of life during treatment, not only the treatment result.",
+          "Who is offered a new treatment, and who is not."
+        ]
+      },
+      {
+        "title": "One finding",
+        "paragraphs": [
+          "In my PhD study, insurance and legal documents shaped stigma and support in different ways before and after a border closure. A fixed average would have hidden this."
+        ]
+      }
+    ],
+    "examples": [],
+    "papers": [
+      "10.1007/s40615-021-01185-3",
+      "10.1186/s12879-021-06070-2",
+      "10.3138/jammi-2025-0017"
+    ]
+  },
+  {
+    "section": "academic",
+    "slug": "methods",
+    "index": "03",
+    "title": "Methods",
+    "category": "Evidence and code",
+    "teaser": "Epidemiologic methods, evidence synthesis, and open code that others can check.",
+    "tags": [
+      "Meta-analysis",
+      "Cohort studies",
+      "R"
+    ],
+    "lead": "I use both quantitative and qualitative approaches. I combine epidemiologic methods and advanced statistical modelling with global health and health policy perspectives. I support open research, and I share code and tools when I can, so others can check and reuse the work.",
+    "blocks": [
+      {
+        "title": "Methods I use",
+        "list": [
+          "Systematic review and meta-analysis.",
+          "Cohort studies and longitudinal models.",
+          "Logistic and survival models, latent class analysis, and multiple imputation.",
+          "Single-cell sequencing analysis, with code that others can rerun."
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "group": "Example",
+        "title": "A border closure in the middle of a study",
+        "problem": "Halfway through recruitment, COVID-19 and a border closure in April 2020 disrupted enrolment of migrants with tuberculosis.",
+        "method": "With my supervisor, I extended recruitment from 12 to about 18 months. I also treated the policy as an effect modifier, so the closure became a comparison that the first design did not plan.",
+        "result": "I used all available data and asked a question the first design did not ask. Three papers followed."
+      }
+    ],
+    "papers": [
+      "10.1016/j.eclinm.2025.103487",
+      "10.1111/aji.70222",
+      "10.1007/s40615-021-01185-3"
+    ]
+  },
+  {
+    "section": "work",
+    "slug": "research-direction",
+    "index": "01",
+    "title": "Research direction",
+    "category": "Questions and design",
+    "teaser": "The right question, a design that fits it, and the steady work of a research team.",
+    "tags": [
+      "Study design",
+      "Quality",
+      "Teams"
+    ],
+    "lead": "I help teams ask the right question and choose a design that fits it. I also help with quality, planning, and the work of a research team over time.",
+    "blocks": [
+      {
+        "title": "How I work with a team",
+        "list": [
+          "I listen before I propose.",
+          "I explain the method in plain words.",
+          "I say clearly what the evidence can and cannot show."
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "group": "Example",
+        "title": "A federal budget alternative for First Nations in Manitoba",
+        "problem": "Nations in Manitoba needed a costed alternative to the federal budget, with evidence they could use in talks with governments.",
+        "method": "I led most sections and the production of the whole 2026–27 report. The work uses micro-costing and fiscal analysis, under community direction.",
+        "result": "The report is public. Nations use these analyses in discussions with governments."
+      }
+    ],
+    "papers": []
+  },
+  {
+    "section": "work",
+    "slug": "data-and-tools",
+    "index": "02",
+    "title": "Data and tools",
+    "category": "Analysis and software",
+    "teaser": "Analysis, reports, and dashboards that others can repeat.",
+    "tags": [
+      "R",
+      "Stata",
+      "SQL",
+      "Git"
+    ],
+    "lead": "I build analysis, reports, and dashboards that others can repeat. A result should come from the same steps each time, and anyone on the team should be able to follow them.",
+    "blocks": [
+      {
+        "title": "Tools",
+        "paragraphs": [
+          "I work in R and Stata, with working knowledge of SQL. I use Git for version control and keep the steps of an analysis in code."
+        ]
+      }
+    ],
+    "examples": "all",
+    "papers": []
+  },
+  {
+    "section": "work",
+    "slug": "partnership-and-capacity",
+    "index": "03",
+    "title": "Partnership and capacity",
+    "category": "Communities and teams",
+    "teaser": "Work under community direction, and leave teams stronger than I found them.",
+    "tags": [
+      "Indigenous-led",
+      "OCAP®",
+      "Mentoring"
+    ],
+    "lead": "I work with communities and Indigenous-led organizations, where data should serve the people it describes. They should direct how it is used. I try to leave teams stronger than I found them.",
+    "blocks": [
+      {
+        "title": "How I work",
+        "list": [
+          "I work under community direction and OCAP® principles.",
+          "I share data and code with the people who own them.",
+          "I mentor early researchers, and I teach methods in plain words."
+        ]
+      },
+      {
+        "title": "Capacity",
+        "list": [
+          "I mentored 20+ participants in operational research courses in Sri Lanka, China, and Myanmar.",
+          "I taught R and research writing in Kenya, Myanmar, and Papua New Guinea."
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "group": "Example",
+        "title": "Records and tracing for people in HIV and tuberculosis programs",
+        "problem": "Too many people in HIV and tuberculosis programs in Myanmar left care.",
+        "method": "I led the unit that held the records for more than 35,000 clients. I used attrition analysis and an improved patient tracing system.",
+        "result": "The unit used these to strengthen retention. I then moved into research and began to mentor others."
+      }
+    ],
+    "papers": []
+  }
+]

@@ -1,89 +1,83 @@
 ---
+// The Academic section of the Home page.
 import SectionBar from './SectionBar.astro';
-import ThemeCell from './ThemeCell.astro';
-import PublicationList from './PublicationList.astro';
-import publications from '../data/publications.json';
+import CardGrid from './CardGrid.astro';
+import KeyPapers from './KeyPapers.astro';
 import { existsSync, statSync } from 'node:fs';
 
 // The public CV. The user adds this file later. Until then, the page shows a placeholder.
 const cvPath = 'public/cv/myominnoo-cv.pdf';
 const hasCv = existsSync(cvPath);
 const cvSize = hasCv ? `${Math.max(1, Math.round(statSync(cvPath).size / 1024))} KB` : '';
-
-const first = publications.filter((p) => p.firstAuthor);
-const co = publications.filter((p) => !p.firstAuthor);
-
-// On the Home page the page title is a level 2 heading.
-const { home = false } = Astro.props;
-const Title = home ? 'h2' : 'h1';
 ---
-  <section class="hero" data-ruler="Academic" id="academic">
-    <SectionBar label="01 / Academic" note="1 of 5" />
-    <Title>Research</Title>
-    <p class="lead">
-      A good health tool does not help if people cannot use it. A test, a treatment, or a prevention method can work well in a trial and still miss the people who need it most. My research asks why this happens, and what would change it.
-    </p>
-  </section>
+<section class="hero" data-ruler="Academic" id="academic">
+  <SectionBar label="01 / Academic" note="1 of 6" />
+  <h2>Research</h2>
+  <p class="lead">
+    A good health tool does not help if people cannot use it. A test, a treatment, or a prevention method can work well in a trial and still miss the people who need it most. My research asks why this happens, and what would change it.
+  </p>
+</section>
 
-  <section class="themes" aria-labelledby="themes-heading">
-    <h2 id="themes-heading" class="sr-only">Research themes</h2>
-    <div class="grid">
-      <ThemeCell index="01" title="Infection and care">
-        I study HIV, tuberculosis, and other infections, and the path people take through the health care system. Where do they start? Where do they leave? What helps them stay? Where are the gaps? For more than a decade, I have asked these questions in Myanmar, Thailand, Kenya, Papua New Guinea, and Canada.
-      </ThemeCell>
-      <ThemeCell index="02" title="Equity">
-        Some groups meet more barriers than others. These equity-deserving groups include migrants, sex workers, gender-diverse people, men who have sex with men, and Indigenous communities. I try to understand these barriers and to describe them objectively. I also bring my own personal and professional experience to the work.
-      </ThemeCell>
-      <ThemeCell index="03" title="Methods">
-        I use both quantitative and qualitative approaches. I combine epidemiologic methods and advanced statistical modelling with global health and health policy perspectives. I support open research, and I share code and tools when I can, so others can check and reuse the work.
-      </ThemeCell>
-    </div>
-  </section>
+<CardGrid section="academic" />
 
-  <section class="detail" id="publications" data-ruler="Publications">
-    <SectionBar label="01 / Academic / Publications" note="2 of 5" />
-    <h2>Publications</h2>
-    <div class="content">
-      <p class="intro">Papers, a book chapter, and other writing, with links to the sources.</p>
-      <PublicationList heading="First-authored" papers={first} />
-      <PublicationList heading="Co-authored" papers={co} />
-    </div>
-  </section>
+<section class="detail" id="papers" data-ruler="Key papers">
+  <SectionBar label="01 / Academic / Key papers" note="2 of 6" />
+  <h2>Key papers</h2>
+  <div class="content">
+    <p class="intro">Six papers with a short summary of each.</p>
+    <KeyPapers />
+    <p class="more"><a href="/publications/">All publications</a></p>
+  </div>
+</section>
 
-  <section class="detail" id="teaching" data-ruler="Teaching">
-    <SectionBar label="01 / Academic / Teaching" note="3 of 5" />
-    <h2>Teaching and mentoring</h2>
-    <div class="content">
+<section class="detail" id="teaching" data-ruler="Teaching">
+  <SectionBar label="01 / Academic / Teaching" note="3 of 6" />
+  <h2>Teaching and mentoring</h2>
+  <div class="content">
+    <p>I teach data analysis and research methods, and I mentor early researchers in places where research support is thin. Seeing someone write their first paper is one of the best parts of this work.</p>
+    <ul class="plain">
+      <li>R workshops in Nairobi (2022) and in Myanmar (2019).</li>
+      <li>I mentored 20+ participants in operational research courses.</li>
+      <li>Tutorials in R, Git, and statistics, in English and Burmese.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="detail" id="funding" data-ruler="Funding">
+  <SectionBar label="01 / Academic / Funding and awards" note="4 of 6" />
+  <h2>Funding and awards</h2>
+  <div class="content">
+    <ul class="plain">
+      <li>Co-Investigator on a CIHR operating grant on HPV clearance in women (2023–2026).</li>
+      <li>A research grant from the Health System Research Institute, Thailand, and a Fogarty International Center subgrant (2019–2021), with support from my supervisors.</li>
+      <li>First place, best oral presentation, Postgraduate Forum on Health Systems and Policy (2019).</li>
+      <li>Full doctoral scholarship (2018–2021).</li>
+    </ul>
+  </div>
+</section>
+
+<section class="detail" id="review" data-ruler="Review">
+  <SectionBar label="01 / Academic / Editing and review" note="5 of 6" />
+  <h2>Editing and review</h2>
+  <div class="content">
+    <p>I serve as an Academic Editor at PLOS One, and I have written 50+ peer reviews for journals. Good review makes work better, and it is a duty to the field.</p>
+  </div>
+</section>
+
+<section class="detail" id="cv" data-ruler="CV">
+  <SectionBar label="01 / Academic / CV" note="6 of 6" />
+  <h2>CV</h2>
+  <div class="content">
+    {hasCv ? (
       <p>
-        I teach data analysis and research methods, and I mentor early researchers in places where research support is thin. Seeing someone write their first paper is one of the best parts of this work.
+        <a class="cv-link" href="/cv/myominnoo-cv.pdf">Download the CV (PDF)</a>
+        <span class="size"> {cvSize}</span>
       </p>
-    </div>
-  </section>
-
-  <section class="detail" id="review" data-ruler="Review">
-    <SectionBar label="01 / Academic / Review" note="4 of 5" />
-    <h2>Editing and review</h2>
-    <div class="content">
-      <p>
-        I review papers for journals and serve as an editor. Good review makes work better, and it is a duty to the field.
-      </p>
-    </div>
-  </section>
-
-  <section class="detail" id="cv" data-ruler="CV">
-    <SectionBar label="01 / Academic / CV" note="5 of 5" />
-    <h2>CV</h2>
-    <div class="content">
-      {hasCv ? (
-        <p>
-          <a class="cv-link" href="/cv/myominnoo-cv.pdf">Download the CV (PDF)</a>
-          <span class="size"> {cvSize}</span>
-        </p>
-      ) : (
-        <p>The CV will be added soon.</p>
-      )}
-    </div>
-  </section>
+    ) : (
+      <p>The CV will be added soon.</p>
+    )}
+  </div>
+</section>
 
 <style>
   .hero { padding: var(--pad-y) var(--pad-x); }
@@ -93,16 +87,6 @@ const Title = home ? 'h2' : 'h1';
     font-size: var(--size-lead);
     line-height: 1.6;
     color: var(--muted);
-  }
-  .grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1px;
-    border-top: 1px solid var(--line);
-    background: var(--line);
-  }
-  @media (min-width: 48rem) {
-    .grid { grid-template-columns: repeat(3, 1fr); }
   }
   .detail {
     padding: var(--pad-y) var(--pad-x);
@@ -117,21 +101,20 @@ const Title = home ? 'h2' : 'h1';
   }
   .content p { margin: 0; max-width: var(--measure-lead); color: var(--muted); line-height: 1.6; }
   .content .intro { margin-bottom: var(--space-6); }
-  .cv-link {
+  .content .plain { margin: var(--space-5) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .content .plain li { padding: var(--space-4) 0; border-bottom: 1px solid var(--line); color: var(--muted); line-height: 1.6; }
+  .more { margin-top: var(--space-5) !important; }
+  .more a, .cv-link {
     color: var(--ink);
     text-decoration: underline;
     text-decoration-color: var(--line-strong);
     text-underline-offset: 3px;
     transition: color var(--fast), text-decoration-color var(--fast);
   }
-  .cv-link:hover { color: var(--accent-ink); text-decoration-color: currentColor; }
+  .more a:hover, .cv-link:hover { color: var(--accent-ink); text-decoration-color: currentColor; }
   .size { font-family: var(--font-mono); font-size: var(--size-label); letter-spacing: var(--tracking-label); }
   @media (min-width: 48rem) {
-    .detail {
-      display: grid;
-      grid-template-columns: 1fr 2fr;
-      gap: var(--space-6);
-    }
+    .detail { display: grid; grid-template-columns: 1fr 2fr; gap: var(--space-6); }
     .detail h2 { margin: 0; }
   }
 </style>

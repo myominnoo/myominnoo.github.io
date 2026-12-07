@@ -3,31 +3,84 @@ const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
   <div class="inner">
-    <p class="label">&copy; {year} Myo Minn Oo</p>
-    <p class="note">This site uses <a href="https://policies.google.com/technologies/partner-sites">Google Analytics</a> to count visits.</p>
-    <nav aria-label="Footer">
-      <a class="label" href="/#academic">Academic</a>
-      <a class="label" href="/#work">Work</a>
-      <a class="label" href="/#contact">Contact</a>
+    <nav class="sitemap" aria-label="Footer">
+      <div>
+        <p class="label head"><a href="/#academic">Academic</a></p>
+        <ul>
+          <li><a href="/academic/infection-and-care/">Infection and care</a></li>
+          <li><a href="/academic/equity/">Equity</a></li>
+          <li><a href="/academic/methods/">Methods</a></li>
+          <li><a href="/#papers">Key papers</a></li>
+          <li><a href="/publications/">All publications</a></li>
+          <li><a href="/#teaching">Teaching and mentoring</a></li>
+          <li><a href="/#funding">Funding and awards</a></li>
+          <li><a href="/#review">Editing and review</a></li>
+          <li><a href="/#cv">CV</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="label head"><a href="/#work">Work</a></p>
+        <ul>
+          <li><a href="/work/research-direction/">Research direction</a></li>
+          <li><a href="/work/data-and-tools/">Data and tools</a></li>
+          <li><a href="/work/partnership-and-capacity/">Partnership and capacity</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="label head"><a href="/#principles">Principles</a></p>
+        <ul>
+          <li><a href="/#principles">How I work</a></li>
+          <li><a href="/#principles">What I believe</a></li>
+          <li><a href="/#principles">Path</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="label head"><a href="/#contact">Contact</a></p>
+        <ul>
+          <li><a href="/#contact">Write to me</a></li>
+          <li><a href="/search/">Search</a></li>
+        </ul>
+      </div>
     </nav>
+    <div class="base">
+      <p class="label">&copy; {year} Myo Minn Oo</p>
+      <p class="note">This site uses <a href="https://policies.google.com/technologies/partner-sites">Google Analytics</a> to count visits.</p>
+    </div>
   </div>
 </footer>
 
 <style>
   .site-footer { border-top: 1px solid var(--line); }
-  .inner {
+  .inner { padding: var(--pad-y) var(--pad-x); }
+  .sitemap {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+  @media (min-width: 40rem) { .sitemap { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 64rem) { .sitemap { grid-template-columns: 1.4fr 1.2fr 1fr 1fr; } }
+  .head { margin: 0 0 var(--space-3); }
+  .head a { color: var(--ink); text-decoration: none; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  li a {
+    display: inline-block;
+    padding: var(--space-1) 0;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color var(--fast);
+  }
+  li a:hover, .head a:hover { color: var(--accent-ink); }
+  .base {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-3) var(--space-5);
-    align-items: center;
     justify-content: space-between;
-    padding: var(--space-5) var(--pad-x);
+    gap: var(--space-3) var(--space-5);
+    margin-top: var(--space-7);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--line);
   }
-  p { margin: 0; }
-  .note { font-size: 0.875rem; color: var(--muted); }
-  .note a { text-decoration: underline; text-underline-offset: 3px; color: var(--muted); }
-  .note a:hover { color: var(--ink); }
-  nav { display: flex; gap: var(--space-5); }
-  a { text-decoration: none; transition: color var(--fast); }
-  a:hover { color: var(--ink); }
+  .base p { margin: 0; }
+  .note { font-size: 0.8125rem; color: var(--muted); }
+  .note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  @media print { .site-footer { display: none; } }
 </style>

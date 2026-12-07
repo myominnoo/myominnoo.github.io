@@ -20,7 +20,7 @@ Live address: https://myominnoo.github.io/
 ## Folders
 | Folder | Content |
 |---|---|
-| `src/pages/` | The pages: Home (one page with the Academic, Work, and About sections), Search, 404, and a design test page at `/tokens/`. |
+| `src/pages/` | The pages: Home, six card pages under `/academic/` and `/work/`, `/publications/`, Search, 404, and a design test page at `/tokens/`. |
 | `src/components/` | Header, footer, and parts of pages. |
 | `src/data/` | Facts as data files: profile, publications, and examples. |
 | `src/styles/` | Design tokens and base styles. |
@@ -36,4 +36,4 @@ Live address: https://myominnoo.github.io/
 ## Notes
 - The site uses Google Analytics on the public pages. See the footer.
 - The email address is not in the page text. A small script builds the link.
-- Old web addresses (`/about.html`, `/contact.html`, `/projects/`, `/blog/`, `/r-shiny/`) send visitors to the matching section of the Home page.
+- Old web addresses (`/about.html`, `/contact.html`, `/projects/`, `/blog/`, `/r-shiny/`) send visitors to the matching section of the Home page. `/about/` goes to `#principles`.
