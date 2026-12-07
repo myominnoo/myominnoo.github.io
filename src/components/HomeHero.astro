@@ -75,7 +75,7 @@ const hasCv = existsSync('public/files/myominnoo-cv.pdf');
   .cv { margin: var(--space-5) 0 0; }
   .cv a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; transition: color var(--fast), text-decoration-color var(--fast); }
   .cv a:hover { color: var(--accent-ink); text-decoration-color: currentColor; }
-  .photo { position: relative; margin: 0; max-width: 22rem; }
+  .photo { position: relative; margin: 0; max-width: 22rem; overflow: hidden; border: 1px solid var(--line); }
   @media (min-width: 64rem) { .photo { justify-self: end; width: 100%; } }
   .photo :global(img) {
     display: block;
@@ -84,7 +84,6 @@ const hasCv = existsSync('public/files/myominnoo-cv.pdf');
     aspect-ratio: 4 / 5;
     object-fit: cover;
     object-position: center top;
-    border: 1px solid var(--line);
   }
   /* The dark theme uses a photo with a night background. */
   .photo :global(img.dark) { display: none; }
@@ -100,6 +99,31 @@ const hasCv = existsSync('public/files/myominnoo-cv.pdf');
     background: color-mix(in srgb, var(--bg) 80%, transparent);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
+  }
+  /* Hover: a blue bar draws along the bottom edge, the photo grows 3% inside its frame, and the caption turns blue. */
+  .photo::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+    pointer-events: none;
+  }
+  .photo figcaption { transition: color var(--fast); }
+  @media (hover: hover) {
+    .photo :global(img) { transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.2, 1); }
+    .photo:hover :global(img) { transform: scale(1.03); }
+    .photo:hover::after { transform: scaleX(1); }
+    .photo:hover figcaption { color: var(--accent-ink); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .photo::after, .photo :global(img) { transition: none; }
+    .photo:hover :global(img) { transform: none; }
   }
   @media (prefers-reduced-transparency: reduce) {
     .photo figcaption { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
