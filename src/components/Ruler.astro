@@ -11,18 +11,17 @@ const marks = Array.from({ length: 101 }, (_, i) => i);
     {marks.map((i) => (
       <span class:list={['tick', { five: i % 5 === 0, ten: i % 10 === 0 }]} style={`--i:${i}`}>
         <i></i>
-        {i % 5 === 0 && <b>{String(i).padStart(3, '0')}</b>}
+        {i % 5 === 0 && <b>{i}</b>}
       </span>
     ))}
   </div>
-  <div class="box"><b>000</b></div>
-  <div class="hover"><b>000</b></div>
+  <div class="box"><b>000%</b></div>
+  <div class="hover"><u></u><b>000%</b></div>
 </div>
 <div class="names" aria-hidden="true" data-pagefind-ignore></div>
 
 <style>
   .ruler {
-    --quiet: 0.55;
     position: fixed;
     top: 0;
     right: 0;
@@ -36,19 +35,18 @@ const marks = Array.from({ length: 101 }, (_, i) => i);
     font-size: 9px;
     letter-spacing: 0.08em;
   }
-  .ruler.live { --quiet: 1; }
+  .ruler, .names { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .ruler { touch-action: none; }
+  .ruler.drag { cursor: grabbing; }
   .names {
     position: fixed;
     top: 0;
-    right: 66px;
+    right: 56px;
     bottom: 0;
     z-index: 24;
     display: none;
-    width: 160px;
+    width: 0;
     pointer-events: none;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.06em;
   }
   @media (min-width: 64rem) and (hover: hover) {
     .ruler { display: block; }
@@ -60,16 +58,14 @@ const marks = Array.from({ length: 101 }, (_, i) => i);
   .glass {
     position: absolute;
     inset: 0;
-    background: color-mix(in srgb, var(--bg) 35%, transparent);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
+    background: color-mix(in srgb, var(--bg) 55%, transparent);
+    -webkit-backdrop-filter: blur(9px);
+    backdrop-filter: blur(9px);
     -webkit-mask-image: linear-gradient(to left, #000 40%, transparent 100%);
     mask-image: linear-gradient(to left, #000 40%, transparent 100%);
-    transition: background-color 300ms ease-out;
   }
-  .ruler.live .glass { background: color-mix(in srgb, var(--bg) 62%, transparent); }
   @media (prefers-reduced-transparency: reduce) {
-    .glass, .ruler.live .glass { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .glass { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
   }
   .track { position: absolute; inset: 0; }
   .tick {
@@ -84,16 +80,15 @@ const marks = Array.from({ length: 101 }, (_, i) => i);
     position: absolute;
     right: 0;
     top: 0;
-    width: 7px;
+    width: 10px;
     height: 1px;
     background: var(--ink);
-    opacity: calc(0.5 * var(--quiet));
+    opacity: 0.4;
     transform-origin: right center;
     animation: grow 600ms ease-out both;
     animation-delay: calc(var(--i) * 8ms);
   }
-  .tick.five i { width: 14px; opacity: calc(0.8 * var(--quiet)); }
-  .tick.ten i { width: 20px; opacity: calc(0.9 * var(--quiet)); }
+  .tick.five i { width: 20px; opacity: 0.8; }
   @keyframes grow {
     from { transform: scaleX(0); }
   }
@@ -103,10 +98,10 @@ const marks = Array.from({ length: 101 }, (_, i) => i);
   .tick b {
     position: absolute;
     right: 24px;
-    top: -6px;
+    top: -6.75px;
     font-weight: 400;
-    line-height: 12px;
-    color: var(--muted);
+    line-height: 13.5px;
+    color: var(--ink);
   }
   .box, .hover {
     position: absolute;
@@ -116,40 +111,65 @@ const marks = Array.from({ length: 101 }, (_, i) => i);
   }
   .box {
     top: 0;
-    border-top: 1px solid var(--ink);
-    border-bottom: 1px solid var(--ink);
-    background: color-mix(in srgb, var(--ink) 9%, transparent);
+    background: color-mix(in srgb, var(--ink) 10%, transparent);
+    box-shadow: inset 0 1px color-mix(in srgb, var(--ink) 50%, transparent), inset 0 -1px color-mix(in srgb, var(--ink) 50%, transparent);
     opacity: 0;
     transition: opacity 250ms ease-out;
   }
   .ruler.live .box { opacity: 1; }
-  .box b, .hover b {
+  .box b {
     position: absolute;
     right: 2px;
-    bottom: 2px;
+    bottom: 3px;
+    padding: 0 2px;
     font-weight: 400;
     color: var(--ink);
+    background: var(--bg);
   }
-  .hover { top: 0; height: 0; border-top: 1px solid var(--accent-ink); opacity: 0; }
-  .hover b { color: var(--accent-ink); }
+  .hover { top: 0; height: 0; opacity: 0; }
+  .hover u {
+    position: absolute;
+    right: 0;
+    left: 0;
+    top: 0;
+    height: 1px;
+    background: var(--accent);
+    box-shadow: 0 0 6px var(--accent);
+  }
+  .hover b {
+    position: absolute;
+    right: 2px;
+    top: 4px;
+    padding: 0 2px;
+    font-weight: 400;
+    white-space: nowrap;
+    color: var(--accent-ink);
+    background: var(--bg);
+  }
   .ruler.over .hover { opacity: 1; }
 </style>
 
 <style is:global>
   .names a {
     position: absolute;
+    top: 0;
     right: 0;
-    padding: 2px 6px;
-    color: var(--ink);
+    font-family: var(--font-display);
+    font-weight: var(--weight-display);
+    font-size: 34px;
+    line-height: 34px;
+    letter-spacing: normal;
+    text-transform: uppercase;
     text-decoration: none;
     text-align: right;
     white-space: nowrap;
-    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    color: color-mix(in srgb, var(--ink) 40%, var(--bg));
+    text-shadow: 0 0 4px var(--bg), 0 0 10px var(--bg);
     opacity: 0;
     pointer-events: none;
     will-change: transform;
   }
-  .names.show a { pointer-events: auto; }
+  .names a.here { color: var(--ink-strong); }
   .names a:hover { color: var(--accent-ink); }
 </style>
 
@@ -171,6 +191,7 @@ const marks = Array.from({ length: 101 }, (_, i) => i);
       const a = document.createElement('a');
       a.textContent = el.dataset.ruler ?? '';
       a.href = el.id ? '#' + el.id : '#';
+      a.draggable = false;
       a.tabIndex = -1;
       namesBox.appendChild(a);
       return { el, a, y: 0 };
@@ -186,7 +207,8 @@ const marks = Array.from({ length: 101 }, (_, i) => i);
     let leaveTimer = 0;
     const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
     const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-    const fmt = (p: number) => String(Math.round(clamp(p, 0, 100))).padStart(3, '0');
+    const fmt = (p: number) => String(Math.round(clamp(p, 0, 100))).padStart(3, '0') + '%';
+    let current = -1;
 
     const draw = () => {
       queued = false;
@@ -210,18 +232,30 @@ const marks = Array.from({ length: 101 }, (_, i) => i);
       box.style.height = height.toFixed(1) + 'px';
       boxText.textContent = fmt(((sy + vh / 2) / docH) * 100);
 
-      // Keep the names apart: push a name down when it would touch the one above.
-      const ys = sections.map((s) => {
-        const pageY = s.y - sy;
-        const screenY = PAD + (s.y / docH) * (vh - PAD * 2);
-        return clamp(lerp(pageY, screenY, mode), 12, vh - 32);
+      // The name of the section at the middle of the screen is the current one.
+      current = -1;
+      sections.forEach((q, i) => {
+        if (q.y <= sy + vh / 2) current = i;
       });
-      const GAP = 16;
+      // Keep the names apart: push a name down when it would touch the one above.
+      const ys = sections.map((q) => {
+        const pageY = q.y - sy;
+        const screenY = PAD + (q.y / docH) * (vh - PAD * 2);
+        return clamp(lerp(pageY, screenY, mode), 12, vh - 40);
+      });
+      const GAP = 34;
       for (let i = 1; i < ys.length; i++) ys[i] = Math.max(ys[i], ys[i - 1] + GAP * mode);
+      if (ys.length) ys[ys.length - 1] = Math.min(ys[ys.length - 1], vh - 40);
       for (let i = ys.length - 2; i >= 0; i--) ys[i] = Math.min(ys[i], ys[i + 1] - GAP * mode);
-      sections.forEach((s, i) => {
-        s.a.style.transform = `translate3d(0, ${ys[i].toFixed(1)}px, 0)`;
-        s.a.style.opacity = String(clamp(mode, 0, 1));
+      sections.forEach((q, i) => {
+        // At rest only the current name shows, near the top. On hover all names show.
+        const rest = i === current ? 1 : 0;
+        const o = lerp(rest, 1, mode);
+        const y = lerp(98, ys[i], mode);
+        q.a.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
+        q.a.style.opacity = o.toFixed(2);
+        q.a.style.pointerEvents = o > 0.6 ? 'auto' : 'none';
+        q.a.classList.toggle('here', i === current);
       });
 
       if (mode !== target) queue();
@@ -289,9 +323,32 @@ const marks = Array.from({ length: 101 }, (_, i) => i);
       hover.style.transform = `translate3d(0, ${pointerY}px, 0)`;
       hoverText.textContent = fmt(percentAt(pointerY));
     });
-    ruler.addEventListener('click', (e) => {
-      const p = clamp(percentAt(e.clientY), 0, 100) / 100;
+    // Press and drag on the strip to move the page. A single press jumps to that place.
+    let dragging = false;
+    const scrollToY = (y: number) => {
+      const p = clamp(percentAt(y), 0, 100) / 100;
       window.scrollTo({ top: p * docH - window.innerHeight / 2, behavior: 'auto' });
+    };
+    ruler.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      window.getSelection()?.removeAllRanges();
+      dragging = true;
+      ruler.setPointerCapture(e.pointerId);
+      ruler.classList.add('drag');
+      scrollToY(e.clientY);
     });
+    ruler.addEventListener('pointermove', (e) => {
+      if (dragging) scrollToY(e.clientY);
+    });
+    const stop = (e: PointerEvent) => {
+      if (!dragging) return;
+      dragging = false;
+      ruler.classList.remove('drag');
+      if (ruler.hasPointerCapture(e.pointerId)) ruler.releasePointerCapture(e.pointerId);
+      if (e.clientX < window.innerWidth - 60) leave();
+    };
+    ruler.addEventListener('pointerup', stop);
+    ruler.addEventListener('pointercancel', stop);
+    ruler.addEventListener('selectstart', (e) => e.preventDefault());
   }
 </script>
