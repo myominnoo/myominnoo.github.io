@@ -51,3 +51,37 @@ The user asked for both features on 2026-12-06 and chose to build them before go
 1. Bars: one for each section (default) or one for each page.
 2. Ruler from 1024px (the user chose this after the 1280px default did not show in the app pane).
 3. Hover readout and click to jump: yes (default). Large section names: no (default).
+
+## M10b. Ruler with two modes (added 2026-12-06; the user approved the plan and all three answers)
+The reference ruler has two modes. Ours has one. Add the second mode and the section names.
+1. **Rest and scroll mode (page scale).** The ruler is quiet: thin ticks, a light glass strip, few ticks in view. It slides with the page. A shaded box and a percent readout show the visible part. The glass is denser while the page scrolls.
+2. **Hover mode (screen scale).** On hover, the ruler eases to fit the screen height. All 101 ticks, 0 to 100, show at once. The shaded box shows where you are on the whole page. A darker line follows the pointer and shows the percent. When the pointer leaves, the ruler eases back.
+3. **Easing.** A script moves each value toward its target on every frame. No jump. With "reduce motion", the ruler switches modes without easing.
+4. **Section names.** Each section has a short name in our own text and font, in sentence case, for example `Publications`. The name sits at the place of its section on the strip. A name for a section that is off screen sits at the top or bottom edge. A click on a name jumps to the section. A click anywhere else on the strip jumps to that place.
+5. **Source of names.** Each section carries `data-ruler="Name"`. The script reads them. A page without names shows ticks only.
+6. The strip stays `aria-hidden` and without a focus stop. The page links in the main text stay the way to move by keyboard.
+7. Checks: contrast of names and numbers at least 4.5:1 in both themes; reduced motion; print; Lighthouse 90 or more; no horizontal scroll; the ruler text is not indexed.
+
+| Task | Result | Check |
+|---|---|---|
+| S10.5 | Hover mode with easing | Ticks spread to the screen height on hover and return on leave |
+| S10.6 | Shaded box and percent readout | The box follows the scroll in both modes |
+| S10.7 | Section names with click to jump | A click on a name scrolls to its section |
+| S10.8 | Run all checks | Item 7 |
+
+## Home as a long page (added 2026-12-06 at the user's request)
+The user asked to copy the Academic, Work, and About pages to the Home page, so that the ruler has sections to show.
+1. **Home content.** The hero stays (name, tagline, intro, location). Below it come three full sections in this order: Academic, Work, About. Each section has its own glass bar (`01 / Academic`, `02 / Work`, `03 / About`).
+2. **One text, two places.** The text must live in one place. Move the body of each page into a component (`AcademicBody`, `WorkBody`, `AboutBody`). The page and the Home page both use it. On Home, the page H1 becomes an H2. IDs stay unique on each page.
+3. **The separate pages stay** at `/academic/`, `/work/`, and `/about/`. Other sites and the footer link to them. Nothing is removed.
+4. **Search.** Pagefind indexes the full pages only. The sections on Home use `data-pagefind-ignore`, so a result does not point to two places.
+5. **Door cards.** The two door cards on Home are not needed once the sections follow. I remove them. The header links stay.
+6. **Duplicate text.** Home and the full pages repeat the same text. Search engines may treat the Home copy as a repeat. The full pages stay the main source for search. This is a known cost of the request.
+7. **Reverses an earlier choice.** On 2026-12-06 you chose a trimmed Home. This request replaces that choice. The Home intro stays as it is.
+8. **Contact.** The `#contact` anchor exists on both the About page and Home. The footer link still goes to `/about/#contact`.
+9. Checks: one H1 on each page; no skipped heading level; no duplicate ID on a page; Pagefind returns each result once; all Home links work; Lighthouse 90 or more.
+
+| Task | Result | Check |
+|---|---|---|
+| S10.9 | Three body components; the pages use them | The pages look the same as before |
+| S10.10 | Home uses the components, with bars | Checks 1 to 9 |
