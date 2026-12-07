@@ -26,7 +26,7 @@ Live address: https://myominnoo.github.io/
 | `src/styles/` | Design tokens and base styles. |
 | `public/` | Files that go to the site as they are: icons, `robots.txt`, the social image, redirect files, and the CV at `files/myominnoo-cv.pdf`. |
 | `specs/` | The approved specs for each part of the site. |
-| `docs/` | `design-system.md`: how to match this style in another repository. |
+| `docs/` | `design-system.md`: how to match this style in another repository. `agents-note-design.md`: a block for other repositories' `AGENTS.md`, and prompts. |
 
 ## Work flow
 - `AGENTS.md` has the rules for people and AI helpers. `TASKS.md` has the task list and the handoff note.
