@@ -10,7 +10,7 @@ How to use this file:
 - Write a spec in `specs/` and get approval before you build a page.
 
 ## Handoff note
-Current task: M10b is done (two-mode ruler, section names, long Home). The user checks them in the preview. M10 is done (glass bars and ruler; spec `specs/hud.md`). Next: M9, before go-live. The user checks the bars and ruler in the preview. Done: deploy workflow, redirects for five old addresses, README. Next: the user tests Safari, Firefox, and a phone (S8.3), (the four doubtful publication records are removed; the user confirmed on 2026-12-06 that they are not theirs), and approves the preview (S9.2). Then ask for a final yes on: the Pages source change and the force-push of the clean branch to `main` (S9.3). The `/tokens/` page stays. Backup bundle of the old history: `~/myominnoo.github.io-before-rewrite-2026-12-06.bundle`.
+Current task: M10c is specced; the user must approve the one-page change. M10b is done (two-mode ruler, section names, long Home). The user checks them in the preview. M10 is done (glass bars and ruler; spec `specs/hud.md`). Next: M9, before go-live. The user checks the bars and ruler in the preview. Done: deploy workflow, redirects for five old addresses, README. Next: the user tests Safari, Firefox, and a phone (S8.3), (the four doubtful publication records are removed; the user confirmed on 2026-12-06 that they are not theirs), and approves the preview (S9.2). Then ask for a final yes on: the Pages source change and the force-push of the clean branch to `main` (S9.3). The `/tokens/` page stays. Backup bundle of the old history: `~/myominnoo.github.io-before-rewrite-2026-12-06.bundle`.
 Last result: `specs/work.md` is written (draft). It proposes six public candidate examples.
 Blockers: none for M5. The public CV file is still to come (drop it at `public/cv/myominnoo-cv.pdf`). Separate item: the user must approve `.ua/.understandignore` before the repository analysis scan starts.
 
@@ -121,6 +121,20 @@ Result: a two-mode ruler with section names, and a Home page with all three sect
 - [x] S10.7 Section names with click to jump.
 - [x] S10.8 Run all checks.
 - [x] M10b done: commit and push.
+
+## M10c Docked names and one page
+Result: names that dock and move with the scroll, and a one-page site. Spec: `specs/hud.md` (M10c and One page sections).
+
+- [~] S10.10b Spec approval. Check: the user approves the one-page change and the removal of the three pages.
+- [ ] S10.11 Letters and the three docked states.
+- [ ] S10.12 Scroll-linked change with stagger.
+- [ ] S10.13 Hover blends from the dock to the map.
+- [ ] S10.14 Run all checks (names).
+- [ ] S10.15 Header and footer links to the sections.
+- [ ] S10.16 Remove the three pages; add redirects.
+- [ ] S10.17 Index Home in full; head and sitemap.
+- [ ] S10.18 Update docs and run all checks.
+- [ ] M10c done: commit and push.
 
 ## M9 Deploy
 Result: the new site is live. The `/tokens/` test page stays (the user's choice).
