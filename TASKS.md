@@ -10,7 +10,7 @@ How to use this file:
 - Write a spec in `specs/` and get approval before you build a page.
 
 ## Handoff note
-Current task: M10b is specced; the ruler plan is approved; the user must approve the long-Home change. M10 is done (glass bars and ruler; spec `specs/hud.md`). Next: M9, before go-live. The user checks the bars and ruler in the preview. Done: deploy workflow, redirects for five old addresses, README. Next: the user tests Safari, Firefox, and a phone (S8.3), (the four doubtful publication records are removed; the user confirmed on 2026-12-06 that they are not theirs), and approves the preview (S9.2). Then ask for a final yes on: the Pages source change and the force-push of the clean branch to `main` (S9.3). The `/tokens/` page stays. Backup bundle of the old history: `~/myominnoo.github.io-before-rewrite-2026-12-06.bundle`.
+Current task: M10b is done (two-mode ruler, section names, long Home). The user checks them in the preview. M10 is done (glass bars and ruler; spec `specs/hud.md`). Next: M9, before go-live. The user checks the bars and ruler in the preview. Done: deploy workflow, redirects for five old addresses, README. Next: the user tests Safari, Firefox, and a phone (S8.3), (the four doubtful publication records are removed; the user confirmed on 2026-12-06 that they are not theirs), and approves the preview (S9.2). Then ask for a final yes on: the Pages source change and the force-push of the clean branch to `main` (S9.3). The `/tokens/` page stays. Backup bundle of the old history: `~/myominnoo.github.io-before-rewrite-2026-12-06.bundle`.
 Last result: `specs/work.md` is written (draft). It proposes six public candidate examples.
 Blockers: none for M5. The public CV file is still to come (drop it at `public/cv/myominnoo-cv.pdf`). Separate item: the user must approve `.ua/.understandignore` before the repository analysis scan starts.
 
@@ -113,14 +113,14 @@ Result: sticky glass bars and a percent ruler, before go-live. Spec: `specs/hud.
 ## M10b Ruler modes and long Home
 Result: a two-mode ruler with section names, and a Home page with all three sections. Spec: `specs/hud.md` (M10b and Home sections).
 
-- [~] S10.9b Spec approval. Check: the user approves the Home change.
-- [ ] S10.9 Body components for Academic, Work, About.
-- [ ] S10.10 Home uses the components.
-- [ ] S10.5 Ruler hover mode with easing.
-- [ ] S10.6 Shaded box and percent readout.
-- [ ] S10.7 Section names with click to jump.
-- [ ] S10.8 Run all checks.
-- [ ] M10b done: commit and push.
+- [x] S10.9b Spec approval. Check: the user approves the Home change.
+- [x] S10.9 Body components for Academic, Work, About.
+- [x] S10.10 Home uses the components.
+- [x] S10.5 Ruler hover mode with easing.
+- [x] S10.6 Shaded box and percent readout.
+- [x] S10.7 Section names with click to jump.
+- [x] S10.8 Run all checks.
+- [x] M10b done: commit and push.
 
 ## M9 Deploy
 Result: the new site is live. The `/tokens/` test page stays (the user's choice).

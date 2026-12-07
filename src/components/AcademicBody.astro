@@ -17,7 +17,7 @@ const co = publications.filter((p) => !p.firstAuthor);
 const { home = false } = Astro.props;
 const Title = home ? 'h2' : 'h1';
 ---
-  <section class="hero">
+  <section class="hero" data-ruler="Academic" id="academic">
     <SectionBar label="01 / Academic" note="1 of 5" />
     <Title>Research</Title>
     <p class="lead">
@@ -40,7 +40,7 @@ const Title = home ? 'h2' : 'h1';
     </div>
   </section>
 
-  <section class="detail" id="publications">
+  <section class="detail" id="publications" data-ruler="Publications">
     <SectionBar label="01 / Academic / Publications" note="2 of 5" />
     <h2>Publications</h2>
     <div class="content">
@@ -50,7 +50,7 @@ const Title = home ? 'h2' : 'h1';
     </div>
   </section>
 
-  <section class="detail" id="teaching">
+  <section class="detail" id="teaching" data-ruler="Teaching">
     <SectionBar label="01 / Academic / Teaching" note="3 of 5" />
     <h2>Teaching and mentoring</h2>
     <div class="content">
@@ -60,7 +60,7 @@ const Title = home ? 'h2' : 'h1';
     </div>
   </section>
 
-  <section class="detail" id="review">
+  <section class="detail" id="review" data-ruler="Review">
     <SectionBar label="01 / Academic / Review" note="4 of 5" />
     <h2>Editing and review</h2>
     <div class="content">
@@ -70,7 +70,7 @@ const Title = home ? 'h2' : 'h1';
     </div>
   </section>
 
-  <section class="detail" id="cv">
+  <section class="detail" id="cv" data-ruler="CV">
     <SectionBar label="01 / Academic / CV" note="5 of 5" />
     <h2>CV</h2>
     <div class="content">

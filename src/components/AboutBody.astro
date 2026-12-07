@@ -12,7 +12,7 @@ const host = Buffer.from('gmail.com').toString('base64');
 const { home = false } = Astro.props;
 const Title = home ? 'h2' : 'h1';
 ---
-  <section class="hero">
+  <section class="hero" data-ruler="About" id="about">
     <SectionBar label="03 / About" note="1 of 4" />
     <Image class="portrait" src={portrait} alt="Portrait of Myo Minn Oo" width={400} height={400} loading="eager" />
     <Title>About</Title>
@@ -27,7 +27,7 @@ const Title = home ? 'h2' : 'h1';
     </p>
   </section>
 
-  <section class="detail" id="believe">
+  <section class="detail" id="believe" data-ruler="Beliefs">
     <SectionBar label="03 / About / Beliefs" note="2 of 4" />
     <h2>What I believe</h2>
     <div class="content">
@@ -40,7 +40,7 @@ const Title = home ? 'h2' : 'h1';
     </div>
   </section>
 
-  <section class="detail" id="background">
+  <section class="detail" id="background" data-ruler="Background">
     <SectionBar label="03 / About / Background" note="3 of 4" />
     <h2>Background</h2>
     <div class="content">
@@ -50,7 +50,7 @@ const Title = home ? 'h2' : 'h1';
     </div>
   </section>
 
-  <section class="detail" id="contact">
+  <section class="detail" id="contact" data-ruler="Contact">
     <SectionBar label="03 / About / Contact" note="4 of 4" />
     <h2>Contact</h2>
     <div class="content">

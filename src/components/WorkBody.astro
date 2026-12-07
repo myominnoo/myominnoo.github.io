@@ -8,7 +8,7 @@ import examples from '../data/examples.json';
 const { home = false } = Astro.props;
 const Title = home ? 'h2' : 'h1';
 ---
-  <section class="hero">
+  <section class="hero" data-ruler="Work" id="work">
     <SectionBar label="02 / Work" note="1 of 3" />
     <Title>Work</Title>
     <p class="lead">
@@ -31,7 +31,7 @@ const Title = home ? 'h2' : 'h1';
     </div>
   </section>
 
-  <section class="detail" id="how">
+  <section class="detail" id="how" data-ruler="How I work">
     <SectionBar label="02 / Work / How I work" note="2 of 3" />
     <h2>How I work</h2>
     <div class="content">
@@ -45,7 +45,7 @@ const Title = home ? 'h2' : 'h1';
   </section>
 
   {examples.length > 0 && (
-    <section class="detail" id="examples">
+    <section class="detail" id="examples" data-ruler="Examples">
     <SectionBar label="02 / Work / Examples" note="3 of 3" />
       <h2>Examples</h2>
       <div class="content">
