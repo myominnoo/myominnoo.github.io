@@ -27,6 +27,7 @@
   .yr .dg { display: inline-block; height: 1.2em; line-height: 1.2em; overflow: hidden; vertical-align: top; }
   .yr .col { display: block; transition: transform 0.9s cubic-bezier(0.2, 0.9, 0.2, 1); }
   .yr .col span { display: block; height: 1.2em; }
+  .yr .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   @media (min-width: 40rem) {
     html[data-year-motion] .yr { position: sticky; top: calc(var(--nav-height) + 3.25rem); align-self: start; }
     html[data-year-motion] .path li { display: grid; grid-template-columns: 6.5rem 1fr; column-gap: var(--space-3); }
@@ -81,8 +82,9 @@
     const finals = new Map<HTMLElement, HTMLElement[]>();
     years.forEach((el, i) => {
       const text = (el.textContent ?? '').trim();
-      el.setAttribute('aria-label', text);
       el.textContent = '';
+      // Screen readers read the year from a hidden text; the rolling digits are hidden from them.
+      const vh = document.createElement('span'); vh.className = 'vh'; vh.textContent = text; el.appendChild(vh);
       const cols: HTMLElement[] = [];
       [...text].forEach((ch, k) => {
         if (!/\d/.test(ch)) { const s = document.createElement('span'); s.setAttribute('aria-hidden', 'true'); s.textContent = ch; el.appendChild(s); return; }
