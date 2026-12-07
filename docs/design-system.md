@@ -118,13 +118,117 @@ Fonts are self-hosted through Fontsource. Do not load fonts from a third party.
 
 ## 6. Motion
 All motion has a fallback. Without script, or with reduced motion, the page is still complete.
+Use only `transform`, `opacity`, and `filter`. Do not animate layout (width, height, top), except the header brand (see 6.6).
 
-1. **Reveal.** A block starts at opacity 0, 28px down, 8px blur. It settles in 0.7s with `cubic-bezier(0.2, 0.9, 0.2, 1)`. Blocks that enter together come 70ms apart (6 steps at most). A block above the view shows at once. The script sets the hidden state itself, so nothing stays hidden if the script fails.
-2. **Smooth scrolling:** Lenis (`lerp: 0.12`, `anchors: true`). Off with reduced motion. Scripts that scroll the page use `window.scrollTo`, which works with Lenis.
-3. **Year rail.** From 40rem a year label is sticky at the left of its row, under the section bar. Its digits spin a full turn (0.9s, 70ms apart) once, when 60% visible. The year keeps the normal label style.
-4. **Ruler and docked names.** The page scale morphs between page scale and screen scale on hover. Section names dock to the top and bottom stacks and move letter by letter with the scroll.
-5. **Photo hover.** A 2px accent bar draws along the bottom edge (0.3s). The photo grows 3% inside its frame (0.6s). The caption turns blue. Only where a real hover exists (`@media (hover: hover)`).
-6. Respect `prefers-reduced-motion` and `prefers-reduced-transparency` everywhere. Do not animate layout (width, height, top). Use `transform`, `opacity`, and `filter`.
+### 6.1 Animation on load (hero)
+1. The hero text blocks and the portrait enter one after the other. The selectors are `.hero .text > *`, `.hero > .photo`, and `section.hero > :not(.bar)`.
+2. Start state: opacity 0, `translateY(28px)`, `blur(8px)`.
+3. End state: opacity 1, no transform, no filter.
+4. Transition: 0.7s, `cubic-bezier(0.2, 0.9, 0.2, 1)`, on opacity, transform, and filter.
+5. Stagger: 70ms between blocks. Use at most 6 steps. Later blocks use the sixth delay.
+6. The script adds the class `reveal-on` to `<html>`. The hidden state exists only under that class. If the script fails, nothing is hidden.
+7. After `transitionend`, remove the inline transition. Remove the transform and filter, so `position: sticky` still works inside the block.
+
+### 6.2 Animation on scroll (reveal)
+1. Targets: `section.detail > :not(.bar)`, `.grid > .card`, and the hero blocks of 6.1. The section bar is never hidden.
+2. One `IntersectionObserver` watches all targets. Threshold: 0.12. Each target is revealed once. Then the observer drops it.
+3. Blocks that enter in the same batch use the 70ms stagger of 6.1.
+4. A block that is already above the view when the page loads (for example after a hash link) shows at once, with no animation.
+5. Values are the same as 6.1. Do not add a second style of reveal.
+6. Print: show everything. `@media print` removes the hidden state.
+7. Reduced motion: show everything. No transform, no blur.
+
+### 6.3 Smooth scrolling (Lenis)
+1. Library: Lenis. Settings: `anchors: true`, `lerp: 0.12`. The instance is `window.__lenis`.
+2. Off with `prefers-reduced-motion`.
+3. Scripts that move the page (ruler click, ruler drag, hash links) use `window.scrollTo` or Lenis anchors. Do not set `scrollTop` directly.
+4. Keep `scroll-margin-top: var(--nav-height)` on every section that is a link target.
+
+### 6.4 The ruler
+The ruler is a fixed strip on the right edge of the page. It shows where you are, in percent. It is decoration only.
+
+**Structure and look**
+1. Component: `Ruler.astro`. It is rendered on every indexed page, from `Base.astro`. It is not on Search or 404.
+2. Strip: `position: fixed`, `right: 0`, full height, width 60px, `z-index: 25`.
+3. Glass: page color at 55% (`color-mix(in srgb, var(--bg) 55%, transparent)`), with a blur and a fade toward the left. With `prefers-reduced-transparency` or no `backdrop-filter`, use a solid `var(--bg)`.
+4. A hairline (`--line`) runs along the left edge of the strip.
+5. Ticks: 101 ticks, one for each 1% of the page (0 to 100). Every 5th tick is longer and has a number. Font: Geist Mono, 9px, letter spacing 0.08em, color `--muted`.
+6. View box: a shaded box that marks the part of the page that is on screen. A readout inside shows the percent, in three digits and a `%` sign, for example `042%`.
+7. Hover line: a line in `--accent` with a soft glow follows the pointer. It shows the percent at that place.
+
+**Two modes**
+1. **Page scale (at rest and while scrolling).** The ticks keep a fixed spacing and slide with the page. Few ticks are in view. The glass is denser while the page scrolls.
+2. **Screen scale (on hover).** The ruler eases to fit the screen height. All 101 ticks show at once. The view box shows the place on the whole page.
+3. A script moves one value, `mode` (0 to 1), toward a target on every frame: `mode = lerp(mode, target, 0.16)`. When the difference is below 0.003, it snaps to the target. Every position (ticks, box, names) is a `lerp` between the two scales by `mode`. There is no jump.
+4. With reduced motion, `mode` equals the target at once.
+
+**Constants**
+| Name | Value | Meaning |
+|---|---|---|
+| `PAD` | 16 | Space at the top and bottom of the strip |
+| `BAND` | 56 | Height of the view box in page scale |
+| mode easing | 0.16 | Lerp factor for each frame |
+| `GAP` | 34 | Space between names in screen scale |
+| `K` | 0.6 | Letter stagger of the names while scrolling (0 with reduced motion) |
+
+**Behavior**
+1. Click on the strip jumps to that place (`window.scrollTo`). Drag scrolls the page. The script captures the pointer (`setPointerCapture`) so the drag continues outside the strip.
+2. Show rule: `@media (min-width: 64rem) and (hover: hover)`. It is not on phones, tablets, or touch screens.
+3. Accessibility: `aria-hidden="true"`, `data-pagefind-ignore`, no focus stop, `user-select: none`. Hidden in print.
+4. Performance: a passive scroll listener, `requestAnimationFrame`, and a `ResizeObserver`. No package.
+5. Leave 60px free on the right of the page content from 1024px. The hero reserves this room.
+
+### 6.5 Docked section names (on the ruler)
+1. Each section has a name in the attribute `data-ruler`, for example `data-ruler="Publications"`. Use short names in sentence case. They are our own text.
+2. The names sit in a layer at `z-index: 24`, `right: 56px`, next to the strip. The layer has no width of its own.
+3. Type: Archivo 620, 34px, uppercase, with a halo in the page color so the name stays readable over text.
+4. Each name is split into letter spans. A `Range` measures each letter. The script moves each letter with `translate3d` and `scale`.
+5. A name has three states:
+   - **Upcoming:** the section is below the view. The name sits in the bottom stack.
+   - **Current:** the section is on screen. The name sits in its own slot near the top (`START = vh * 0.46`, `END = 70` set the travel).
+   - **Past:** the section is above the view. The name sits in the top stack.
+6. Each stack shows 3 names at most (`Math.min(count, 3)`). A name grows in from nothing as it enters a stack. Stack spacing is 20px.
+7. In stacks, names are small: scale `16 / 34` (`SMALL`). On hover (screen scale) all names return to full size and sit at the place of their section.
+8. Letters move with a stagger (`K = 0.6`) so a name flows rather than jumps.
+9. A click on a name jumps to the section.
+
+### 6.6 Header brand and scroll-spy
+1. The brand shows `MMO`. It opens to `Myo Minn Oo, MBBS, PhD` in two cases: the page is at the top (`scrollY <= 8`), or the user scrolls up.
+2. The state is the attribute `data-expanded` on `.site-header`. The CSS animates `max-width` of the `.full` span from 0 to 20rem, and `opacity`. The short part (`MMO`) hides while the full name shows. Timing: 0.35s `ease` for width, 0.25s for opacity. This is the one allowed layout animation. It is small and runs only on this brand.
+3. Links: Academic, Work, Principles, Contact, Search. A scroll-spy reads the viewport middle and sets `aria-current="location"` on the link of the section on screen. The current link turns `--ink`. Other links stay `--muted`.
+4. Below 48rem the links sit in a panel under the header. A button opens it.
+5. With reduced motion, all header transitions are off.
+
+### 6.7 Year rail
+1. A year label is an element with the class `yr`. It is used in key papers, publications, the Work list, and the Path list.
+2. From 40rem, it is `position: sticky; top: calc(var(--nav-height) + 3.25rem)`, in a label column of 6.5rem. It stays at the left of its row while the row scrolls.
+3. The script rebuilds each label into a column of 20 digits. Each digit spins a full turn (0.9s, `cubic-bezier(0.2, 0.9, 0.2, 1)`, 70ms apart). The spin runs once, when the label is 60% visible. A year above the view shows its final digits at once.
+4. A `.vh` visually hidden span holds the real text for screen readers. The digit spans are `aria-hidden`. Do not use `aria-label` on the label.
+5. The year keeps the normal label style (mono, uppercase, 11px). The size and face do not change.
+6. Switch: the attribute `data-year-motion` on `<html>`. To revert, remove it. Steps are in `specs/hud.md`.
+
+### 6.8 Hover and focus states
+Use hover only where `@media (hover: hover)` is true. Keep the same state on `:focus-visible`.
+| Element | Hover state | Timing |
+|---|---|---|
+| Text link | Underline color `--line-strong` to `currentColor`; text to `--accent-ink` | `--fast` (0.12s linear) |
+| Nav link | Color `--muted` to `--ink` | `--fast` |
+| Card | 2px `--accent` bar draws left to right (`scaleX`); title and "Open page" turn `--accent-ink`; the arrow moves | 0.3s ease-out; arrow 0.15s |
+| Portrait | 2px `--accent` bar draws along the bottom edge; image scales 1.03 inside its frame; caption turns `--accent-ink` | Bar 0.3s; image 0.6s `cubic-bezier(0.2, 0.9, 0.2, 1)` |
+| Button | Primary: opacity 0.9; secondary: background `--bg-sunken` | `--fast` |
+| Search Clear | Text `--accent-ink`, background `--bg-raised` | `--fast` |
+| Ruler | Mode eases to screen scale; hover line shows | 0.16 per frame |
+The portrait frame has `overflow: hidden`, and the 1px border is on the figure. With reduced motion, the transforms are off. The color changes stay.
+
+### 6.9 Fallbacks
+| Case | Behavior |
+|---|---|
+| No script | Nothing is hidden. Year labels show plain text. The ruler is not shown. |
+| `prefers-reduced-motion` | No reveal, no Lenis, no year spin, no ruler easing, no header transitions. |
+| `prefers-reduced-transparency` | Section bars, header, and ruler use a solid background. |
+| No `backdrop-filter` | Same solid backgrounds. |
+| Print | Everything visible. No header, footer, ruler, or bars. |
+| No hover (touch) | No ruler. No hover states. Tap targets are 44px or more. |
 
 ## 7. Accessibility checklist
 1. Text contrast is 4.5:1 or more. Use the tokens in section 2.
@@ -180,7 +284,43 @@ All motion has a fallback. Without script, or with reduced motion, the page is s
 - [ ] Write the copy in ASD-STE100.
 - [ ] Record in the README which commit of this repository you copied from.
 
-## 13. Where the full detail is
+## 13. Other design aspects
+
+### Stacking order (z-index)
+| Layer | z-index |
+|---|---|
+| Header | 30 |
+| Ruler strip | 25 |
+| Docked section names | 24 |
+| Section bars | 20 |
+| Page content | auto |
+Do not add a new level without a reason. Keep these gaps.
+
+### Section bar
+Sticky at `top: var(--nav-height)`, z-index 20. Page color at 80% with a 12px blur. Hairlines above and below. The name uses `--accent-ink`. The count (`n of m`) is muted and hides below 640px (40rem). From 48rem the bar has no bottom margin, so a grid section gets a `--space-6` gap. A hero without a grid gets the same gap with `section.hero > .bar + * { margin-top: var(--space-6) }`. Hidden in print.
+
+### Header
+Height 49px, z-index 30, page color with an 8px blur, a 1px bottom hairline. The theme toggle is at the right. Keep 44px touch targets on phones.
+
+### Footer
+Four columns of links, then one base line. Hidden in print.
+
+### Search page
+Pagefind UI, styled to the tokens: square corners (`--pagefind-ui-border-radius: 0`), `--accent-ink` as primary, hairline borders. The Clear button is a quiet mono uppercase label with a left hairline, `padding: 0 var(--space-4) 0 var(--space-5) !important` (Pagefind padding wins otherwise). Result titles use `--ink`. Excerpts use `--muted`. In dev the page shows a message that search needs a build.
+
+### 404 page
+Use the normal header and footer. One short message and a link to Home. No ruler, no bars.
+
+### Forms and controls
+Height 48px. 1px `--line-strong` border. Square corners. Focus ring: `outline: 2px solid var(--accent-ink); outline-offset: 2px`. Error text uses `--danger`.
+
+### Print
+Dark text on white. Hide the header, footer, ruler, section bars, and the theme toggle. Show link addresses after links. Show all revealed content. Avoid breaks inside list rows and papers.
+
+### Anchor links
+Each section has an `id`. Use `scroll-margin-top: var(--nav-height)`. The footer and the nav use the same ids.
+
+## 14. Where the full detail is
 - `specs/design-tokens.md`: measured values from the reference site.
 - `specs/hud.md`: header, section bars, ruler, docked names, motion, and year rail.
 - `specs/home-pitch.md`: the Home page flow.
