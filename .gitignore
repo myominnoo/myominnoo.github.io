@@ -10,6 +10,9 @@
 # Local and sensitive notes
 .local/
 
+# Claude Code local settings (the preview file .claude/launch.json is tracked)
+.claude/settings.local.json
+
 # macOS
 .DS_Store
 **/.DS_Store

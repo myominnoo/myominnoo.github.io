@@ -24,8 +24,9 @@ Live address: https://myominnoo.github.io/
 | `src/components/` | Header, footer, and parts of pages. |
 | `src/data/` | Facts as data files: profile, publications, and examples. |
 | `src/styles/` | Design tokens and base styles. |
-| `public/` | Files that go to the site as they are: icons, `robots.txt`, the social image, and redirect files. |
+| `public/` | Files that go to the site as they are: icons, `robots.txt`, the social image, redirect files, and the CV at `files/myominnoo-cv.pdf`. |
 | `specs/` | The approved specs for each part of the site. |
+| `docs/` | `design-system.md`: how to match this style in another repository. |
 | `00-superseded/` | The old website (Quarto and R). It is an archive. Do not change it. |
 
 ## Work flow
@@ -34,6 +35,7 @@ Live address: https://myominnoo.github.io/
 - A push to `main` publishes the site with `.github/workflows/deploy.yml` (GitHub Pages, source "GitHub Actions").
 
 ## Notes
+- To reuse the look in another repository, read `docs/design-system.md`.
 - The site uses Google Analytics on the public pages. See the footer.
 - The email address is not in the page text. A small script builds the link.
 - Old web addresses (`/about.html`, `/contact.html`, `/projects/`, `/blog/`, `/r-shiny/`) send visitors to the matching section of the Home page. `/about/` goes to `#principles`.
