@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import SectionBar from '../components/SectionBar.astro';
 import ThemeCell from '../components/ThemeCell.astro';
 import ExampleList from '../components/ExampleList.astro';
 import examples from '../data/examples.json';
@@ -9,9 +10,8 @@ import examples from '../data/examples.json';
   description="Applied research and data work with organizations and communities. How I work, and what I have done."
   bare
 >
-  <p class="label marker">02 / Work</p>
-
   <section class="hero">
+    <SectionBar label="02 / Work" note="1 of 3" />
     <h1>Work</h1>
     <p class="lead">
       Many organizations hold more data than they can use. Numbers sit in files, reports are late, and decisions rest on guesses. I help turn data into evidence that people can trust and act on. I work best with teams who know their own field and want a steady partner for the research part.
@@ -34,6 +34,7 @@ import examples from '../data/examples.json';
   </section>
 
   <section class="detail" id="how">
+    <SectionBar label="02 / Work / How I work" note="2 of 3" />
     <h2>How I work</h2>
     <div class="content">
       <ul class="plain">
@@ -47,6 +48,7 @@ import examples from '../data/examples.json';
 
   {examples.length > 0 && (
     <section class="detail" id="examples">
+    <SectionBar label="02 / Work / Examples" note="3 of 3" />
       <h2>Examples</h2>
       <div class="content">
         <p class="intro">A few short examples, each in three lines: the problem, the method, and the result.</p>
@@ -61,11 +63,6 @@ import examples from '../data/examples.json';
 </Base>
 
 <style>
-  .marker {
-    margin: 0;
-    padding: var(--space-3) var(--pad-x);
-    border-bottom: 1px solid var(--line);
-  }
   .hero { padding: var(--pad-y) var(--pad-x); }
   .lead {
     max-width: var(--measure-lead);

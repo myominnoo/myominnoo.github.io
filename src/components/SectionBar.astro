@@ -1,0 +1,44 @@
+---
+// A glass bar at the top of a section. It sticks under the header while the section is on screen.
+// Put it as the first child of a section that has page padding.
+interface Props {
+  label: string;
+  note?: string;
+}
+const { label, note } = Astro.props;
+---
+<div class="bar label">
+  <span>{label}</span>
+  {note && <span class="note">{note}</span>}
+</div>
+
+<style>
+  .bar {
+    position: sticky;
+    top: var(--nav-height);
+    z-index: 20;
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin: calc(var(--pad-y) * -1) calc(var(--pad-x) * -1) var(--pad-y);
+    padding: var(--space-3) var(--pad-x);
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg) 80%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    grid-column: 1 / -1;
+  }
+  .note { display: none; }
+  @media (min-width: 40rem) {
+    .note { display: inline; }
+  }
+  @media (min-width: 48rem) {
+    .bar { margin-bottom: 0; }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .bar { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  }
+  @media print {
+    .bar { display: none; }
+  }
+</style>

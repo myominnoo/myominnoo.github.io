@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import SectionBar from '../components/SectionBar.astro';
 import { Image } from 'astro:assets';
 import portrait from '../assets/portrait.jpg';
 
@@ -13,9 +14,8 @@ const host = Buffer.from('gmail.com').toString('base64');
   description="Epidemiologist and medical doctor. How I came to this work, what I believe, and how to write to me."
   bare
 >
-  <p class="label marker">03 / About</p>
-
   <section class="hero">
+    <SectionBar label="03 / About" note="1 of 4" />
     <Image class="portrait" src={portrait} alt="Portrait of Myo Minn Oo" width={400} height={400} loading="eager" />
     <h1>About</h1>
     <p class="lead">
@@ -30,6 +30,7 @@ const host = Buffer.from('gmail.com').toString('base64');
   </section>
 
   <section class="detail" id="believe">
+    <SectionBar label="03 / About / Beliefs" note="2 of 4" />
     <h2>What I believe</h2>
     <div class="content">
       <ul class="plain">
@@ -42,6 +43,7 @@ const host = Buffer.from('gmail.com').toString('base64');
   </section>
 
   <section class="detail" id="background">
+    <SectionBar label="03 / About / Background" note="3 of 4" />
     <h2>Background</h2>
     <div class="content">
       <p>
@@ -51,6 +53,7 @@ const host = Buffer.from('gmail.com').toString('base64');
   </section>
 
   <section class="detail" id="contact">
+    <SectionBar label="03 / About / Contact" note="4 of 4" />
     <h2>Contact</h2>
     <div class="content">
       <p>For research, review, or collaboration, write to me.</p>
@@ -88,11 +91,6 @@ const host = Buffer.from('gmail.com').toString('base64');
   }
   .mail:hover { color: var(--accent-ink); text-decoration-color: currentColor; }
   .content .place { margin-top: var(--space-3); }
-  .marker {
-    margin: 0;
-    padding: var(--space-3) var(--pad-x);
-    border-bottom: 1px solid var(--line);
-  }
   .hero { padding: var(--pad-y) var(--pad-x); }
   .portrait {
     display: block;

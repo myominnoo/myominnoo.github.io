@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import SectionBar from '../components/SectionBar.astro';
 import ThemeCell from '../components/ThemeCell.astro';
 import PublicationList from '../components/PublicationList.astro';
 import publications from '../data/publications.json';
@@ -18,9 +19,8 @@ const co = publications.filter((p) => !p.firstAuthor);
   description="Research on infection, equity, and how care reaches people. Papers, teaching, and review work."
   bare
 >
-  <p class="label marker">01 / Academic</p>
-
   <section class="hero">
+    <SectionBar label="01 / Academic" note="1 of 5" />
     <h1>Research</h1>
     <p class="lead">
       A good health tool does not help if people cannot use it. A test, a treatment, or a prevention method can work well in a trial and still miss the people who need it most. My research asks why this happens, and what would change it.
@@ -43,6 +43,7 @@ const co = publications.filter((p) => !p.firstAuthor);
   </section>
 
   <section class="detail" id="publications">
+    <SectionBar label="01 / Academic / Publications" note="2 of 5" />
     <h2>Publications</h2>
     <div class="content">
       <p class="intro">Papers, a book chapter, and other writing, with links to the sources.</p>
@@ -52,6 +53,7 @@ const co = publications.filter((p) => !p.firstAuthor);
   </section>
 
   <section class="detail" id="teaching">
+    <SectionBar label="01 / Academic / Teaching" note="3 of 5" />
     <h2>Teaching and mentoring</h2>
     <div class="content">
       <p>
@@ -61,6 +63,7 @@ const co = publications.filter((p) => !p.firstAuthor);
   </section>
 
   <section class="detail" id="review">
+    <SectionBar label="01 / Academic / Review" note="4 of 5" />
     <h2>Editing and review</h2>
     <div class="content">
       <p>
@@ -70,6 +73,7 @@ const co = publications.filter((p) => !p.firstAuthor);
   </section>
 
   <section class="detail" id="cv">
+    <SectionBar label="01 / Academic / CV" note="5 of 5" />
     <h2>CV</h2>
     <div class="content">
       {hasCv ? (
@@ -85,11 +89,6 @@ const co = publications.filter((p) => !p.firstAuthor);
 </Base>
 
 <style>
-  .marker {
-    margin: 0;
-    padding: var(--space-3) var(--pad-x);
-    border-bottom: 1px solid var(--line);
-  }
   .hero { padding: var(--pad-y) var(--pad-x); }
   .lead {
     max-width: var(--measure-lead);

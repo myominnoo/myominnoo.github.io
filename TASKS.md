@@ -103,8 +103,8 @@ Result: the site passes all checks.
 ## M10 HUD: glass section bars and page ruler
 Result: sticky glass bars and a percent ruler, before go-live. Spec: `specs/hud.md`.
 
-- [~] S10.0 Write `specs/hud.md`. Check: the user approves.
-- [ ] S10.1 Glass bars on Academic, Work, About.
+- [x] S10.0 Write `specs/hud.md`. Check: the user approves.
+- [x] S10.1 Glass bars on Academic, Work, About.
 - [ ] S10.2 Ruler with ticks, view box, readout.
 - [ ] S10.3 Hover line and click to jump.
 - [ ] S10.4 Run all checks.
