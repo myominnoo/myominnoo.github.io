@@ -127,7 +127,7 @@ Result: the new site is live. The `/tokens/` test page stays (the user's choice)
 
 - [x] S9.0 Write `specs/deploy.md`. Check: the user approves.
 - [x] S9.1 Add the deploy workflow `deploy.yml`. Check: it builds and does not run on `redesign`.
-- [ ] S9.2 The user reviews the preview and approves it. Check: approval in chat.
+- [x] S9.2 The user reviews the preview and approves it. Check: approval in chat.
 - [ ] S9.2b The user approves the replacement of `main`. Check: approval in chat, right before the push.
 - [ ] S9.3 Merge to `main`. Set the GitHub Pages source to "GitHub Actions". Check: the live site works.
 - [ ] S9.4 Remove the old `docs/` output only after the user approves. Check: the live site still works.
