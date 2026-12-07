@@ -150,7 +150,17 @@ const marks = Array.from({ length: 101 }, (_, i) => i);
 </style>
 
 <style is:global>
+  .names { --name-gray: color-mix(in srgb, var(--ink) 40%, var(--bg)); }
   .names a {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 0;
+    height: 0;
+    text-decoration: none;
+    pointer-events: none;
+  }
+  .names .l {
     position: absolute;
     top: 0;
     right: 0;
@@ -158,19 +168,15 @@ const marks = Array.from({ length: 101 }, (_, i) => i);
     font-weight: var(--weight-display);
     font-size: 34px;
     line-height: 34px;
-    letter-spacing: normal;
-    text-transform: uppercase;
-    text-decoration: none;
-    text-align: right;
-    white-space: nowrap;
-    color: color-mix(in srgb, var(--ink) 40%, var(--bg));
+    white-space: pre;
+    color: var(--name-gray);
     text-shadow: 0 0 4px var(--bg), 0 0 10px var(--bg);
+    transform-origin: 100% 0;
     opacity: 0;
     pointer-events: none;
     will-change: transform;
   }
-  .names a.here { color: var(--ink-strong); }
-  .names a:hover { color: var(--accent-ink); }
+  .names a.on .l { pointer-events: auto; cursor: pointer; }
 </style>
 
 <script>
@@ -186,15 +192,49 @@ const marks = Array.from({ length: 101 }, (_, i) => i);
     const PAD = 16;
     const BAND = 56;
 
-    // One link for each section that has a ruler name.
-    const sections = [...document.querySelectorAll<HTMLElement>('[data-ruler]')].map((el) => {
+    // One link for each section that has a ruler name. Each name is split into letters.
+    type Name = { el: HTMLElement; a: HTMLAnchorElement; y: number; letters: { s: HTMLElement; dist: number }[]; n: number };
+    const sections: Name[] = [...document.querySelectorAll<HTMLElement>('[data-ruler]')].map((el) => {
       const a = document.createElement('a');
-      a.textContent = el.dataset.ruler ?? '';
       a.href = el.id ? '#' + el.id : '#';
       a.draggable = false;
       a.tabIndex = -1;
       namesBox.appendChild(a);
-      return { el, a, y: 0 };
+      return { el, a, y: 0, letters: [], n: 0 };
+    });
+    // Measure each letter at full size. dist = space from the letter's right edge to the word's right edge.
+    const buildNames = () => {
+      sections.forEach((q) => {
+        q.a.textContent = '';
+        q.letters = [];
+        const text = (q.el.dataset.ruler ?? '').toUpperCase();
+        const probe = document.createElement('span');
+        probe.className = 'l';
+        probe.style.cssText = 'position:absolute;visibility:hidden;right:auto;left:0;opacity:1';
+        probe.textContent = text;
+        namesBox.appendChild(probe);
+        const node = probe.firstChild as Text;
+        const full = probe.getBoundingClientRect();
+        for (let m = 0; m < text.length; m++) {
+          const r = document.createRange();
+          r.setStart(node, m);
+          r.setEnd(node, m + 1);
+          const b = r.getBoundingClientRect();
+          if (text[m] === ' ') continue;
+          const s = document.createElement('span');
+          s.className = 'l';
+          s.textContent = text[m];
+          q.a.appendChild(s);
+          q.letters.push({ s, dist: full.right - b.right });
+        }
+        q.n = q.letters.length;
+        probe.remove();
+      });
+    };
+    buildNames();
+    document.fonts?.ready.then(() => {
+      buildNames();
+      queue();
     });
 
     let docH = 1;
@@ -208,7 +248,6 @@ const marks = Array.from({ length: 101 }, (_, i) => i);
     const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
     const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
     const fmt = (p: number) => String(Math.round(clamp(p, 0, 100))).padStart(3, '0') + '%';
-    let current = -1;
 
     const draw = () => {
       queued = false;
@@ -232,30 +271,71 @@ const marks = Array.from({ length: 101 }, (_, i) => i);
       box.style.height = height.toFixed(1) + 'px';
       boxText.textContent = fmt(((sy + vh / 2) / docH) * 100);
 
-      // The name of the section at the middle of the screen is the current one.
-      current = -1;
-      sections.forEach((q, i) => {
-        if (q.y <= sy + vh / 2) current = i;
+      // Section names. Each name has three places: a stack at the top (past), the current place,
+      // and a stack at the bottom (upcoming). The scroll moves a name from one place to the next.
+      const SMALL = 16 / 34;
+      const START = vh * 0.46;
+      const END = 70;
+      const ease = (t: number) => 1 - Math.pow(1 - t, 3);
+      const arrive = sections.map((q) => clamp((START - (q.y - sy)) / (START - END), 0, 1));
+      const leaveOf = (i: number) => (i + 1 < sections.length ? arrive[i + 1] : 0);
+      let past = 0;
+      let upcoming = 0;
+      sections.forEach((_, i) => {
+        past += leaveOf(i);
+        upcoming += 1 - arrive[i];
       });
-      // Keep the names apart: push a name down when it would touch the one above.
+      const stackTop = Math.min(past, 3);
+      const stackBottom = Math.min(upcoming, 3);
+      // Map places for hover mode.
       const ys = sections.map((q) => {
-        const pageY = q.y - sy;
         const screenY = PAD + (q.y / docH) * (vh - PAD * 2);
-        return clamp(lerp(pageY, screenY, mode), 12, vh - 40);
+        return clamp(screenY, 12, vh - 40);
       });
       const GAP = 34;
-      for (let i = 1; i < ys.length; i++) ys[i] = Math.max(ys[i], ys[i - 1] + GAP * mode);
+      for (let i = 1; i < ys.length; i++) ys[i] = Math.max(ys[i], ys[i - 1] + GAP);
       if (ys.length) ys[ys.length - 1] = Math.min(ys[ys.length - 1], vh - 40);
-      for (let i = ys.length - 2; i >= 0; i--) ys[i] = Math.min(ys[i], ys[i + 1] - GAP * mode);
+      for (let i = ys.length - 2; i >= 0; i--) ys[i] = Math.min(ys[i], ys[i + 1] - GAP);
+
+      let beforeUp = 0;
       sections.forEach((q, i) => {
-        // At rest only the current name shows, near the top. On hover all names show.
-        const rest = i === current ? 1 : 0;
-        const o = lerp(rest, 1, mode);
-        const y = lerp(98, ys[i], mode);
-        q.a.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
-        q.a.style.opacity = o.toFixed(2);
-        q.a.style.pointerEvents = o > 0.6 ? 'auto' : 'none';
-        q.a.classList.toggle('here', i === current);
+        const g = arrive[i];
+        const l = leaveOf(i);
+        let newer = 0; // past names newer than this one
+        for (let j = i + 1; j < sections.length; j++) newer += leaveOf(j);
+        const upSlot = vh - 53 - 20 * (stackBottom - 1 - beforeUp);
+        const pastSlot = 59 + 20 * (stackTop - 1 - newer);
+        const curSlot = 85 + 20 * stackTop;
+        const upVis = clamp(3 - beforeUp, 0, 1);
+        const pastVis = clamp(3 - newer, 0, 1);
+        beforeUp += 1 - g;
+        const n = q.n || 1;
+        q.a.classList.toggle('on', mode > 0.6 || (g > 0.5 && l < 0.5));
+        q.letters.forEach((L, m) => {
+          const K = calm ? 0 : 0.6;
+          const delay = n > 1 ? ((n - 1 - m) / (n - 1)) * K : 0;
+          const gq = calm ? (g > 0.5 ? 1 : 0) : clamp(g * (1 + K) - delay, 0, 1);
+          const lq = calm ? (l > 0.5 ? 1 : 0) : clamp(l * (1 + K) - (n > 1 ? (m / (n - 1)) * K : 0), 0, 1);
+          const ge = ease(gq);
+          const le = ease(lq);
+          let scale = lerp(SMALL, 1, ge);
+          scale = lerp(scale, SMALL, le);
+          let y = lerp(upSlot, curSlot, ge);
+          y = lerp(y, pastSlot, le);
+          let black = ge * (1 - le);
+          // Visibility: the stacks show 3 names. A name grows in from nothing.
+          let vis = lerp(upVis, 1, ge);
+          vis = lerp(vis, pastVis, le);
+          // Hover mode: full size, black, at the map place.
+          scale = lerp(scale, 1, mode);
+          y = lerp(y, ys[i], mode);
+          black = lerp(black, 1, mode);
+          vis = lerp(vis, 1, mode);
+          const x = -L.dist * scale;
+          L.s.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+          L.s.style.opacity = vis.toFixed(2);
+          L.s.style.color = `color-mix(in srgb, var(--ink-strong) ${Math.round(black * 100)}%, var(--name-gray))`;
+        });
       });
 
       if (mode !== target) queue();
