@@ -64,7 +64,7 @@ The data file holds public information only. It has no author lists and no metri
 
 ## Teaching, review, and CV
 1. Teaching and mentoring and Editing and review are short paragraphs from `specs/content.md`.
-2. The CV link points to a file in `public/`, for example `public/cv/myominnoo-cv.pdf`.
+2. The CV link points to a file in `public/`, for example `public/files/myominnoo-cv.pdf`.
 3. The CV file must have no home address and no phone number. The user supplies and approves it.
 4. Until the file exists, the CV section shows the muted text "The CV will be added soon." It has no link. The build must not fail.
 5. When the file exists, the section shows a link with the text "Download the CV (PDF)" and the file size.

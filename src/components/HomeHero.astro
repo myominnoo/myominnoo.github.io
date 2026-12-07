@@ -5,7 +5,7 @@ import portrait from '../assets/portrait.webp';
 import portraitDark from '../assets/portrait-dark.webp';
 import profile from '../data/profile.json';
 import { existsSync } from 'node:fs';
-const hasCv = existsSync('public/cv/myominnoo-cv.pdf');
+const hasCv = existsSync('public/files/myominnoo-cv.pdf');
 ---
 <section class="hero">
   <div class="text">
@@ -19,7 +19,7 @@ const hasCv = existsSync('public/cv/myominnoo-cv.pdf');
       <div><dt class="label"><a href="/work/data-and-tools/">Data</a></dt><dd>Analysis, reports, and dashboards that others can repeat.</dd></div>
       <div><dt class="label"><a href="/work/partnership-and-capacity/">Partnership</a></dt><dd>Work under community direction. Leave teams stronger.</dd></div>
     </dl>
-    {hasCv && <p class="cv label"><a href="/cv/myominnoo-cv.pdf">CV (PDF)</a></p>}
+    {hasCv && <p class="cv label"><a href="/files/myominnoo-cv.pdf">CV (PDF)</a></p>}
   </div>
   <figure class="photo">
     <Image class="light" src={portrait} alt="Portrait of Myo Minn Oo" width={480} height={600} loading="eager" />

@@ -16,7 +16,7 @@ Keep the `/tokens/` test page. It stays `noindex`, out of the sitemap, and witho
 | Gate | State |
 |---|---|
 | S8.3: tests in Safari, Firefox, and a phone | The user does them |
-| The public CV file at `public/cv/myominnoo-cv.pdf` (no address, no phone) | Not supplied. The page shows "The CV will be added soon." The user may go live without it. |
+| The public CV file at `public/files/myominnoo-cv.pdf` (no address, no phone) | Not supplied. The page shows "The CV will be added soon." The user may go live without it. |
 | The four doubtful publication records (Malaysia ×2, Vipassana, parents' vaccination) | The user says keep or remove for each |
 | Final scan for sensitive data (repeat S8.4 on the final branch) | I do it |
 
@@ -70,3 +70,7 @@ A custom domain, redirects (unless approved below), the CV file, a Notes page.
 3. **Replace `main`.** Do you approve the force-push to `main` at go-live? I will ask again right before I do it.
 4. **Pages source.** Do you want me to change it with the `gh` tool, or do you prefer to change it yourself in Settings?
 5. **CV and records.** Go live without the CV file and decide the four records first, or wait?
+
+
+## CV path (added 2026-12-06)
+The path `/cv/` belongs to the separate repository `myominnoo/cv`, which has its own Pages site. The CV file is at `/files/myominnoo-cv.pdf` for that reason.
