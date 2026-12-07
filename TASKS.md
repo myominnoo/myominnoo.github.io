@@ -10,7 +10,7 @@ How to use this file:
 - Write a spec in `specs/` and get approval before you build a page.
 
 ## Handoff note
-Current task: content review (M11 idea): the user asked for suggestions from the private jobs files; the suggestions are in chat only; each item needs the user's approval before it enters the site. M10c is done (docked names, one page). Next: the user checks the preview, then go-live (M9). M10b is done (two-mode ruler, section names, long Home). The user checks them in the preview. M10 is done (glass bars and ruler; spec `specs/hud.md`). Next: M9, before go-live. The user checks the bars and ruler in the preview. Done: deploy workflow, redirects for five old addresses, README. Next: the user tests Safari, Firefox, and a phone (S8.3), (the four doubtful publication records are removed; the user confirmed on 2026-12-06 that they are not theirs), and approves the preview (S9.2). Then ask for a final yes on: the Pages source change and the force-push of the clean branch to `main` (S9.3). The `/tokens/` page stays. Backup bundle of the old history: `~/myominnoo.github.io-before-rewrite-2026-12-06.bundle`.
+Current task: M11 is specced (`specs/home-pitch.md`, draft). The user approved the plan and the picks; the user must approve the spec. Items from the private jobs files enter the site only with the user's per-item approval. M10c is done (docked names, one page). Next: the user checks the preview, then go-live (M9). M10b is done (two-mode ruler, section names, long Home). The user checks them in the preview. M10 is done (glass bars and ruler; spec `specs/hud.md`). Next: M9, before go-live. The user checks the bars and ruler in the preview. Done: deploy workflow, redirects for five old addresses, README. Next: the user tests Safari, Firefox, and a phone (S8.3), (the four doubtful publication records are removed; the user confirmed on 2026-12-06 that they are not theirs), and approves the preview (S9.2). Then ask for a final yes on: the Pages source change and the force-push of the clean branch to `main` (S9.3). The `/tokens/` page stays. Backup bundle of the old history: `~/myominnoo.github.io-before-rewrite-2026-12-06.bundle`.
 Last result: `specs/work.md` is written (draft). It proposes six public candidate examples.
 Blockers: none for M5. The public CV file is still to come (drop it at `public/cv/myominnoo-cv.pdf`). Separate item: the user must approve `.ua/.understandignore` before the repository analysis scan starts.
 
@@ -135,6 +135,13 @@ Result: names that dock and move with the scroll, and a one-page site. Spec: `sp
 - [x] S10.17 Index Home in full; head and sitemap.
 - [x] S10.18 Update docs and run all checks.
 - [x] M10c done: commit and push.
+
+## M11 Home pitch and card pages
+Result: a Home pitch with a portrait, card pages for Academic and Work, key papers, a publications page, and a new footer. Spec: `specs/home-pitch.md`.
+
+- [~] S11.0 Spec approval. Check: the user approves the spec and answers the five questions.
+- [ ] S11.1 to S11.11 Build and check (see the spec).
+- [ ] M11 done: commit and push.
 
 ## M9 Deploy
 Result: the new site is live. The `/tokens/` test page stays (the user's choice).
