@@ -1,0 +1,122 @@
+---
+import SectionBar from './SectionBar.astro';
+import ThemeCell from './ThemeCell.astro';
+import ExampleList from './ExampleList.astro';
+import examples from '../data/examples.json';
+
+// On the Home page the page title is a level 2 heading.
+const { home = false } = Astro.props;
+const Title = home ? 'h2' : 'h1';
+---
+  <section class="hero">
+    <SectionBar label="02 / Work" note="1 of 3" />
+    <Title>Work</Title>
+    <p class="lead">
+      Many organizations hold more data than they can use. Numbers sit in files, reports are late, and decisions rest on guesses. I help turn data into evidence that people can trust and act on. I work best with teams who know their own field and want a steady partner for the research part.
+    </p>
+  </section>
+
+  <section class="themes" aria-labelledby="areas-heading">
+    <h2 id="areas-heading" class="sr-only">Areas of work</h2>
+    <div class="grid">
+      <ThemeCell index="01" title="Research direction">
+        I help teams ask the right question and choose a design that fits it. I also help with quality, planning, and the work of a research team over time.
+      </ThemeCell>
+      <ThemeCell index="02" title="Data and tools">
+        I build analysis, reports, and dashboards that others can repeat. A result should come from the same steps each time, and anyone on the team should be able to follow them.
+      </ThemeCell>
+      <ThemeCell index="03" title="Partnership and capacity">
+        I work with communities and Indigenous-led organizations, where data should serve the people it describes. They should direct how it is used. I try to leave teams stronger than I found them.
+      </ThemeCell>
+    </div>
+  </section>
+
+  <section class="detail" id="how">
+    <SectionBar label="02 / Work / How I work" note="2 of 3" />
+    <h2>How I work</h2>
+    <div class="content">
+      <ul class="plain">
+        <li>I listen before I propose.</li>
+        <li>I explain the method in plain words.</li>
+        <li>I share data and code with the people who own them.</li>
+        <li>I say clearly what the evidence can and cannot show.</li>
+      </ul>
+    </div>
+  </section>
+
+  {examples.length > 0 && (
+    <section class="detail" id="examples">
+    <SectionBar label="02 / Work / Examples" note="3 of 3" />
+      <h2>Examples</h2>
+      <div class="content">
+        <p class="intro">A few short examples, each in three lines: the problem, the method, and the result.</p>
+        <ExampleList examples={examples} />
+      </div>
+    </section>
+  )}
+
+  <section class="closing">
+    <p>For questions about working together, <a href="/about/#contact">write to me</a>.</p>
+  </section>
+
+<style>
+  .hero { padding: var(--pad-y) var(--pad-x); }
+  .lead {
+    max-width: var(--measure-lead);
+    margin: var(--space-5) 0 0;
+    font-size: var(--size-lead);
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1px;
+    border-top: 1px solid var(--line);
+    background: var(--line);
+  }
+  @media (min-width: 48rem) {
+    .grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .detail {
+    padding: var(--pad-y) var(--pad-x);
+    border-top: 1px solid var(--line);
+    scroll-margin-top: var(--nav-height);
+  }
+  .detail h2 {
+    margin: 0 0 var(--space-5);
+    font-size: var(--size-title);
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+  .content p { margin: 0; max-width: var(--measure-lead); color: var(--muted); line-height: 1.6; }
+  .content .intro { margin-bottom: var(--space-6); }
+  .plain { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .plain li {
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .closing {
+    padding: var(--pad-y) var(--pad-x);
+    border-top: 1px solid var(--line);
+  }
+  .closing p { margin: 0; color: var(--muted); line-height: 1.6; }
+  .closing a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 3px;
+    transition: color var(--fast), text-decoration-color var(--fast);
+  }
+  .closing a:hover { color: var(--accent-ink); text-decoration-color: currentColor; }
+  @media (min-width: 48rem) {
+    .detail {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: var(--space-6);
+    }
+    .detail h2 { margin: 0; }
+  }
+</style>

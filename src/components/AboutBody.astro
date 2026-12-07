@@ -1,0 +1,158 @@
+---
+import SectionBar from './SectionBar.astro';
+import { Image } from 'astro:assets';
+import portrait from '../assets/portrait.jpg';
+
+// The address is not written in the page as plain text.
+// A small script builds the link in the browser. This reduces spam.
+const user = Buffer.from('dr.myominnoo').toString('base64');
+const host = Buffer.from('gmail.com').toString('base64');
+
+// On the Home page the page title is a level 2 heading.
+const { home = false } = Astro.props;
+const Title = home ? 'h2' : 'h1';
+---
+  <section class="hero">
+    <SectionBar label="03 / About" note="1 of 4" />
+    <Image class="portrait" src={portrait} alt="Portrait of Myo Minn Oo" width={400} height={400} loading="eager" />
+    <Title>About</Title>
+    <p class="lead">
+      I trained as a doctor in Myanmar. I saw a weak health system up close, and I wanted to make care better and fairer. As an HIV doctor, I saw many patients leave care. I wanted to know why. That question took me from the clinic to epidemiology.
+    </p>
+    <p class="story">
+      I studied migrants and tuberculosis for my PhD at the Thailand–Myanmar border. Then I worked on research in Kenya, Papua New Guinea, and Canada. The settings changed. The question did not: how does a good idea reach the person who needs it?
+    </p>
+    <p class="story">
+      I now live in Winnipeg. I lead research with Indigenous-led partners and continue academic work on HIV and infection. I am also open to a wider field: data science, programming, and research that goes beyond the clinic and epidemiology. I want to give back what I have learned.
+    </p>
+  </section>
+
+  <section class="detail" id="believe">
+    <SectionBar label="03 / About / Beliefs" note="2 of 4" />
+    <h2>What I believe</h2>
+    <div class="content">
+      <ul class="plain">
+        <li>Data belongs to the people it describes.</li>
+        <li>A fair result needs a fair method.</li>
+        <li>Good work should be easy to check.</li>
+        <li>Teams grow when knowledge is shared.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="detail" id="background">
+    <SectionBar label="03 / About / Background" note="3 of 4" />
+    <h2>Background</h2>
+    <div class="content">
+      <p>
+        Medicine and PhD, in Myanmar and Thailand. Postdoctoral work in Canada. I speak Burmese, Lisu, and English, and some other languages.
+      </p>
+    </div>
+  </section>
+
+  <section class="detail" id="contact">
+    <SectionBar label="03 / About / Contact" note="4 of 4" />
+    <h2>Contact</h2>
+    <div class="content">
+      <p>For research, review, or collaboration, write to me.</p>
+      <p class="mail-line">
+        <a class="mail" id="mail" href="/about/" data-u={user} data-h={host} hidden></a>
+        <noscript>The email address needs JavaScript to show.</noscript>
+      </p>
+      <p class="place label">Winnipeg, MB</p>
+    </div>
+  </section>
+
+<script>
+  const a = document.getElementById('mail') as HTMLAnchorElement | null;
+  if (a) {
+    const addr = atob(a.dataset.u ?? '') + '@' + atob(a.dataset.h ?? '');
+    a.href = 'mailto:' + addr;
+    a.textContent = addr;
+    a.hidden = false;
+  }
+</script>
+
+<style>
+  .mail-line { margin-top: var(--space-4); }
+  .mail {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+    transition: color var(--fast), text-decoration-color var(--fast);
+  }
+  .mail:hover { color: var(--accent-ink); text-decoration-color: currentColor; }
+  .content .place { margin-top: var(--space-3); }
+  .hero { padding: var(--pad-y) var(--pad-x); }
+  .portrait {
+    display: block;
+    width: 160px;
+    height: 160px;
+    margin-bottom: var(--space-5);
+    border: 1px solid var(--line);
+    object-fit: cover;
+  }
+  @media (min-width: 48rem) {
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 200px;
+      column-gap: var(--space-7);
+      align-items: start;
+    }
+    .hero > :not(.portrait):not(:global(.bar)) { grid-column: 1; }
+    .hero > :global(.bar) { grid-row: 1; margin-bottom: var(--pad-y); }
+    .portrait {
+      grid-column: 2;
+      grid-row: 2 / span 4;
+      width: 200px;
+      height: 200px;
+      margin: 0;
+    }
+  }
+  @media print { .portrait { display: none; } }
+  .lead {
+    max-width: var(--measure-lead);
+    margin: var(--space-5) 0 0;
+    font-size: var(--size-lead);
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .story {
+    max-width: var(--measure-lead);
+    margin: var(--space-4) 0 0;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .detail {
+    padding: var(--pad-y) var(--pad-x);
+    border-top: 1px solid var(--line);
+    scroll-margin-top: var(--nav-height);
+  }
+  .detail h2 {
+    margin: 0 0 var(--space-5);
+    font-size: var(--size-title);
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+  .content p { margin: 0; max-width: var(--measure-lead); color: var(--muted); line-height: 1.6; }
+  .plain { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .plain li {
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  @media (min-width: 48rem) {
+    .detail {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: var(--space-6);
+    }
+    .detail h2 { margin: 0; }
+  }
+</style>
