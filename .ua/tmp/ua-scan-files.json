@@ -1,0 +1,57 @@
+{
+  "scriptCompleted": true,
+  "contentDigest": "e1ce5eb6a4e665f019b73bc5df07492e4fe68ec21c07c457b4efaf29ce76a900",
+  "files": [
+    {
+      "path": ".ua/config.json",
+      "language": "json",
+      "sizeLines": 3,
+      "fileCategory": "config"
+    },
+    {
+      "path": "AGENTS.md",
+      "language": "markdown",
+      "sizeLines": 74,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "CLAUDE.md",
+      "language": "markdown",
+      "sizeLines": 1,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "TASKS.md",
+      "language": "markdown",
+      "sizeLines": 109,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "specs/README.md",
+      "language": "markdown",
+      "sizeLines": 18,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "specs/project.md",
+      "language": "markdown",
+      "sizeLines": 66,
+      "fileCategory": "docs"
+    }
+  ],
+  "totalFiles": 6,
+  "filteredByIgnore": 132,
+  "estimatedComplexity": "small",
+  "failures": [],
+  "stats": {
+    "filesScanned": 6,
+    "byCategory": {
+      "config": 1,
+      "docs": 5
+    },
+    "byLanguage": {
+      "json": 1,
+      "markdown": 5
+    }
+  }
+}

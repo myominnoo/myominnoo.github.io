@@ -1,0 +1,17 @@
+{
+  "scriptCompleted": true,
+  "stats": {
+    "filesScanned": 6,
+    "filesWithImports": 0,
+    "totalEdges": 0
+  },
+  "failures": [],
+  "importMap": {
+    ".ua/config.json": [],
+    "AGENTS.md": [],
+    "CLAUDE.md": [],
+    "TASKS.md": [],
+    "specs/README.md": [],
+    "specs/project.md": []
+  }
+}

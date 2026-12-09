@@ -1,0 +1,40 @@
+{
+  "nodes": [
+    {
+      "id": "config:.ua/config.json",
+      "type": "config",
+      "name": "config.json",
+      "filePath": ".ua/config.json",
+      "summary": "This file sets English as the output language for the repository analysis.",
+      "tags": ["configuration", "language-output", "analysis"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:specs/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "specs/README.md",
+      "summary": "This guide defines the spec process and the vertical slice task method.",
+      "tags": ["documentation", "spec-process", "task-method"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:specs/project.md",
+      "type": "document",
+      "name": "project.md",
+      "filePath": "specs/project.md",
+      "summary": "This draft spec defines the website goal, pages, data, risks, open decisions, and completion checks.",
+      "tags": ["documentation", "project-spec", "website-plan", "acceptance-checks"],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:specs/README.md",
+      "target": "document:specs/project.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

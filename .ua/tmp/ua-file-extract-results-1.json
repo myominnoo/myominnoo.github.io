@@ -1,0 +1,175 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 3,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 3,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 3
+    }
+  },
+  "results": [
+    {
+      "path": "AGENTS.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 74,
+      "nonEmptyLines": 63,
+      "sections": [
+        {
+          "heading": "AGENTS.md",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Handoff to another AI session",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Report after every task",
+          "level": 2,
+          "line": 11
+        },
+        {
+          "heading": "Writing rule",
+          "level": 2,
+          "line": 19
+        },
+        {
+          "heading": "Rules for sentences",
+          "level": 2,
+          "line": 28
+        },
+        {
+          "heading": "Rules for the website",
+          "level": 2,
+          "line": 38
+        },
+        {
+          "heading": "Project rules",
+          "level": 2,
+          "line": 43
+        },
+        {
+          "heading": "Confidential source: jobs directory",
+          "level": 2,
+          "line": 49
+        },
+        {
+          "heading": "Specs and tasks",
+          "level": 2,
+          "line": 62
+        },
+        {
+          "heading": "Commit and push rules",
+          "level": 2,
+          "line": 66
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 10
+      }
+    },
+    {
+      "path": "CLAUDE.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 1,
+      "nonEmptyLines": 1,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 0
+      }
+    },
+    {
+      "path": "TASKS.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 109,
+      "nonEmptyLines": 85,
+      "sections": [
+        {
+          "heading": "TASKS.md",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Handoff note",
+          "level": 2,
+          "line": 12
+        },
+        {
+          "heading": "M0 Prepare",
+          "level": 2,
+          "line": 19
+        },
+        {
+          "heading": "M1 Reference style",
+          "level": 2,
+          "line": 28
+        },
+        {
+          "heading": "M2 Project set-up",
+          "level": 2,
+          "line": 36
+        },
+        {
+          "heading": "M3 Home page (first vertical slice)",
+          "level": 2,
+          "line": 47
+        },
+        {
+          "heading": "M4 Academic page",
+          "level": 2,
+          "line": 56
+        },
+        {
+          "heading": "M5 Work page",
+          "level": 2,
+          "line": 66
+        },
+        {
+          "heading": "M6 About and Contact pages",
+          "level": 2,
+          "line": 75
+        },
+        {
+          "heading": "M7 Search and feeds",
+          "level": 2,
+          "line": 83
+        },
+        {
+          "heading": "M8 Check",
+          "level": 2,
+          "line": 92
+        },
+        {
+          "heading": "M9 Deploy",
+          "level": 2,
+          "line": 101
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 12
+      }
+    }
+  ]
+}

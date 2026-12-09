@@ -1,0 +1,58 @@
+{
+  "name": "myominnoo.github.io",
+  "description": "No description available",
+  "languages": [
+    "json",
+    "markdown"
+  ],
+  "frameworks": [],
+  "files": [
+    {
+      "path": ".ua/config.json",
+      "language": "json",
+      "sizeLines": 3,
+      "fileCategory": "config"
+    },
+    {
+      "path": "AGENTS.md",
+      "language": "markdown",
+      "sizeLines": 74,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "CLAUDE.md",
+      "language": "markdown",
+      "sizeLines": 1,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "TASKS.md",
+      "language": "markdown",
+      "sizeLines": 109,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "specs/README.md",
+      "language": "markdown",
+      "sizeLines": 18,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "specs/project.md",
+      "language": "markdown",
+      "sizeLines": 66,
+      "fileCategory": "docs"
+    }
+  ],
+  "totalFiles": 6,
+  "filteredByIgnore": 132,
+  "estimatedComplexity": "small",
+  "importMap": {
+    ".ua/config.json": [],
+    "AGENTS.md": [],
+    "CLAUDE.md": [],
+    "TASKS.md": [],
+    "specs/README.md": [],
+    "specs/project.md": []
+  }
+}

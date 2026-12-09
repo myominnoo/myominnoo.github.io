@@ -1,0 +1,13 @@
+{
+  "projectRoot": "/Users/myominnoo/Documents/GitHub/myominnoo.github.io",
+  "batchFiles": [
+    {"path": "AGENTS.md", "language": "markdown", "sizeLines": 74, "fileCategory": "docs"},
+    {"path": "CLAUDE.md", "language": "markdown", "sizeLines": 1, "fileCategory": "docs"},
+    {"path": "TASKS.md", "language": "markdown", "sizeLines": 109, "fileCategory": "docs"}
+  ],
+  "batchImportData": {
+    "AGENTS.md": [],
+    "CLAUDE.md": [],
+    "TASKS.md": []
+  }
+}

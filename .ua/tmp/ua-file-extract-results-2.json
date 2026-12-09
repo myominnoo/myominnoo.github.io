@@ -1,0 +1,132 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 3,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 3,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 3
+    }
+  },
+  "results": [
+    {
+      "path": ".ua/config.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 3,
+      "nonEmptyLines": 3,
+      "sections": [
+        {
+          "heading": "outputLanguage",
+          "level": 1,
+          "line": 2
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 1
+      }
+    },
+    {
+      "path": "specs/README.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 18,
+      "nonEmptyLines": 15,
+      "sections": [
+        {
+          "heading": "How to work with specs",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Spec-driven development",
+          "level": 2,
+          "line": 5
+        },
+        {
+          "heading": "Vertical slicing and tasks",
+          "level": 2,
+          "line": 13
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 3
+      }
+    },
+    {
+      "path": "specs/project.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 66,
+      "nonEmptyLines": 57,
+      "sections": [
+        {
+          "heading": "Project spec",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Goal",
+          "level": 2,
+          "line": 6
+        },
+        {
+          "heading": "Defaults (the user can change them)",
+          "level": 2,
+          "line": 17
+        },
+        {
+          "heading": "Sources of content",
+          "level": 2,
+          "line": 25
+        },
+        {
+          "heading": "Pages",
+          "level": 2,
+          "line": 31
+        },
+        {
+          "heading": "Data files",
+          "level": 2,
+          "line": 40
+        },
+        {
+          "heading": "Risks",
+          "level": 2,
+          "line": 47
+        },
+        {
+          "heading": "Open decisions",
+          "level": 2,
+          "line": 54
+        },
+        {
+          "heading": "Done checks for the whole project",
+          "level": 2,
+          "line": 61
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 9
+      }
+    }
+  ]
+}
